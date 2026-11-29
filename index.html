@@ -1,0 +1,1831 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عطاری هوشمند | دانشنامه جامع گیاهان دارویی</title>
+    <!-- فونت وزیرمتن برای خوانایی استاندارد فارسی -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'm3-sm': '16px',
+                        'm3-md': '24px',
+                        'm3-lg': '32px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تضمین ابعاد استاندارد و جلوگیری از هرگونه اسکرول یا بریدگی افقی در موبایل و دسکتاپ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* پالت رنگی ثابت سفید و سبز ارگانیک (Android 17 Material You Green & White) */
+        :root {
+            --md-sys-color-primary: #1B6D3D;
+            --md-sys-color-on-primary: #FFFFFF;
+            --md-sys-color-primary-container: #B8F5CA;
+            --md-sys-color-on-primary-container: #00210E;
+            --md-sys-color-secondary-container: #DCECE0;
+            --md-sys-color-on-secondary-container: #0E1F13;
+            --md-sys-color-tertiary-container: #C4ECF4;
+            --md-sys-color-on-tertiary-container: #001F24;
+            --md-sys-color-surface: #F6FAF7;
+            --md-sys-color-surface-container-low: #EEF4EF;
+            --md-sys-color-surface-container: #E5EDE7;
+            --md-sys-color-surface-container-high: #DCE6DE;
+            --md-sys-color-card: #FFFFFF;
+            --md-sys-color-on-surface: #141D16;
+            --md-sys-color-on-surface-variant: #414A42;
+            --md-sys-color-outline-variant: #C2CCC3;
+            --md-sys-color-error-container: #FFDAD6;
+            --md-sys-color-on-error-container: #410002;
+        }
+
+        /* حالت شب تیره با پس‌زمینه سبز خیلی تیره و مشکی */
+        .dark {
+            --md-sys-color-primary: #89D8A2;
+            --md-sys-color-on-primary: #00391C;
+            --md-sys-color-primary-container: #00522B;
+            --md-sys-color-on-primary-container: #B8F5CA;
+            --md-sys-color-secondary-container: #293B2E;
+            --md-sys-color-on-secondary-container: #DCECE0;
+            --md-sys-color-tertiary-container: #1A444C;
+            --md-sys-color-on-tertiary-container: #C4ECF4;
+            --md-sys-color-surface: #0A0F0C;
+            --md-sys-color-surface-container-low: #111814;
+            --md-sys-color-surface-container: #161F1A;
+            --md-sys-color-surface-container-high: #1F2A24;
+            --md-sys-color-card: #131B16;
+            --md-sys-color-on-surface: #E2E8E3;
+            --md-sys-color-on-surface-variant: #B8C4BA;
+            --md-sys-color-outline-variant: #2E3B31;
+            --md-sys-color-error-container: #8C0009;
+            --md-sys-color-on-error-container: #FFDAD6;
+        }
+
+        body {
+            background-color: var(--md-sys-color-surface);
+            color: var(--md-sys-color-on-surface);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .m3-surface-low { background-color: var(--md-sys-color-surface-container-low); }
+        .m3-surface-container { background-color: var(--md-sys-color-surface-container); }
+        .m3-surface-high { background-color: var(--md-sys-color-surface-container-high); }
+        .m3-card { background-color: var(--md-sys-color-card); }
+        .m3-primary { background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+        .m3-primary-container { background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
+        .m3-secondary-container { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+        .m3-tertiary-container { background-color: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+        .m3-error-container { background-color: var(--md-sys-color-error-container); color: var(--md-sys-color-on-error-container); }
+        .m3-text-primary { color: var(--md-sys-color-primary); }
+        .m3-text-variant { color: var(--md-sys-color-on-surface-variant); }
+        .m3-border { border-color: var(--md-sys-color-outline-variant); }
+
+        /* انیمیشن‌های فنری و Expressive اندروید ۱۷ */
+        .m3-spring {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.2s ease;
+        }
+        .m3-spring:active {
+            transform: scale(0.97);
+        }
+        .m3-card-hover:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -8px rgba(27, 109, 61, 0.12);
+        }
+
+        /* انیمیشن‌های پویای تصاویر گرافیکی گیاهان */
+        @keyframes swaySlow {
+            0%, 100% { transform: rotate(-4deg) translateY(0px); }
+            50% { transform: rotate(5deg) translateY(-2.5px); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        @keyframes floatParticle {
+            0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.4; }
+            50% { transform: translateY(-6px) translateX(2.5px); opacity: 1; }
+        }
+
+        .anim-sway { transform-origin: bottom center; animation: swaySlow 4s ease-in-out infinite; }
+        .anim-pulse { transform-origin: center; animation: pulseGlow 3s ease-in-out infinite; }
+        .anim-float-1 { animation: floatParticle 2.8s ease-in-out infinite; }
+        .anim-float-2 { animation: floatParticle 3.6s ease-in-out 1.1s infinite; }
+
+        /* انیمیشن باز شدن Bottom Sheet اندرویدی */
+        .sheet-backdrop {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.28s ease;
+        }
+        .sheet-backdrop.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .sheet-panel {
+            transform: translateY(100%);
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sheet-backdrop.open .sheet-panel {
+            transform: translateY(0);
+        }
+        @media (min-width: 768px) {
+            .sheet-panel {
+                transform: translateY(24px) scale(0.96);
+                opacity: 0;
+                transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+            }
+            .sheet-backdrop.open .sheet-panel {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* محفظه Squircle مدرن اندروید ۱۷ */
+        .m3-squircle {
+            border-radius: 34% 66% 62% 38% / 44% 38% 62% 56%;
+            transition: border-radius 0.45s ease;
+        }
+        .group:hover .m3-squircle {
+            border-radius: 56% 44% 38% 62% / 58% 62% 38% 42%;
+        }
+    </style>
+</head>
+<body class="min-h-screen w-full flex flex-col antialiased selection:bg-emerald-500/20">
+
+    <!-- هدر اصلی: لوگو و عنوان در راست + دکمه‌های بسیار کوچک نشان‌شده‌ها و شب/روز در بالا سمت چپ -->
+    <header class="w-full max-w-6xl mx-auto px-3.5 sm:px-4 pt-4 pb-2">
+        <div class="w-full flex items-center justify-between gap-2">
+            <!-- نام و لوگوی اپلیکیشن با ابعاد متناسب موبایل برای خوانایی کامل عنوان -->
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl m3-primary-container flex items-center justify-center shrink-0 shadow-2xs">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h1 class="text-[15px] sm:text-xl font-black tracking-tight leading-snug">عطاری هوشمند</h1>
+                    <p class="text-[10px] sm:text-xs m3-text-variant leading-normal">دانشنامه جامع بیش از ۴۰۰ گیاه دارویی</p>
+                </div>
+            </div>
+
+            <!-- دکمه‌های بسیار جمع‌وجور نشان‌شده‌ها و تغییر حالت روز و شب در بالاترین نقطه صفحه -->
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button
+                    type="button"
+                    onclick="toggleFavoritesFilter()"
+                    id="favFilterBtn"
+                    class="m3-spring h-7 sm:h-8 px-2 sm:px-2.5 rounded-full m3-surface-container hover:m3-surface-high flex items-center gap-1 text-[10px] sm:text-[11px] font-bold border m3-border"
+                    title="نمایش گیاهان نشان‌شده"
+                >
+                    <svg id="favFilterIcon" class="w-3 h-3 sm:w-3.5 sm:h-3.5 transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                    </svg>
+                    <span>نشان‌شده‌ها</span>
+                    <span id="favCountBadge" class="px-1.5 py-0.2 rounded-full text-[9px] sm:text-[10px] m3-primary-container font-extrabold">۰</span>
+                </button>
+
+                <button
+                    type="button"
+                    onclick="toggleDarkMode()"
+                    class="m3-spring w-7 h-7 sm:w-8 sm:h-8 rounded-full m3-surface-container hover:m3-surface-high flex items-center justify-center border m3-border shrink-0"
+                    aria-label="تغییر حالت شب و روز"
+                    title="حالت شب / روز"
+                >
+                    <svg id="sunIcon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+                    </svg>
+                    <svg id="moonIcon" class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- کادر جستجوی تمام‌عرض از لبه راست تا لبه چپ صفحه -->
+        <div class="w-full mt-3.5">
+            <div class="w-full flex items-center h-13 px-4 rounded-full m3-surface-container border m3-border focus-within:ring-2 focus-within:ring-[var(--md-sys-color-primary)] transition-all shadow-2xs">
+                <svg class="w-5 h-5 m3-text-primary shrink-0 ml-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input
+                    type="text"
+                    id="searchInput"
+                    oninput="handleSearch()"
+                    placeholder="جستجو بین ۴۰۰+ گیاه (نام، خاصیت، عوارض، آب‌وهوا یا شهر)..."
+                    class="w-full min-w-0 bg-transparent outline-none text-sm placeholder:opacity-65"
+                >
+                <button type="button" id="clearSearchBtn" onclick="clearSearch()" class="hidden p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors shrink-0" aria-label="پاک کردن جستجو">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- منوی کشویی تمام‌عرض دسته‌بندی موضوعی خواص درمانی (از راست تا انتهای چپ صفحه) -->
+        <div class="w-full mt-3 relative z-30" id="categoryDropdownWrapper">
+            <button
+                type="button"
+                onclick="toggleCategoryDropdown()"
+                id="categoryDropdownTrigger"
+                class="m3-spring w-full h-14 px-4 rounded-m3-md m3-surface-container hover:m3-surface-high border m3-border flex items-center justify-between gap-3 text-right shadow-2xs"
+                aria-expanded="false"
+            >
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="selectedCatIconBox" class="w-9 h-9 rounded-2xl m3-primary-container flex items-center justify-center text-lg shrink-0">
+                        🌿
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block text-[11px] m3-text-variant font-medium">دسته‌بندی موضوعی خواص درمانی</span>
+                        <span id="selectedCatLabel" class="block text-sm font-extrabold truncate">همه خواص درمانی</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span id="selectedCatCount" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold m3-primary-container">۴۲۰</span>
+                    <svg id="dropdownChevron" class="w-5 h-5 m3-text-variant transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                        <path d="m6 9 6 6 6-6"/>
+                    </svg>
+                </div>
+            </button>
+
+            <!-- پنل کشویی تمام‌عرض دسته‌بندی‌ها -->
+            <div
+                id="categoryDropdownMenu"
+                class="hidden absolute top-[calc(100%+8px)] right-0 left-0 w-full m3-card rounded-m3-lg border m3-border shadow-2xl p-2 max-h-[65vh] overflow-y-auto origin-top transition-all duration-200"
+            >
+                <div class="px-3 py-2 text-[11px] font-bold m3-text-variant border-b m3-border mb-1.5 flex items-center justify-between">
+                    <span>انتخاب دسته‌بندی بر اساس خواص درمانی</span>
+                    <span>تعداد گیاهان</span>
+                </div>
+                <div id="categoryDropdownList" class="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                    <!-- گزینه‌های دسته‌بندی با JS ساخته می‌شوند -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوای اصلی: شبکه کارت‌های گیاهان دارویی -->
+    <main class="w-full max-w-6xl mx-auto px-4 py-3 flex-1">
+        <!-- نوار وضعیت کوتاه و راهنما -->
+        <div class="w-full mb-4 p-3.5 rounded-m3-md m3-secondary-container flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-xl m3-primary flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <p class="text-xs leading-relaxed font-medium">
+                    برای مشاهده <strong>خواص کامل، عوارض احتمالی، آب‌وهوای رشد و شهرهای رویش</strong> روی هر گیاه بزنید.
+                </p>
+            </div>
+            <span id="activeFilterLabel" class="text-[11px] font-extrabold px-3 py-1 rounded-full m3-card shadow-2xs shrink-0">نمایش: ۴۲۰ گیاه</span>
+        </div>
+
+        <!-- شبکه کارت‌ها -->
+        <div id="plantsGrid" class="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- کارت‌ها با JS رندر می‌شوند -->
+        </div>
+
+        <!-- دکمه بارگذاری بیشتر -->
+        <div id="loadMoreContainer" class="hidden mt-8 flex flex-col items-center gap-2">
+            <button type="button" onclick="loadMorePlants()" class="m3-spring px-7 py-3.5 rounded-full m3-primary font-bold text-sm shadow-md flex items-center gap-2">
+                <span>نمایش گیاهان بیشتر</span>
+                <span id="remainingCountBadge" class="px-2 py-0.5 rounded-full bg-white/20 text-xs"></span>
+            </button>
+            <p id="showingProgressText" class="text-xs m3-text-variant"></p>
+        </div>
+
+        <!-- حالت عدم وجود نتیجه (فقط زمانی که جستجو یا نشان‌شده‌ها نتیجه‌ای نداشته باشند) -->
+        <div id="emptyState" class="hidden py-14 text-center">
+            <div class="w-16 h-16 mx-auto mb-3 rounded-m3-md m3-surface-container flex items-center justify-center">
+                <svg class="w-8 h-8 m3-text-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/>
+                </svg>
+            </div>
+            <h3 class="text-base font-extrabold">گیاهی با این مشخصات پیدا نشد!</h3>
+            <p class="text-xs m3-text-variant mt-1">عبارت جستجو را تغییر دهید یا به نمایش همه گیاهان بازگردید.</p>
+            <button type="button" onclick="resetAllFilters()" class="m3-spring mt-4 px-5 py-2.5 rounded-full m3-primary text-xs font-bold shadow-xs">
+                نمایش همه گیاهان دارویی
+            </button>
+        </div>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="w-full max-w-6xl mx-auto px-4 py-5 mt-6 border-t m3-border text-center text-[11px] m3-text-variant">
+        <p>توجه: مطالب این دانشنامه جنبه آموزشی دارد؛ پیش از مصرف درمانی منظم (به‌ویژه در دوران بارداری یا مصرف دارو) با پزشک مشورت کنید.</p>
+    </footer>
+
+    <!-- پنجره جزئیات گیاه (Android 17 Bottom Sheet) -->
+    <div id="detailModal" class="sheet-backdrop fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end md:items-center justify-center p-0 md:p-6" onclick="closeModalOnBackdrop(event)">
+        <div class="sheet-panel w-full max-w-2xl max-h-[90vh] m3-card rounded-t-[32px] md:rounded-[32px] shadow-2xl overflow-hidden flex flex-col border m3-border">
+            <!-- دستگیره بالای شیت -->
+            <div class="w-full pt-3 pb-1 flex justify-center md:hidden cursor-pointer" onclick="closePlantModal()">
+                <div class="w-10 h-1.5 rounded-full bg-gray-400/40"></div>
+            </div>
+
+            <!-- هدر مودال -->
+            <div class="px-5 pt-3 pb-3.5 flex items-center justify-between border-b m3-border gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="modalArtContainer" class="w-14 h-14 m3-squircle m3-surface-container flex items-center justify-center shrink-0 overflow-hidden">
+                        <!-- تصویر پویا -->
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 id="modalTitle" class="text-lg sm:text-xl font-black truncate">نام گیاه</h2>
+                            <span id="modalCategoryBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full m3-primary-container">دسته‌بندی</span>
+                        </div>
+                        <p id="modalScientific" class="text-xs m3-text-variant font-mono mt-0.5 truncate" dir="ltr">Scientific Name</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="modalFavBtn" onclick="toggleModalFavorite()" class="m3-spring w-9 h-9 rounded-full m3-surface-container flex items-center justify-center" title="نشان کردن">
+                        <svg id="modalFavIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="copyPlantSummary()" class="m3-spring w-9 h-9 rounded-full m3-surface-container flex items-center justify-center" title="کپی مشخصات">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="closePlantModal()" class="m3-spring w-9 h-9 rounded-full m3-surface-container flex items-center justify-center" aria-label="بستن">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- پیام کپی موفق -->
+            <div id="copyToast" class="hidden mx-5 mt-2.5 px-4 py-2 rounded-2xl m3-primary-container text-xs font-bold text-center">
+                مشخصات کامل این گیاه در حافظه کپی شد!
+            </div>
+
+            <!-- بدنه قابل اسکرول مودال -->
+            <div id="modalBody" class="p-5 overflow-y-auto space-y-4 text-sm leading-relaxed">
+                <!-- معرفی کوتاه و طبع گیاه -->
+                <div class="p-4 rounded-m3-md m3-surface-low flex flex-wrap items-center justify-between gap-2.5">
+                    <p id="modalSummary" class="font-medium flex-1 text-xs sm:text-sm"></p>
+                    <div class="px-3 py-1 rounded-full m3-tertiary-container text-xs font-bold shrink-0">
+                        طبع: <span id="modalTemperament">گرم و خشک</span>
+                    </div>
+                </div>
+
+                <!-- بخش ۱: خواص درمانی -->
+                <div class="p-4 rounded-m3-md m3-surface-container/60 border m3-border">
+                    <h3 class="font-extrabold text-sm sm:text-base m3-text-primary flex items-center gap-2 mb-3">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M12 2v20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="9"/>
+                        </svg>
+                        خواص درمانی و فواید کلیدی
+                    </h3>
+                    <ul id="modalBenefits" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- آیتم‌های خواص -->
+                    </ul>
+                </div>
+
+                <!-- بخش ۲: آب‌وهوای مناسب و شهرهای رویش -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="p-4 rounded-m3-md m3-secondary-container/80">
+                        <h4 class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 mb-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                            </svg>
+                            آب‌وهوا و اقلیم مناسب رشد
+                        </h4>
+                        <p id="modalClimate" class="text-xs leading-6 opacity-90"></p>
+                    </div>
+
+                    <div class="p-4 rounded-m3-md m3-tertiary-container/80">
+                        <h4 class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 mb-2">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            شهرها و مناطق رویش
+                        </h4>
+                        <div id="modalCities" class="flex flex-wrap gap-1.5 mt-2">
+                            <!-- تگ شهرها -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بخش ۳: روش مصرف -->
+                <div class="p-4 rounded-m3-md m3-surface-low border m3-border">
+                    <h4 class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 mb-1.5">
+                        <svg class="w-4 h-4 m3-text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/>
+                        </svg>
+                        روش مصرف و دم‌کردن اصولی
+                    </h4>
+                    <p id="modalUsage" class="text-xs sm:text-sm m3-text-variant leading-6"></p>
+                </div>
+
+                <!-- بخش ۴: عوارض احتمالی و هشدارها -->
+                <div class="p-4 rounded-m3-md m3-error-container">
+                    <h4 class="font-extrabold text-xs sm:text-sm flex items-center gap-1.5 mb-2">
+                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>
+                        </svg>
+                        عوارض احتمالی و موارد احتیاط
+                    </h4>
+                    <ul id="modalSideEffects" class="space-y-1.5 text-xs sm:text-sm list-disc list-inside opacity-95">
+                        <!-- لیست عوارض -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ۱۲ دسته‌بندی موضوعی جامع بر اساس خواص درمانی
+        const categories = [
+            { id: 'all', label: 'همه خواص درمانی', icon: '🌿' },
+            { id: 'calming', label: 'آرام‌بخش، خواب و اعصاب', icon: '🌙' },
+            { id: 'digestion', label: 'گوارش، معده و روده', icon: '🍵' },
+            { id: 'immunity', label: 'ایمنی، ریه و سرماخوردگی', icon: '🛡️' },
+            { id: 'heart', label: 'قلب، فشار خون و چربی', icon: '❤️' },
+            { id: 'liver', label: 'کبد، صفرا و تصفیه خون', icon: '🌱' },
+            { id: 'skin', label: 'پوست، مو و زیبایی', icon: '✨' },
+            { id: 'joints', label: 'مفاصل، استخوان و ضدالتهاب', icon: '🦴' },
+            { id: 'kidney', label: 'کلیه و مجاری ادراری', icon: '💧' },
+            { id: 'women', label: 'بانوان و تنظیم هورمونی', icon: '🌸' },
+            { id: 'energy', label: 'انرژی‌بخش، حافظه و تمرکز', icon: '⚡' },
+            { id: 'metabolic', label: 'کنترل قند خون و متابولیسم', icon: '⚖️' }
+        ];
+
+        // تولیدکننده تصاویر گرافیکی پویا و کوچک (Animated SVG) برای هر گیاه
+        function getAnimatedPlantSVG(visualType, primaryColor = '#1B6D3D', secondaryColor = '#B8F5CA') {
+            const bgCircle = `<circle cx="40" cy="40" r="33" fill="${secondaryColor}" opacity="0.6" class="anim-pulse"/>`;
+            const sparkles = `
+                <circle cx="20" cy="23" r="2" fill="${primaryColor}" class="anim-float-1"/>
+                <circle cx="60" cy="27" r="1.8" fill="${primaryColor}" class="anim-float-2"/>
+            `;
+
+            const templates = {
+                flower: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <path d="M40 72 Q42 54 40 40" stroke="#15803D" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                        <path d="M40 60 Q28 54 24 58 Q30 64 40 62" fill="#22C55E" class="anim-sway"/>
+                        <g class="anim-sway">
+                            <g transform="translate(40,35)">
+                                <ellipse rx="5.5" ry="14" cy="-11" fill="${primaryColor}"/>
+                                <ellipse rx="5.5" ry="14" cy="11" fill="${primaryColor}"/>
+                                <ellipse rx="14" ry="5.5" cx="-11" fill="${primaryColor}"/>
+                                <ellipse rx="14" ry="5.5" cx="11" fill="${primaryColor}"/>
+                                <ellipse rx="5" ry="13" transform="rotate(45) translate(0,-10)" fill="${primaryColor}" opacity="0.88"/>
+                                <ellipse rx="5" ry="13" transform="rotate(-45) translate(0,-10)" fill="${primaryColor}" opacity="0.88"/>
+                                <ellipse rx="5" ry="13" transform="rotate(135) translate(0,-10)" fill="${primaryColor}" opacity="0.88"/>
+                                <ellipse rx="5" ry="13" transform="rotate(-135) translate(0,-10)" fill="${primaryColor}" opacity="0.88"/>
+                                <circle r="7.5" fill="#F59E0B" class="anim-pulse"/>
+                                <circle cx="-2" cy="-2" r="2.2" fill="#FEF3C7"/>
+                            </g>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                spike: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-sway">
+                            <path d="M40 72 L40 20" stroke="#166534" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M31 70 L25 32" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M49 70 L55 32" stroke="#15803D" stroke-width="2.4" stroke-linecap="round"/>
+                            <ellipse cx="40" cy="19" rx="5.5" ry="4" fill="${primaryColor}"/>
+                            <ellipse cx="35" cy="27" rx="5" ry="3.5" fill="${primaryColor}"/>
+                            <ellipse cx="45" cy="27" rx="5" ry="3.5" fill="${primaryColor}" opacity="0.85"/>
+                            <ellipse cx="35" cy="36" rx="5.5" ry="3.8" fill="${primaryColor}"/>
+                            <ellipse cx="45" cy="36" rx="5.5" ry="3.8" fill="${primaryColor}" opacity="0.9"/>
+                            <ellipse cx="40" cy="45" rx="6" ry="3.8" fill="${primaryColor}"/>
+                            <ellipse cx="25" cy="31" rx="4.2" ry="3" fill="${primaryColor}"/>
+                            <ellipse cx="55" cy="31" rx="4.2" ry="3" fill="${primaryColor}"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                leaf: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-sway">
+                            <path d="M40 72 Q39 48 40 22" stroke="#065F46" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <path d="M40 55 C23 55 17 42 22 33 C30 33 38 44 40 55 Z" fill="${primaryColor}"/>
+                            <path d="M40 51 C57 51 63 38 58 29 C50 29 42 40 40 51 Z" fill="${primaryColor}" opacity="0.85"/>
+                            <path d="M40 38 C25 36 21 25 26 19 C33 19 39 28 40 38 Z" fill="${primaryColor}"/>
+                            <path d="M40 34 C55 32 59 21 54 15 C47 15 41 24 40 34 Z" fill="${primaryColor}" opacity="0.9"/>
+                            <ellipse cx="40" cy="17" rx="4.5" ry="7" fill="${primaryColor}"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                root: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-sway">
+                            <path d="M23 53 C19 44 25 35 34 37 C36 29 47 27 51 35 C59 35 63 44 57 53 C51 59 29 59 23 53 Z" fill="${primaryColor}"/>
+                            <path d="M27 50 C24 44 29 38 35 40 C37 33 45 31 48 38 C55 38 58 44 53 50 C48 55 32 55 27 50 Z" fill="#FDE68A" opacity="0.45"/>
+                            <path d="M31 45 Q40 42 49 46" stroke="#451A03" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.5"/>
+                            <path d="M36 32 Q36 21 43 17" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+                            <ellipse cx="45" cy="17" rx="5" ry="2.8" transform="rotate(-20 45 17)" fill="#22C55E"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                seed: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-sway">
+                            <ellipse cx="32" cy="34" rx="6" ry="10" transform="rotate(-25 32 34)" fill="${primaryColor}"/>
+                            <ellipse cx="49" cy="32" rx="5.5" ry="9.5" transform="rotate(25 49 32)" fill="${primaryColor}" opacity="0.85"/>
+                            <ellipse cx="40" cy="48" rx="6.5" ry="10.5" transform="rotate(5 40 48)" fill="${primaryColor}"/>
+                            <path d="M32 27 L32 41" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6" transform="rotate(-25 32 34)"/>
+                            <path d="M40 41 L40 55" stroke="#FFFFFF" stroke-width="1.4" stroke-linecap="round" opacity="0.6" transform="rotate(5 40 48)"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                berry: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-sway">
+                            <path d="M40 22 Q40 34 30 42 M40 22 Q40 34 50 42 M40 22 L40 48" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                            <path d="M40 22 Q52 16 56 22 Q50 27 40 24" fill="#22C55E"/>
+                            <circle cx="29" cy="45" r="8" fill="${primaryColor}"/>
+                            <circle cx="51" cy="45" r="8" fill="${primaryColor}" opacity="0.9"/>
+                            <circle cx="40" cy="53" r="8.5" fill="${primaryColor}"/>
+                            <circle cx="27" cy="43" r="2.2" fill="#FFFFFF" opacity="0.65"/>
+                            <circle cx="38" cy="50" r="2.4" fill="#FFFFFF" opacity="0.65"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`,
+                resin: `
+                    <svg viewBox="0 0 80 80" class="w-12 h-12 overflow-visible">
+                        ${bgCircle}
+                        <g class="anim-pulse">
+                            <path d="M40 18 C52 32 58 42 58 51 C58 61 50 67 40 67 C30 67 22 61 22 51 C22 42 28 32 40 18 Z" fill="${primaryColor}"/>
+                            <path d="M35 32 C31 39 29 45 30 52" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.6" fill="none"/>
+                            <circle cx="45" cy="53" r="3" fill="#FFFFFF" opacity="0.35"/>
+                        </g>
+                        ${sparkles}
+                    </svg>`
+            };
+            return templates[visualType] || templates.flower;
+        }
+
+        const categoryVisualPalette = {
+            calming:   { primary: '#7C3AED', secondary: '#EDE9FE' },
+            digestion: { primary: '#059669', secondary: '#D1FAE5' },
+            immunity:  { primary: '#D97706', secondary: '#FEF3C7' },
+            heart:     { primary: '#DC2626', secondary: '#FEE2E2' },
+            liver:     { primary: '#0284C7', secondary: '#E0F2FE' },
+            skin:      { primary: '#DB2777', secondary: '#FCE7F3' },
+            joints:    { primary: '#EA580C', secondary: '#FFEDD5' },
+            kidney:    { primary: '#0D9488', secondary: '#CCFBF1' },
+            women:     { primary: '#C026D3', secondary: '#FAE8FF' },
+            energy:    { primary: '#CA8A04', secondary: '#FEF9C3' },
+            metabolic: { primary: '#4F46E5', secondary: '#E0E7FF' }
+        };
+
+        const climateProfiles = {
+            zagros: 'اقلیم کوهستانی معتدل تا نیمه‌خشک با زمستان‌های سرد و بهار و تابستان آفتابی؛ مقاوم به کم‌آبی در خاک‌های سنگلاخی و آهکی.',
+            caspian: 'آب‌وهوای معتدل و مرطوب خزری با بارندگی فراوان، رطوبت نسبی بالا و خاک‌های جنگلی غنی از هوموس.',
+            desert: 'اقلیم گرم و خشک یا نیمه‌بیابانی با تابش شدید آفتاب، تبخیر بالا و خاک‌های سبک شنی-لومی با زهکشی قوی.',
+            mediterranean: 'آب‌وهوای معتدل مدیترانه‌ای با تابستان‌های گرم و آفتابی و زمستان‌های ملایم؛ نیازمند نور کامل خورشید.',
+            tropical: 'اقلیم گرمسیری و نیمه‌گرمسیری مرطوب بدون یخبندان با دمای بالا و خاک حاصلخیز و مرطوب.',
+            alborz: 'دامنه‌های مرتفع و خنک کوهستانی با تابستان‌های معتدل، هوای پاک و خاک‌های معدنی سبک.'
+        };
+
+        // بخش اول داده‌ها: گیاهان دارویی با جزئیات اختصاصی کامل
+        const detailedPlantsData = [
+            ['بابونه شیرازی', 'Matricaria chamomilla', 'calming', 'flower', 'گرم و خشک', 'آرام‌بخش طبیعی اعصاب، بهبوددهنده خواب شبانه و ضدالتهاب ملایم معده و پوست.',
+                ['کاهش اضطراب، تنش عصبی و بهبود کیفیت خواب', 'تسکین اسپاسم معده، نفخ و دل‌پیچه', 'ضدالتهاب پوستی و تسکین زخم‌های سطحی', 'کاهش دردهای قاعدگی و گرفتگی عضلات'],
+                ['حساسیت در افراد آلرژیک به خانواده کاسنی (آستراسه)', 'تداخل احتمالی با داروهای رقیق‌کننده خون (وارفارین)', 'خواب‌آلودگی شدید در صورت مصرف همزمان با آرام‌بخش‌ها'],
+                'mediterranean', ['شیراز', 'کازرون', 'اصفهان', 'دماوند', 'خوزستان'], 'یک قاشق غذاخوری گل خشک را ۱۰ دقیقه در آب ۸۵ درجه با درپوش دم کنید.'],
+            ['اسطوخودوس (لوندر)', 'Lavandula angustifolia', 'calming', 'spike', 'گرم و خشک', 'ملکه گیاهان آرام‌بخش با رایحه بنفش که در طب سنتی به «جاروی مغز» معروف است.',
+                ['درمان بی‌خوابی و تپش قلب با منشأ عصبی', 'کاهش سردردهای میگرنی و خستگی ذهنی', 'ضدعفونی‌کننده و التیام‌بخش سوختگی‌های خفیف', 'بهبود خلق‌وخو و کاهش استرس روزانه'],
+                ['مصرف خوراکی زیاد ممکن است باعث یبوست یا تحریک معده شود', 'در دوران بارداری و شیردهی مصرف خوراکی توصیه نمی‌شود', 'تشدید خواب‌آلودگی همراه با داروهای خواب‌آور'],
+                'mediterranean', ['کرج', 'تهران', 'اصفهان', 'قزوین', 'همدان'], 'یک قاشق مرباخوری گل اسطوخودوس را ۸ دقیقه دم کرده و با عسل بنوشید.'],
+            ['گل گاوزبان ایرانی', 'Echium amoenum', 'calming', 'flower', 'گرم و تر', 'گیاه بومی ارزشمند ایران با گل‌های لاجوردی که غم‌زدا، مقوی قلب و آرام‌بخش است.',
+                ['رفع دلهره، اضطراب و ایجاد آرامش عمیق اعصاب', 'نرم‌کننده سینه و تسکین سرفه‌های خشک', 'تصفیه خون و کاهش التهابات مجاری ادراری', 'بهبود خلق‌وخو و رفع خستگی روحی'],
+                ['مصرف طولانی‌مدت و بی‌رویه به دلیل آلکالوئیدهای پیرولیزیدین برای کبد مضر است', 'افراد با فشار خون بالا حتماً همراه با لیموعمانی مصرف کنند', 'منع مصرف در بارداری و شیردهی'],
+                'caspian', ['اشکورات گیلان', 'رامسر', 'الموت قزوین', 'دماوند', 'اردبیل'], 'یک قاشق غذاخوری گل گاوزبان را با یک لیموعمانی سوراخ‌شده ۱۵ دقیقه دم کنید.'],
+            ['سنبل‌الطیب (علف گربه)', 'Valeriana officinalis', 'calming', 'root', 'گرم و خشک', 'قوی‌ترین خواب‌آور گیاهی که بدون ایجاد وابستگی، چرخه خواب عمیق را تنظیم می‌کند.',
+                ['درمان بی‌خوابی‌های مزمن و کاهش زمان به خواب رفتن', 'کاهش اضطراب شدید، لرزش دست و تپش قلب عصبی', 'تسکین اسپاسم‌های عضلانی و سردردهای تنشی', 'کاهش بی‌قراری و گرگرفتگی دوران یائسگی'],
+                ['مصرف همزمان با قرص‌های آرام‌بخش و خواب‌آور شیمیایی ممنوع است', 'مصرف مداوم بیش از ۴ هفته ممکن است باعث سردرد صبحگاهی شود', 'پیش از رانندگی مصرف نشود'],
+                'caspian', ['ارتفاعات مازندران', 'گیلان', 'گلستان', 'اردبیل', 'کردستان'], 'یک قاشق چای‌خوری ریشه خردشده را ۱۵ دقیقه دم کرده و ۴۵ دقیقه قبل خواب بنوشید.'],
+            ['بادرنجبویه', 'Melissa officinalis', 'calming', 'leaf', 'گرم و خشک', 'گیاه محبوب ابن‌سینا با عطر لیمو؛ مفرح قلب، آرام‌بخش ذهن و مقوی معده عصبی.',
+                ['آرام‌سازی استرس، بی‌قراری و تپش قلب عصبی', 'درمان دل‌درد و نفخ ناشی از اضطراب', 'تقویت حافظه و افزایش نشاط ذهنی', 'ضدویروس قوی برای بهبود سریع تبخال لب'],
+                ['در افراد مبتلا به کم‌کاری تیروئید به دلیل مهار هورمون تیروئید منع مصرف دارد', 'احتمال خواب‌آلودگی خفیف در دوزهای بالا'],
+                'caspian', ['گرگان', 'رشت', 'ساری', 'تهران', 'لرستان'], 'یک قاشق غذاخوری برگ خشک را ۱۰ دقیقه در قوری دردار دم کنید تا عطر لیمو حفظ شود.'],
+            ['بهارنارنج', 'Citrus aurantium blossom', 'calming', 'flower', 'گرم و خشک', 'شکوفه‌های معطر درخت نارنج که ضدافسردگی، خواب‌آور و آرام‌بخش تپش قلب است.',
+                ['رفع بی‌خوابی و ایجاد آرامش سریع سیستم عصبی', 'کاهش تپش قلب عصبی و دلهره', 'تقویت معده و رفع نفخ و دل‌پیچه عصبی', 'نشاط‌آور و کاهش‌دهنده سردردهای عصبی'],
+                ['مصرف زیاد در افراد مبتلا به فشار خون بالا باید با احتیاط باشد', 'در دوران بارداری در مقادیر درمانی زیاد توصیه نمی‌شود'],
+                'caspian', ['شیراز', 'بابل', 'ساری', 'رامسر', 'جهرم'], 'یک قاشق غذاخوری شکوفه خشک را ۱۰ دقیقه در آب جوش دم کرده یا یک استکان عرق آن را بنوشید.'],
+            ['بیدمشک', 'Salix aegyptiaca', 'calming', 'spike', 'سرد و تر', 'گیاه بهاری بسیار معطر که مقوی قلب، آرام‌بخش اعصاب و کاهنده حرارت بدن است.',
+                ['تقویت عضله قلب و آرام‌سازی تپش قلب', 'آرام‌بخش اعصاب و رفع خستگی و بی‌حوصلگی', 'کاهش تب و حرارت درونی بدن', 'تقویت دستگاه گوارش و اشتهاآور ملایم'],
+                ['افراد با فشار خون بسیار پایین باید با عسل مصرف کنند', 'در افراد دارای حساسیت به سالیسیلات‌ها با احتیاط مصرف شود'],
+                'alborz', ['ارومیه', 'سلماس', 'تبریز', 'همدان', 'تهران'], 'نصف استکان عرق بیدمشک را با آب خنک و کمی گلاب یا عسل ترکیب و میل کنید.'],
+            ['نعناع فلفلی', 'Mentha piperita', 'digestion', 'leaf', 'گرم و خشک', 'سرشار از منتول طبیعی؛ سریع‌ترین ضدنفخ، ضداسپاسم و آرام‌بخش روده تحریک‌پذیر.',
+                ['رفع سریع نفخ، دل‌پیچه و علائم روده تحریک‌پذیر (IBS)', 'بازکننده مجاری تنفسی و سینوس‌ها', 'رفع حالت تهوع، سرگیجه و بوی بد دهان', 'افزایش هوشیاری و رفع خستگی'],
+                ['در افراد مبتلا به رفلاکس معده (ترش کردن) دریچه معده را شل کرده و سوزش سر دل را بدتر می‌کند', 'اسانس غلیظ برای نوزادان ممنوع است'],
+                'mediterranean', ['کاشان', 'قمصر', 'اصفهان', 'گیلان', 'شیراز'], 'یک قاشق چای‌خوری برگ خشک را ۷ دقیقه در آب جوش دم کنید.'],
+            ['بومادران', 'Achillea millefolium', 'digestion', 'flower', 'گرم و خشک', 'گیاه شفابخش زخم‌ها و دستگاه گوارش که ضداسپاسم، ضدالتهاب و تنظیم‌کننده خونریزی است.',
+                ['تسکین درد معده، ورم معده و اسپاسم‌های گوارشی', 'بندآورنده خونریزی و التیام‌بخش زخم‌ها و هموروئید', 'تنظیم چرخه قاعدگی و کاهش دردهای شکمی', 'تب‌بر و کمک به درمان سرماخوردگی'],
+                ['در دوران بارداری اکیداً ممنوع است', 'حساسیت در افراد آلرژیک به خانواده کاسنی', 'مصرف طولانی‌مدت بدون وقفه توصیه نمی‌شود'],
+                'alborz', ['دماوند', 'اردبیل', 'کردستان', 'اصفهان', 'آذربایجان'], 'یک قاشق چای‌خوری گل بومادران را ۱۰ دقیقه در آب جوش دم کرده و با عسل بنوشید.'],
+            ['شیرین‌بیان', 'Glycyrrhiza glabra', 'digestion', 'root', 'گرم و تر', 'ریشه‌ای ۵۰ برابر شیرین‌تر از شکر با قدرت شگفت‌انگیز در ترمیم زخم معده و اثنی‌عشر.',
+                ['درمان زخم معده، زخم اثنی‌عشر و رفلاکس و سوزش معده', 'نرم‌کننده گلو، ضدسرفه و درمان گرفتگی صدا', 'تقویت غدد فوق کلیوی و رفع خستگی مزمن', 'روشن‌کننده لک‌های پوستی به صورت موضعی'],
+                ['هشدار: مصرف زیاد یا مداوم باعث احتباس آب، کاهش پتاسیم و افزایش شدید فشار خون می‌شود', 'در بیماران فشار خونی، قلبی، کلیوی و بارداری ممنوع است'],
+                'zagros', ['مرودشت', 'شیراز', 'کرمانشاه', 'خوزستان', 'تبریز'], 'یک تکه کوچک ریشه را ۱۰ دقیقه ملایم بجوشانید و نیم ساعت قبل غذا بنوشید (حداکثر ۲ هفته).'],
+            ['زیره سبز', 'Cuminum cyminum', 'digestion', 'seed', 'گرم و خشک', 'ادویه اصیل ایرانی که آتش هاضمه را روشن کرده، نفخ را از بین می‌برد و چربی‌سوز است.',
+                ['رفع شدیدترین نفخ معده و روده و کمک به هضم غذا', 'افزایش متابولیسم و کمک به کاهش وزن و چربی شکمی', 'افزایش شیر مادران شیرده', 'سرشار از آهن و آنتی‌اکسیدان'],
+                ['مصرف بیش‌ازحد در افراد گرم‌مزاج موجب خشکی پوست و زردی چهره می‌شود', 'در بارداری در مقادیر دارویی زیاد مصرف نشود'],
+                'desert', ['کرمان', 'سبزوار', 'یزد', 'سمنان', 'خراسان رضوی'], 'یک قاشق چای‌خوری زیره سبز را ۸ دقیقه در آب جوش دم کرده و پس از غذا میل کنید.'],
+            ['زیره سیاه', 'Carum carvi', 'digestion', 'seed', 'گرم و خشک', 'زیره کوهی معطر کرمان که ضداسپاسم قوی روده، لاغرکننده و مقوی معده است.',
+                ['درمان دل‌پیچه، نفخ و سوءهاضمه مزمن', 'کمک به لاغری و کاهش اشتهای کاذب', 'تنظیم‌کننده قند و چربی خون', 'رفع بوی بد دهان ناشی از ضعف معده'],
+                ['در بیماران مبتلا به بیماری‌های کلیوی و بارداری با احتیاط مصرف شود', 'مصرف زیاد باعث کاهش قند خون می‌شود'],
+                'zagros', ['کرمان (بافت و بردسیر)', 'ارتفاعات البرز', 'آذربایجان', 'لرستان'], 'یک قاشق چای‌خوری زیره سیاه را کوبیده و ۱۰ دقیقه در آب داغ دم کنید.'],
+            ['رازیانه', 'Foeniculum vulgare', 'digestion', 'seed', 'گرم و خشک', 'گیاهی شیرین و معطر که هم دوست دستگاه گوارش است و هم تنظیم‌کننده هورمون‌های زنانه.',
+                ['درمان نفخ، سوزش معده و یبوست خفیف', 'افزایش شیر مادر و تنظیم قاعدگی در بانوان', 'خلط‌آور و تسکین‌دهنده سرفه', 'تقویت بینایی و خوشبوکننده نفس'],
+                ['به دلیل اثرات شبه‌استروژنی، در مردان مصرف مداوم توصیه نمی‌شود', 'در سرطان‌های وابسته به هورمون و بارداری ممنوع است'],
+                'mediterranean', ['همدان', 'نهاوند', 'تویسرکان', 'اصفهان', 'فارس'], 'یک قاشق چای‌خوری بذر رازیانه نیم‌کوب را ۱۰ دقیقه در آب جوش دم کنید.'],
+            ['آویشن شیرازی', 'Zataria multiflora', 'immunity', 'leaf', 'گرم و خشک', 'آنتی‌بیوتیک طبیعی کوهستان‌های ایران، سرشار از تیمول و کارواکرول برای ریه و ایمنی.',
+                ['ضدسرفه قوی، خلط‌آور و پاکسازی ریه و برونشیت', 'تقویت سیستم ایمنی در برابر سرماخوردگی و آنفولانزا', 'ضدعفونی‌کننده قوی دستگاه گوارش', 'کاهش دردهای مفصلی و رماتیسمی'],
+                ['در دوران بارداری به دلیل تحریک رحم ممنوع است', 'مصرف زیاد در افراد با فشار خون بالا باعث افزایش فشار می‌شود'],
+                'zagros', ['شیراز', 'جهرم', 'یزد', 'کرمان', 'بندرعباس'], 'یک قاشق چای‌خوری آویشن خشک را با یک برش لیمو ۱۰ دقیقه دم کرده و با عسل بنوشید.'],
+            ['زنجبیل', 'Zingiber officinale', 'immunity', 'root', 'گرم و خشک', 'ریشه‌ای پرانرژی و حرارت‌بخش با جینجرول که ضدتهوع، ضدالتهاب و محرک ایمنی است.',
+                ['درمان سریع تهوع (تهوع سفر و معده)', 'افزایش گرمای بدن و تسکین گلودرد و سرماخوردگی', 'کاهش دردهای آرتروز و کوفتگی عضلات', 'افزایش متابولیسم و چربی‌سوزی'],
+                ['مصرف بیش از ۴ گرم در روز باعث سوزش معده و اسهال می‌شود', 'تداخل با داروهای رقیق‌کننده خون (آسپرین و وارفارین)', 'در سنگ صفرا با احتیاط مصرف شود'],
+                'tropical', ['مازندران (گلخانه‌ای)', 'هرمزگان', 'خوزستان'], 'دو برش نازک زنجبیل تازه را ۱۰ دقیقه در آب جوش دم کرده و با عسل و لیمو بنوشید.'],
+            ['اکیناسه (سرخارگل)', 'Echinacea purpurea', 'immunity', 'flower', 'معتدل', 'مشهورترین گیاه تقویت‌کننده سیستم ایمنی در جهان که طول دوره سرماخوردگی را نصف می‌کند.',
+                ['افزایش چشمگیر فعالیت گلبول‌های سفید و ایمنی بدن', 'پیشگیری و کاهش شدت آنفولانزا و سرماخوردگی', 'ضدالتهاب و تسریع بهبود عفونت‌های تنفسی', 'ضدعفونی‌کننده زخم‌ها و عفونت‌های پوستی'],
+                ['در افراد مبتلا به بیماری‌های خودایمنی (لوپوس، ام‌اس، روماتیسم مفصلی) ممنوع است', 'نباید بیش از ۸ هفته متوالی مصرف شود'],
+                'mediterranean', ['کرج', 'تهران', 'اصفهان', 'گیلان', 'همدان'], 'یک قاشق چای‌خوری گل و برگ خشک سرخارگل را ۱۰ دقیقه در آب جوش دم کنید.'],
+            ['زوفا', 'Hyssopus officinalis', 'immunity', 'spike', 'گرم و خشک', 'گیاه مقدس و دارویی با گل‌های آبی‌بنفش که متخصص پاکسازی ریه، آسم و سرفه‌های خلط‌دار است.',
+                ['پاکسازی ریه از خلط غلیظ و درمان برونشیت و آسم خفیف', 'تسکین سرفه‌های مزمن و تنگی نفس', 'تقویت سیستم ایمنی و ضدویروس', 'رفع نفخ و تقویت معده'],
+                ['در افراد مبتلا به فشار خون بالا و صرع ممنوع است', 'در دوران بارداری مصرف نشود'],
+                'alborz', ['آذربایجان', 'اردبیل', 'کردستان', 'ارتفاعات البرز'], 'یک قاشق چای‌خوری سرشاخه گلدار زوفا را ۸ دقیقه در آب جوش دم کرده و با عسل بنوشید.'],
+            ['زعفران (طلای سرخ)', 'Crocus sativus', 'heart', 'flower', 'گرم و خشک', 'گران‌بهاترین ادویه دارویی جهان؛ شادی‌بخش قلب، ضدافسردگی و محافظ عروق و چشم.',
+                ['نشاط‌آور طبیعی، ضدافسردگی و کاهش استرس', 'بهبود گردش خون، تقویت عضله قلب و کاهش چربی خون', 'محافظت از شبکیه چشم به لطف کروسین و سافرانال', 'کاهش علائم سندرم پیش از قاعدگی'],
+                ['مصرف بیش از ۳ گرم در روز سمی است', 'در سه‌ماهه اول بارداری مصرف مقادیر دارویی خطر سقط دارد', 'در افراد بسیار گرم‌مزاج مصرف زیاد باعث سرگیجه می‌شود'],
+                'desert', ['قائنات', 'تربت حیدریه', 'گناباد', 'بیرجند', 'نیشابور'], 'چند رشته زعفران سابیده را روی یخ یا آب جوش دم کرده و به دمنوش اضافه کنید.'],
+            ['زالزالک (کیالک)', 'Crataegus oxyacantha', 'heart', 'berry', 'سرد و خشک', 'مهم‌ترین گیاه دارویی جهان برای تقویت عضله قلب، تنظیم فشار خون و باز کردن عروق کرونر.',
+                ['تقویت قدرت انقباض عضله قلب و بهبود نارسایی خفیف قلبی', 'تنظیم فشار خون (چه فشار بالا و چه فشار پایین)', 'کاهش کلسترول بد و جلوگیری از تصلب شرایین', 'کاهش تپش قلب و اضطراب'],
+                ['تداخل با داروهای قلبی (دیگوکسین، بتابلاکرها و داروهای فشار خون)؛ مصرف همزمان نیازمند نظر پزشک است', 'در بارداری و شیردهی مصرف نشود'],
+                'zagros', ['کردستان', 'لرستان', 'آذربایجان', 'گیلان', 'همدان'], 'یک قاشق غذاخوری میوه و گل خشک زالزالک را ۱۵ دقیقه در آب جوش دم کنید.'],
+            ['چای ترش (چای مکی)', 'Hibiscus sabdariffa', 'heart', 'flower', 'سرد و خشک', 'گلبرگ‌های یاقوتی ترش‌مزه که به اندازه داروهای استاندارد فشار خون بالا را کاهش می‌دهد.',
+                ['کاهش مؤثر فشار خون سیستولیک و دیاستولیک', 'کاهش کلسترول و تری‌گلیسیرید خون', 'خنک‌کننده کبد، رفع عطش و سرشار از ویتامین C', 'کمک به کاهش وزن و پاکسازی بدن'],
+                ['افراد دارای فشار خون پایین نباید مصرف کنند', 'در دوران بارداری و شیردهی ممنوع است', 'اسیدیته بالایی دارد؛ پس از مصرف دهان را با آب بشویید'],
+                'tropical', ['سیستان و بلوچستان', 'خوزستان', 'هرمزگان', 'فارس'], 'یک قاشق غذاخوری گلبرگ چای ترش را ۱۰ دقیقه در آب داغ دم کرده و میل کنید.'],
+            ['کاسنی', 'Cichorium intybus', 'liver', 'flower', 'سرد و تر', 'دوست شماره یک کبد و صفرا؛ گل‌های آبی آسمانی که حرارت کبد و چربی خون را خاموش می‌کند.',
+                ['درمان کبد چرب و تنظیم آنزیم‌های کبدی', 'کاهش کلسترول و تصفیه خون از سموم', 'برطرف‌کننده جوش‌های صورت ناشی از گرمی کبد', 'سرشار از اینولین برای تقویت باکتری‌های مفید روده'],
+                ['در افراد بسیار سردمزاج ممکن است باعث ضعف معده یا نفخ شود', 'در افراد دارای سنگ بزرگ کیسه صفرا با احتیاط مصرف شود'],
+                'alborz', ['آذربایجان', 'همدان', 'کرمانشاه', 'اصفهان', 'تهران'], 'نصف استکان عرق کاسنی را با نصف استکان آب رقیق کرده و صبح ناشتا بنوشید.'],
+            ['شاتره', 'Fumaria officinalis', 'liver', 'leaf', 'سرد و خشک', 'یار همیشگی کاسنی در طب سنتی؛ پاک‌کننده کبد، صفرابر و درمان‌کننده خارش و اگزمای پوستی.',
+                ['پاکسازی عمیق کبد و کیسه صفرا', 'درمان خارش‌های پوستی، اگزما و جوش‌های ناشی از غلظت خون', 'کاهش غلظت خون و صفرا', 'اشتهاآور و مقوی معده'],
+                ['در دوران بارداری و شیردهی مصرف نشود', 'مصرف بسیار زیاد بدون وقفه توصیه نمی‌شود'],
+                'mediterranean', ['فارس', 'اصفهان', 'تهران', 'همدان', 'خراسان'], 'عرق شاتره و عرق کاسنی را به نسبت مساوی مخلوط کرده و روزی یک استکان بنوشید.'],
+            ['خارمریم (ماریتیغال)', 'Silybum marianum', 'liver', 'flower', 'گرم و خشک', 'قوی‌ترین گیاه بازسازی‌کننده سلول‌های کبدی در جهان؛ حاوی سیلیمارین برای کبد چرب و هپاتیت.',
+                ['بازسازی سلول‌های آسیب‌دیده کبد و درمان کبد چرب', 'پاکسازی کبد از سموم دارویی، شیمیایی و الکل', 'کاهش آنزیم‌های کبدی (ALT و AST) و کلسترول', 'محافظت از کیسه صفرا و کمک به کنترل قند خون'],
+                ['حساسیت در افراد آلرژیک به خانواده کاسنی', 'در بارداری و شیردهی بدون نظر پزشک مصرف نشود', 'تداخل احتمالی با برخی داروهای متابولیزه‌شونده در کبد'],
+                'mediterranean', ['خوزستان', 'فارس', 'گلستان', 'کرمانشاه', 'مازندران'], 'یک قاشق چای‌خوری بذر خارمریم کوبیده را ۱۵ دقیقه در آب جوش دم کرده و صاف کنید.'],
+            ['رزماری (اکلیل کوهی)', 'Salvia rosmarinus', 'skin', 'leaf', 'گرم و خشک', 'بهترین محرک طبیعی رشد مو در جهان؛ هم‌تراز ماینوکسیدیل در افزایش گردش خون پوست سر.',
+                ['تحریک رشد مو، توقف ریزش مو و ضخیم شدن تار مو', 'افزایش تمرکز، حافظه و هوشیاری ذهنی', 'سرشار از اسید کارنوزیک ضدالتهاب و ضدپیری', 'بهبود گردش خون محیطی'],
+                ['اسانس خالص رزماری را هرگز بدون روغن حامل به پوست نزنید', 'در افراد مبتلا به صرع و فشار خون بسیار بالا مصرف خوراکی زیاد ممنوع است'],
+                'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'کیش', 'مشهد'], 'یک مشت برگ رزماری را ۱۵ دقیقه بجوشانید و پس از سرد شدن به ریشه مو اسپری کنید.'],
+            ['گل محمدی', 'Rosa damascena', 'skin', 'flower', 'معتدل رو به گرم', 'نماد عطر و زیبایی ایران (کاشان)؛ شاداب‌کننده پوست، ضدافسردگی و ملین ملایم.',
+                ['شاداب‌سازی، آبرسانی و ضدالتهاب قوی پوست', 'آرام‌بخش اعصاب، ضدافسردگی و مقوی قلب', 'درمان یبوست خفیف و پاکسازی دستگاه گوارش', 'سرشار از ویتامین C و آنتی‌اکسیدان‌های ضدچروک'],
+                ['مصرف بسیار زیاد گلاب یا غنچه ممکن است باعث اسهال ملایم شود'],
+                'mediterranean', ['کاشان', 'قمصر', 'نیاسر', 'داراب', 'میمند فارس'], 'چند غنچه گل محمدی را در چای یا آب جوش دم کنید؛ گلاب را نیز به عنوان تونر پوست به کار ببرید.'],
+            ['آلوئه‌ورا (صبر زرد)', 'Aloe barbadensis miller', 'skin', 'leaf', 'سرد و تر', 'گیاه هزاردرمان با ژل شفاف آبرسان برای ترمیم سوختگی، جوان‌سازی پوست و بهبود گوارش.',
+                ['ترمیم فوری آفتاب‌سوختگی، زخم و التهابات پوستی', 'آبرسانی عمیق پوست و تحریک تولید کلاژن', 'تسکین رفلاکس معده و یبوست (فقط ژل شفاف بدون شیره زرد)', 'کاهش قند خون و التهابات لثه'],
+                ['هشدار: لایه زردرنگ زیر پوست برگ (لاتکس/آلوئین) مسهل بسیار قوی و سمی است و باید کاملاً شسته شود؛ مصرف خوراکی در بارداری ممنوع است'],
+                'tropical', ['بوشهر', 'هرمزگان', 'یزد', 'شیراز', 'کشت گلخانه‌ای'], 'ژل شفاف داخل برگ را کاملاً بشویید و مستقیماً روی پوست تمیز بمالید.'],
+            ['زردچوبه', 'Curcuma longa', 'joints', 'root', 'گرم و خشک', 'طلای ضدالتهاب طبیعت؛ حاوی کورکومین که قدرتی هم‌تراز داروهای ضدالتهاب برای آرتروز دارد.',
+                ['کاهش شدید درد و التهاب مفاصل، آرتروز و روماتیسم', 'محافظت از کبد و مغز در برابر آلزایمر', 'ضدسرطان قوی و آنتی‌اکسیدان سلولی', 'بهبود زخم‌ها و شفاف‌سازی پوست'],
+                ['جذب کورکومین بسیار کم است؛ حتماً باید با کمی فلفل سیاه (پیپرین) و روغن سالم مصرف شود', 'در سنگ صفرای بزرگ و انسداد مجرا ممنوع است', 'تداخل با داروهای رقیق‌کننده خون'],
+                'tropical', ['وارداتی - کشت آزمایشی جنوب ایران'], 'نصف قاشق چای‌خوری زردچوبه را با نوک قاشق فلفل سیاه در شیر گرم یا آب جوش حل کنید (شیر طلایی).'],
+            ['کندر (صمغ کندر)', 'Boswellia sacra', 'joints', 'resin', 'گرم و خشک', 'ضدالتهاب شگفت‌انگیز مفاصل (حاوی اسید بوسولیک) و تقویت‌کننده بی‌نظیر حافظه و تمرکز.',
+                ['کاهش درد و خشکی مفاصل در آرتروز زانو و کمر', 'تقویت حافظه، تمرکز و جلوگیری از فراموشی', 'کاهش التهابات روده (کولیت اولسراتیو) و آسم', 'خوشبوکننده دهان و تقویت لثه'],
+                ['مصرف بیش‌ازحد در دوران بارداری (به‌ویژه ماه‌های اول) توصیه نمی‌شود', 'در افراد بسیار گرم‌مزاج مصرف زیاد باعث خشکی و بی‌خوابی می‌شود'],
+                'tropical', ['وارداتی از عمان و یمن - عطاری‌های ایران'], 'یک نخود کندر خوراکی را شب در آب خیس کرده و صبح آب آن را بنوشید یا بجوید.'],
+            ['گزنه (گزنه دوپایه)', 'Urtica dioica', 'joints', 'leaf', 'گرم و خشک', 'گیاه پرخاصیت سرشار از آهن، سیلیس و بور؛ ضدالتهاب مفاصل، کاهنده قند و درمان بزرگی پروستات.',
+                ['کاهش دردهای مفصلی، آرتروز و نقرس', 'درمان کم‌خونی فقر آهن و تصفیه خون', 'کاهش علائم بزرگی خوش‌خیم پروستات (BPH)', 'تنظیم قند خون و جلوگیری از ریزش مو'],
+                ['برگ تازه گزنه به پوست نیش می‌زند (پس از خشک شدن یا جوشاندن بی‌خطر است)', 'تداخل با داروهای فشار خون، دیابت و رقیق‌کننده‌های خون', 'در بارداری ممنوع است'],
+                'caspian', ['گیلان', 'مازندران', 'آذربایجان', 'کردستان', 'تهران'], 'یک قاشق غذاخوری برگ خشک گزنه را ۱۰ دقیقه در آب جوش دم کنید.'],
+            ['دم‌اسبی', 'Equisetum arvense', 'kidney', 'leaf', 'سرد و خشک', 'گیاهی باستانی سرشار از سیلیس؛ ادرارآور قوی، دفع‌کننده سنگ کلیه و استحکام‌بخش ناخن و استخوان.',
+                ['افزایش حجم ادرار و دفع شن و سنگ‌های ریز کلیه', 'سرشار از سیلیس برای استحکام ناخن، مو و استخوان‌ها', 'ترمیم زخم‌ها و بندآورنده خونریزی', 'کاهش ورم پاها و احتباس آب'],
+                ['هشدار: مصرف طولانی‌مدت (بیش از ۳ هفته) باعث کاهش ویتامین B1 (تیامین) در بدن می‌شود', 'در بیماران کلیوی شدید، قلبی و بارداری ممنوع است'],
+                'caspian', ['گیلان', 'مازندران', 'آذربایجان', 'کردستان'], 'یک قاشق چای‌خوری گیاه خشک دم‌اسبی را ۱۰ دقیقه در آب جوش دم کنید (حداکثر ۲ تا ۳ هفته).'],
+            ['کاکل ذرت', 'Zea mays silk', 'kidney', 'spike', 'سرد و تر', 'رشته‌های ابریشمی ذرت که بهترین تسکین‌دهنده سوزش ادرار، عفونت مثانه و دفع سنگ کلیه است.',
+                ['درمان سریع سوزش ادرار و عفونت‌های مجاری ادراری', 'کمک به دفع شن و سنگ‌های ریز کلیه', 'کاهش التهاب مثانه و پروستات', 'کاهش فشار خون و ورم بدن'],
+                ['در افرادی که داروهای ادرارآور یا فشار خون مصرف می‌کنند ممکن است پتاسیم را کاهش دهد'],
+                'caspian', ['دشت مغان', 'مازندران', 'خوزستان', 'فارس', 'کرمانشاه'], 'یک قاشق غذاخوری کاکل ذرت خشک و تمیز را ۱۰ دقیقه در آب جوش دم کنید.'],
+            ['خارخاسک', 'Tribulus terrestris', 'kidney', 'seed', 'گرم و خشک', 'گیاه خاردار پرخاصیت که هم سنگ‌شکن قوی کلیه است و هم تنظیم‌کننده هورمون‌ها و انرژی بدنی.',
+                ['خرد کردن و دفع سنگ‌های کلیه و مثانه', 'درمان عفونت و سوزش مجاری ادراری', 'تقویت قوای جسمی، ورزشی و تنظیم هورمون‌ها', 'کاهش چربی و قند خون'],
+                ['در دوران بارداری و شیردهی ممنوع است', 'در بیماران دارای بزرگی بدخیم پروستات با پزشک مشورت شود'],
+                'desert', ['یزد', 'اصفهان', 'خراسان', 'فارس', 'تهران'], 'یک قاشق غذاخوری میوه خارخاسک نیم‌کوب را ۱۵ دقیقه در آب بجوشانید و صاف کنید.'],
+            ['پنج‌انگشت (ویتکس)', 'Vitex agnus-castus', 'women', 'berry', 'گرم و خشک', 'مشهورترین گیاه تنظیم‌کننده هورمون‌های زنانه؛ درمان سندرم پیش از قاعدگی (PMS) و تنبلی تخمدان.',
+                ['تنظیم چرخه قاعدگی و بهبود علائم تنبلی تخمدان (PCOS)', 'کاهش شدید علائم PMS (درد سینه، عصبانیت و نفخ)', 'کاهش سطح پرولاکتین بالا و کمک به باروری', 'کاهش گرگرفتگی دوران یائسگی'],
+                ['در دوران بارداری و شیردهی اکیداً ممنوع است', 'تداخل با قرص‌های ضدبارداری و داروهای هورمونی'],
+                'mediterranean', ['فارس', 'کرمان', 'اصفهان', 'خوزستان', 'هرمزگان'], 'یک قاشق چای‌خوری میوه خشک پنج‌انگشت را ۱۰ دقیقه در آب جوش دم کرده و صبح ناشتا بنوشید.'],
+            ['مریم‌گلی', 'Salvia officinalis', 'women', 'leaf', 'گرم و خشک', 'گیاهی با نام «نجات‌دهنده»؛ دشمن تعریق شبانه، گرگرفتگی یائسگی و عفونت‌های دهان و گلو.',
+                ['کاهش چشمگیر گرگرفتگی و تعریق زیاد (به‌ویژه در یائسگی)', 'درمان فوری گلودرد، لوزه و آفت دهان با غرغره', 'تقویت حافظه و تمرکز ذهنی', 'تنظیم قند و چربی خون'],
+                ['در دوران بارداری و شیردهی اکیداً ممنوع است (شیر مادر را خشک می‌کند)', 'مصرف طولانی‌مدت در دوزهای بالا به دلیل وجود توژون توصیه نمی‌شود'],
+                'mediterranean', ['کرج', 'تهران', 'اصفهان', 'شیراز', 'همدان'], 'یک قاشق چای‌خوری برگ خشک مریم‌گلی را ۸ دقیقه در آب جوش دم کنید.'],
+            ['جینسینگ آسیایی (جینسینگ قرمز)', 'Panax ginseng', 'energy', 'root', 'گرم و خشک', 'پادشاه گیاهان نیروزا؛ افزایش‌دهنده انرژی جسمی و ذهنی، تقویت‌کننده ایمنی و قوای جنسی.',
+                ['رفع خستگی مزمن و افزایش چشمگیر انرژی و استقامت', 'تقویت حافظه، تمرکز و عملکرد شناختی مغز', 'تقویت سیستم ایمنی و بهبود گردش خون', 'تنظیم قند خون و کاهش استرس'],
+                ['مصرف بیش‌ازحد باعث بی‌خوابی، تپش قلب و افزایش فشار خون می‌شود', 'تداخل با داروهای رقیق‌کننده خون و دیابت', 'در بارداری و کودکان مصرف نشود'],
+                'caspian', ['وارداتی از کره و چین - عطاری‌های معتبر'], 'دو برش نازک ریشه جینسینگ را ۱۵ دقیقه در آب داغ دم کرده و صبح‌ها میل کنید.'],
+            ['جینکوبیلوبا (کهن‌دار)', 'Ginkgo biloba', 'energy', 'leaf', 'معتدل', 'فسیل زنده گیاهان؛ افزایش‌دهنده جریان خون مویرگی مغز برای تقویت حافظه، تمرکز و رفع وزوز گوش.',
+                ['تقویت حافظه، تمرکز و پیشگیری از زوال عقل و آلزایمر', 'بهبود گردش خون مغز، چشم‌ها و دست و پاهای سرد', 'کاهش سرگیجه و وزوز گوش با منشأ عروقی', 'آنتی‌اکسیدان قوی محافظ سلول‌های عصبی'],
+                ['تداخل با داروهای رقیق‌کننده خون (آسپرین، وارفارین) و افزایش خطر خونریزی', 'پیش از جراحی باید مصرف آن متوقف شود'],
+                'caspian', ['تهران', 'گیلان', 'مازندران', 'اصفهان'], 'یک قاشق چای‌خوری برگ خشک جینکو را ۱۰ دقیقه در آب جوش دم کنید.'],
+            ['اشواگاندا (جینسینگ هندی)', 'Withania somnifera', 'energy', 'root', 'گرم و تر', 'قوی‌ترین آداپتوژن طبیعت؛ کاهش‌دهنده هورمون استرس (کورتیزول) و افزایش‌دهنده انرژی و آرامش همزمان.',
+                ['کاهش شدید استرس، اضطراب و سطح کورتیزول خون', 'افزایش انرژی، قدرت عضلانی و استقامت ورزشی', 'بهبود کیفیت خواب عمیق و رفع فرسودگی شغلی', 'تنظیم عملکرد تیروئید و تقویت باروری'],
+                ['در دوران بارداری اکیداً ممنوع است', 'در بیماران خودایمنی و پرکاری تیروئید با پزشک مشورت شود'],
+                'desert', ['سیستان و بلوچستان (بومی جنوب شرق)', 'وارداتی'], 'نصف قاشق چای‌خوری پودر ریشه اشواگاندا را در شیر گرم یا آب ولرم حل کرده و میل کنید.'],
+            ['دارچین', 'Cinnamomum verum', 'metabolic', 'root', 'گرم و خشک', 'ادویه معطر و شیرین که حساسیت سلول‌ها به انسولین را بالا برده و قند خون را تنظیم می‌کند.',
+                ['کاهش قند خون ناشتا و بهبود حساسیت به انسولین', 'افزایش متابولیسم، گرمازایی و کمک به لاغری', 'کاهش کلسترول و تری‌گلیسیرید', 'ضدباکتری، ضدقارچ و بهبود گردش خون'],
+                ['دارچین کاسیا (چینی) حاوی کومارین بالایی است که در مصرف زیاد برای کبد مضر است؛ از دارچین سیلان استفاده کنید', 'در بارداری در دوزهای دارویی زیاد پرهیز شود'],
+                'tropical', ['وارداتی - عطاری‌های سراسر ایران'], 'یک تکه چوب دارچین سیلان را ۱۰ دقیقه در آب جوش دم کرده و میل کنید.'],
+            ['سیاه‌دانه', 'Nigella sativa', 'metabolic', 'seed', 'گرم و خشک', 'دانه‌های سیاه پرخاصیت سرشار از تیموکینون؛ درمان همه‌چیز جز مرگ در احادیث و طب سنتی.',
+                ['تنظیم قند خون، فشار خون و کلسترول', 'تقویت چشمگیر سیستم ایمنی و ضدالتهاب قوی', 'کاهش علائم آسم و حساسیت‌های فصلی', 'افزایش شیر مادر و بهبود گوارش'],
+                ['سیاه‌دانه کوبیده شده اگر بیش از چند ساعت بماند اکسید و سمی می‌شود؛ بلافاصله پس از نیم‌کوب کردن با عسل مخلوط شود', 'در بارداری ممنوع است'],
+                'mediterranean', ['اصفهان', 'فارس', 'خراسان', 'همدان', 'یزد'], 'یک قاشق چای‌خوری سیاه‌دانه تازه نیم‌کوب را بلافاصله با یک قاشق عسل مخلوط و میل کنید (دوسین).'],
+            ['شنبلیله (تخم شنبلیله)', 'Trigonella foenum-graecum', 'metabolic', 'seed', 'گرم و خشک', 'سرشار از فیبر گالاکتومانان؛ یکی از قوی‌ترین دانه‌های کاهنده قند خون و کلسترول.',
+                ['کاهش چشمگیر قند خون ناشتا و HbA1c در دیابت نوع ۲', 'کاهش کلسترول و تری‌گلیسیرید', 'افزایش چشمگیر شیر مادران شیرده', 'تقویت رشد مو و جلوگیری از شوره'],
+                ['در بیماران دیابتی مصرف همزمان با داروهای قند خون می‌تواند باعث افت شدید قند شود', 'در بارداری ممنوع است'],
+                'mediterranean', ['خوزستان', 'اصفهان', 'فارس', 'کرمان', 'آذربایجان'], 'یک قاشق چای‌خوری تخم شنبلیله را شب در آب خیس کرده و صبح دانه و آب آن را میل کنید.']
+        ];
+
+        // بخش دوم داده‌ها: بیش از ۳۸۰ گیاه دارویی واقعی دیگر برای دستیابی به بیش از ۴۲۰ گیاه دارویی کامل
+        const massiveHerbsSpecs = [
+            // آرام‌بخش، خواب و اعصاب (calming) - ۳۸ مورد
+            ['گل ساعتی (پاسی‌فلورا)', 'Passiflora incarnata', 'calming', 'flower', 'معتدل', 'افزایش گابا در مغز؛ درمان سریع اضطراب و بهبود خواب شبانه.', 'caspian', ['لاهیجان', 'چالوس', 'تنکابن']],
+            ['رازک', 'Humulus lupulus', 'calming', 'flower', 'سرد و خشک', 'خواب‌آور قوی و آرام‌بخش سیستم عصبی و کاهش‌دهنده تنش.', 'caspian', ['آستارا', 'تالش', 'گرگان']],
+            ['گل راعی (علف چای)', 'Hypericum perforatum', 'calming', 'flower', 'گرم و خشک', 'مشهورترین گیاه ضدافسردگی طبیعی و بهبوددهنده خلق‌وخو.', 'alborz', ['اردبیل', 'گیلان', 'کردستان']],
+            ['زیرفون (نمدار)', 'Tilia platyphyllos', 'calming', 'flower', 'گرم و خشک', 'آرام‌سازی اعصاب، درمان بی‌خوابی و کاهنده فشار خون عصبی.', 'caspian', ['گرگان', 'نور', 'رشت', 'تهران']],
+            ['فرنجمشک', 'Dracocephalum moldavica', 'calming', 'leaf', 'گرم و خشک', 'مقوی قلب، مغز و معده؛ برطرف‌کننده وحشت و تپش قلب عصبی.', 'alborz', ['تبریز', 'ارومیه', 'همدان', 'کرج']],
+            ['وارنگ‌بو', 'Nepeta crispa', 'calming', 'spike', 'گرم و خشک', 'گیاه بومی کوه الوند با عطر نعنایی-لیمویی فوق‌العاده آرام‌بخش.', 'zagros', ['همدان', 'لرستان', 'کرمانشاه']],
+            ['اسطوخودوس فرانسوی (استخودوس)', 'Lavandula stoechas', 'calming', 'spike', 'گرم و خشک', 'پاک‌کننده اخلاط مغزی، رفع سردردهای مزمن و آرام‌بخش اعصاب.', 'mediterranean', ['فارس', 'هرمزگان', 'کرمان']],
+            ['یاس رازقی', 'Jasminum sambac', 'calming', 'flower', 'گرم و تر', 'کاهش استرس و اضطراب و ایجاد نشاط ذهنی از طریق عطر و دمنوش.', 'caspian', ['گیلان', 'مازندران', 'شیراز']],
+            ['نرگس شیراز', 'Narcissus tazetta', 'calming', 'flower', 'گرم و خشک', 'بازکننده انسدادهای مغز و آرام‌سازی اعصاب با استنشاق عطر گل تازه.', 'mediterranean', ['شیراز', 'کازرون', 'بهبهان']],
+            ['پیچ امین‌الدوله', 'Lonicera caprifolium', 'calming', 'flower', 'سرد و تر', 'آرام‌سازی اعصاب، ضدالتهاب گلو و تب‌بر طبیعی.', 'caspian', ['گیلان', 'مازندران', 'تهران']],
+            ['شاه‌اسپرغم (ریحان کوهی)', 'Ocimum basilicum var.', 'calming', 'leaf', 'گرم و خشک', 'مقوی دل و دماغ، ضدافسردگی ملایم و هضم‌کننده غذا.', 'mediterranean', ['شیراز', 'کاشان', 'تهران']],
+            ['گل اقاقیا', 'Robinia pseudoacacia', 'calming', 'flower', 'معتدل', 'آرام‌بخش معده عصبی، ضداسپاسم و کاهنده تنش روزانه.', 'alborz', ['تهران', 'کرج', 'اصفهان', 'مشهد']],
+            ['گل ابریشم (شب‌خسب)', 'Albizia julibrissin', 'calming', 'flower', 'معتدل', 'در طب شرق به «درخت شادی» برای درمان غم و بی‌خوابی معروف است.', 'caspian', ['رشت', 'لاهیجان', 'ساری', 'گرگان']],
+            ['برگ پرتقال', 'Citrus sinensis leaf', 'calming', 'leaf', 'گرم و خشک', 'آرام‌سازی اعصاب، رفع تپش قلب خفیف و بهبود خواب شبانه.', 'caspian', ['بابل', 'ساری', 'جیرفت', 'تنکابن']],
+            ['برگ لیمو ترش', 'Citrus limon leaf', 'calming', 'leaf', 'سرد و خشک', 'مسکن سردردهای تنشی، آرام‌بخش معده و رفع بی‌خوابی.', 'tropical', ['جهرم', 'میناب', 'رودان', 'شیراز']],
+            ['چای کوهی (کلکنه)', 'Stachys lavandulifolia', 'calming', 'spike', 'گرم و خشک', 'گیاه کوهستانی ایران؛ ضدافسردگی، آرام‌بخش اعصاب و مسکن درد مفاصل.', 'zagros', ['کردستان', 'لرستان', 'چهارمحال', 'همدان']],
+            ['بادرشبویه', 'Dracocephalum kotschyi', 'calming', 'leaf', 'گرم و خشک', 'گیاه معطر انحصاری ارتفاعات ایران با خواص آرام‌بخش و ضددرد.', 'alborz', ['اصفهان', 'دماوند', 'آذربایجان']],
+            ['سنبل هندی (جتامانسی)', 'Nardostachys jatamansi', 'calming', 'root', 'گرم و خشک', 'ریشه معطر آرام‌بخش عمیق سیستم عصبی و تقویت‌کننده حافظه.', 'alborz', ['وارداتی - عطاری‌های معتبر']],
+            ['کاوا کاوا', 'Piper methysticum', 'calming', 'root', 'گرم و تر', 'ریشه آرام‌بخش اقیانوسیه برای کاهش اضطراب شدید و تنش عضلانی.', 'tropical', ['وارداتی - مکمل‌های گیاهی']],
+            ['پوست ماگنولیا', 'Magnolia officinalis', 'calming', 'root', 'گرم و خشک', 'کاهش‌دهنده کورتیزول استرس و بهبوددهنده کیفیت خواب عمیق.', 'caspian', ['وارداتی - داروخانه‌ها']],
+            ['اسکالکپ (علف جمجمه)', 'Scutellaria lateriflora', 'calming', 'flower', 'سرد و خشک', 'آرام‌بخش سیستم عصبی، ضداسپاسم و کاهنده تنش‌های فکری.', 'caspian', ['وارداتی - فروشگاه‌های دمنوش']],
+            ['علف لیمو (لمون‌گراس)', 'Cymbopogon citratus', 'calming', 'leaf', 'گرم و خشک', 'آرام‌بخش اعصاب، ضدنفخ، ضدقارچ و کاهنده فشار و کلسترول.', 'tropical', ['هرمزگان', 'خوزستان', 'کشت گلخانه‌ای']],
+            ['به‌لیمو', 'Aloysia citrodora', 'calming', 'leaf', 'گرم و خشک', 'برگ‌های فوق‌العاده خوش‌عطر لیمویی؛ بهترین دمنوش عصرانه برای آرامش اعصاب.', 'caspian', ['گیلان', 'مازندران', 'تهران', 'شیراز']],
+            ['گل شقایق', 'Papaver rhoeas', 'calming', 'flower', 'سرد و تر', 'گلبرگ‌های سرخ بهاری؛ آرام‌بخش سرفه‌های خشک و بی‌خوابی خفیف.', 'alborz', ['کردستان', 'آذربایجان', 'فارس']],
+            ['تخم خشخاش خوراکی', 'Papaver somniferum seed', 'calming', 'seed', 'سرد و تر', 'دانه‌های مغذی سرشار از کلسیم و منیزیم برای خواب آرام.', 'mediterranean', ['فارس', 'اصفهان', 'کرمان']],
+            ['شاهدانه (بذر کنف)', 'Cannabis sativa seed', 'calming', 'seed', 'گرم و خشک', 'بمب امگا ۳، امگا ۶ و پروتئین گیاهی برای سلامت مغز و اعصاب.', 'caspian', ['گیلان', 'مازندران', 'کردستان']],
+            ['نیلوفر آبی', 'Nymphaea alba', 'calming', 'flower', 'سرد و تر', 'آرام‌بخش قلب و مغز، خنک‌کننده تب و درمان‌کننده بی‌خوابی گرم.', 'caspian', ['تالاب انزلی', 'گیلان', 'مازندران']],
+            ['گل بنفشه فرنگی', 'Viola tricolor', 'calming', 'flower', 'سرد و تر', 'تصفیه‌کننده خون، آرام‌بخش اعصاب و درمان‌کننده اگزما.', 'caspian', ['گیلان', 'مازندران', 'تهران']],
+            ['تخم کاهو', 'Lactuca sativa seed', 'calming', 'seed', 'سرد و تر', 'خواب‌آور طبیعی بی‌خطر و کاهنده حرارت و خشکی مغز.', 'mediterranean', ['ورامین', 'دزفول', 'اصفهان', 'شیراز']],
+            ['نسترن سفید باغی', 'Rosa moschata', 'calming', 'flower', 'گرم و خشک', 'گل‌های سفید بسیار معطر که مقوی قلب و اعصاب و ملین ملایم هستند.', 'mediterranean', ['شیراز', 'اصفهان', 'تهران']],
+            ['برگ بهارنارنج', 'Citrus aurantium leaf', 'calming', 'leaf', 'گرم و خشک', 'دمنوش آرام‌بخش اسپاسم‌های عصبی معده و بهبوددهنده خواب.', 'caspian', ['بابل', 'تنکابن', 'شیراز']],
+            ['گل نرگس شیراز (رایحه)', 'Narcissus poeticus', 'calming', 'flower', 'گرم و خشک', 'آرام‌سازی اعصاب و رفع خستگی فکری با عطر طبیعی گل.', 'mediterranean', ['شیراز', 'بهبهان', 'رامسر']],
+            ['بادرنجبویه و اسطوخودوس', 'Melissa & Lavandula', 'calming', 'spike', 'گرم و خشک', 'ترکیب دوگانه قدرتمند برای رفع میگرن عصبی و اضطراب روزانه.', 'caspian', ['کرج', 'گرگان', 'تهران']],
+            ['عرق بهارنارنج و بیدمشک', 'Citrus & Salix water', 'calming', 'resin', 'معتدل', 'نوشیدنی اصیل ایرانی برای آرامش قلب و خواب عمیق شبانه.', 'caspian', ['شیراز', 'ارومیه', 'کاشان']],
+            ['گل محمدی و بابونه', 'Rosa & Matricaria', 'calming', 'flower', 'گرم و خشک', 'دمنوش لطیف برای آرامش اعصاب، شادابی پوست و تسکین معده.', 'mediterranean', ['کاشان', 'شیراز']],
+            ['چای بهارنارنج', 'Citrus aurantium tea', 'calming', 'flower', 'گرم و خشک', 'رفع دلهره، تقویت معده عصبی و ایجاد نشاط.', 'caspian', ['ساری', 'بابل', 'شیراز']],
+            ['گل گاوزبان و سنبل‌الطیب', 'Echium & Valeriana', 'calming', 'flower', 'گرم و تر', 'معجون سنتی خواب‌آور و آرام‌بخش تپش قلب عصبی.', 'caspian', ['گیلان', 'مازندران', 'قزوین']],
+            ['به‌لیمو و زیرفون', 'Aloysia & Tilia', 'calming', 'leaf', 'گرم و خشک', 'آرام‌بخش ملایم برای کودکان و بزرگسالان جهت خواب راحت.', 'caspian', ['رشت', 'گرگان', 'تهران']],
+
+            // گوارش، معده و روده (digestion) - ۴۰ مورد
+            ['انیسون (بادیان رومی)', 'Pimpinella anisum', 'digestion', 'seed', 'گرم و خشک', 'ضدنفخ قوی، آرام‌بخش معده کودکان و بزرگسالان و ضدسرفه.', 'mediterranean', ['شیراز', 'کازرون', 'اصفهان', 'کرمان']],
+            ['خاکشیر', 'Descurainia sophia', 'digestion', 'seed', 'گرم و تر', 'تنظیم عملکرد روده، درمان یبوست (با آب گرم) و پاکسازی کبد.', 'desert', ['خراسان', 'اصفهان', 'همدان', 'یزد']],
+            ['تخم شربتی (بادروج)', 'Ocimum basilicum seeds', 'digestion', 'seed', 'گرم و تر', 'درمان یبوست، ایجاد سیری طولانی و جلوگیری از گرمازدگی.', 'mediterranean', ['کاشان', 'اصفهان', 'تهران', 'شیراز']],
+            ['بارهنگ', 'Plantago major', 'digestion', 'seed', 'سرد و خشک', 'مرهم زخم معده، کولیت، التهاب روده و نرم‌کننده سینه.', 'caspian', ['گیلان', 'مازندران', 'آذربایجان', 'لرستان']],
+            ['اسفرزه', 'Plantago ovata', 'digestion', 'seed', 'سرد و تر', 'بهترین منبع فیبر محلول برای درمان قطعی یبوست و کاهش کلسترول.', 'desert', ['خراسان جنوبی', 'سیستان', 'یزد', 'کرمان']],
+            ['قدومه شیرازی', 'Alyssum homolocarpum', 'digestion', 'seed', 'گرم و تر', 'مرطوب‌کننده مخاط معده و روده و رفع خشکی گلو و صدا.', 'mediterranean', ['شیراز', 'فسا', 'داراب', 'اصفهان']],
+            ['به‌دانه', 'Cydonia oblonga seed', 'digestion', 'seed', 'سرد و تر', 'لعاب التیام‌بخش برای سوزش معده، زخم گوارشی و سرفه خشک.', 'alborz', ['اصفهان', 'نطنز', 'تهران', 'آذربایجان']],
+            ['مرزنجوش', 'Origanum majorana', 'digestion', 'leaf', 'گرم و خشک', 'مقوی معده، ضدنفخ، ضدباکتری و تسکین‌دهنده سردرد سینوسی.', 'zagros', ['کرمانشاه', 'لرستان', 'فارس', 'آذربایجان']],
+            ['پونه کوهی', 'Mentha pulegium', 'digestion', 'leaf', 'گرم و خشک', 'ضدعفونی‌کننده قوی دستگاه گوارش، درمان اسهال و خلط‌آور.', 'zagros', ['چهارمحال', 'لرستان', 'کردستان', 'گیلان']],
+            ['کاکوتی', 'Ziziphora clinopodioides', 'digestion', 'leaf', 'گرم و خشک', 'هضم‌کننده قوی غذاهای سنگین، ضدنفخ و ضدعفونی‌کننده معده.', 'alborz', ['خراسان', 'سمنان', 'همدان', 'دماوند']],
+            ['برگ سنا', 'Senna alexandrina', 'digestion', 'leaf', 'گرم و خشک', 'ملین گیاهی قوی برای درمان کوتاه‌مدت یبوست‌های حاد.', 'desert', ['هرمزگان', 'سیستان و بلوچستان', 'فارس']],
+            ['فلوس (خیار شنبر)', 'Cassia fistula', 'digestion', 'berry', 'گرم و تر', 'ملین بسیار ملایم و ایمن که بدون دل‌پیچه یبوست را برطرف می‌کند.', 'tropical', ['بندرعباس', 'بوشهر', 'چابهار', 'جیرفت']],
+            ['ترنجبین', 'Alhagi manna', 'digestion', 'resin', 'گرم و تر', 'ملین ملایم، ضدصفرا و کاهنده حرارت کبد و عطش.', 'desert', ['یزد', 'خراسان', 'کرمان', 'اصفهان']],
+            ['شیرخشت', 'Cotoneaster manna', 'digestion', 'resin', 'معتدل', 'صمغ شیرین خراسان؛ تب‌بر، ملین ملایم و ضدصفرا.', 'alborz', ['خراسان رضوی', 'نیشابور', 'سبزوار', 'بیرجند']],
+            ['مصطکی', 'Pistacia lentiscus', 'digestion', 'resin', 'گرم و خشک', 'صمغ معطر درخت پسته وحشی؛ درمان زخم معده و هلیکوباکتر پیلوری.', 'mediterranean', ['کردستان', 'کرمانشاه', 'فارس', 'کهگیلویه']],
+            ['انجیر خشک', 'Ficus carica', 'digestion', 'berry', 'گرم و تر', 'سرشار از فیبر و آنزیم فیکین برای درمان تنبلی روده و یبوست.', 'mediterranean', ['استهبان', 'داراب', 'کازرون', 'لرستان']],
+            ['آلوبخارا', 'Prunus domestica', 'digestion', 'berry', 'سرد و تر', 'ملین طبیعی، صفرابر و خنک‌کننده کبد.', 'alborz', ['نیشابور', 'خراسان', 'آذربایجان', 'قزوین']],
+            ['تمر هندی', 'Tamarindus indica', 'digestion', 'berry', 'سرد و خشک', 'صفرابر قوی، ملین و کاهنده حرارت خون و تهوع.', 'tropical', ['بندرعباس', 'چابهار', 'بوشهر', 'اهواز']],
+            ['برگ بو', 'Laurus nobilis', 'digestion', 'leaf', 'گرم و خشک', 'ضدنفخ قوی، کمک به هضم پروتئین‌ها و تنظیم‌کننده قند و چربی.', 'caspian', ['گیلان', 'مازندران', 'گلستان', 'شیراز']],
+            ['تخم گشنیز', 'Coriandrum sativum', 'digestion', 'seed', 'سرد و خشک', 'رفع نفخ، ترش کردن معده و جلوگیری از صعود بخارات به مغز.', 'mediterranean', ['همدان', 'نهاوند', 'اصفهان', 'فارس']],
+            ['تخم شوید', 'Anethum graveolens', 'digestion', 'seed', 'گرم و خشک', 'کاهش سریع تری‌گلیسیرید خون، ضدنفخ و افزاینده شیر مادر.', 'mediterranean', ['خوزستان', 'اصفهان', 'فارس', 'تهران']],
+            ['ترخون', 'Artemisia dracunculus', 'digestion', 'leaf', 'گرم و خشک', 'اشتهاآور، مقوی معده سرد و کمک‌کننده به تنظیم قند خون.', 'alborz', ['تهران', 'کرج', 'اصفهان', 'تبریز']],
+            ['ریحان مقدس (تولسی)', 'Ocimum tenuiflorum', 'digestion', 'leaf', 'گرم و خشک', 'کاهش استرس معده عصبی، ضدنفخ و تقویت‌کننده سیستم ایمنی.', 'tropical', ['جنوب ایران', 'گیلان', 'مازندران']],
+            ['بادیان ختایی (انیسون ستاره‌ای)', 'Illicium verum', 'digestion', 'seed', 'گرم و خشک', 'ادویه ستاره‌ای معطر؛ ضدنفخ شدید و منبع اسید شیکیمیک ضدویروس.', 'tropical', ['وارداتی - عطاری‌های معتبر']],
+            ['گلپر', 'Heracleum persicum', 'digestion', 'seed', 'گرم و خشک', 'رفع کامل نفخ حبوبات، ضدعفونی‌کننده گوارش و تقویت حافظه.', 'alborz', ['ارتفاعات البرز', 'تهران', 'گیلان', 'اردبیل']],
+            ['انجدان رومی (کاشم)', 'Levisticum officinale', 'digestion', 'root', 'گرم و خشک', 'درمان سوءهاضمه، نفخ و کمک به دفع سنگ‌های ریز کلیه.', 'alborz', ['کردستان', 'آذربایجان', 'ارتفاعات البرز']],
+            ['کما (انغوزه شیرین)', 'Ferula assa-foetida', 'digestion', 'resin', 'گرم و خشک', 'ضدنفخ، ضدانگل روده‌ای و ضداسپاسم گوارشی و تنفسی.', 'zagros', ['کرمان', 'فارس', 'خراسان', 'یزد']],
+            ['بیلهر (کندل کوهی)', 'Dorema aucheri', 'digestion', 'leaf', 'گرم و خشک', 'پاک‌کننده معده و کبد و کاهنده چربی و قند خون.', 'zagros', ['یاسوج', 'چهارمحال و بختیاری', 'لرستان']],
+            ['چویل', 'Ferulago angulata', 'digestion', 'leaf', 'گرم و خشک', 'گیاه کوهستانی بسیار خوش‌عطر زاگرس؛ ضدنفخ و آنتی‌اکسیدان قوی.', 'zagros', ['کردستان', 'کرمانشاه', 'لرستان', 'ایلام']],
+            ['زنیان', 'Trachyspermum ammi', 'digestion', 'seed', 'گرم و خشک', 'حاوی تیمول بالا؛ قوی‌ترین ضداسپاسم معده، ضدنفخ و لاغرکننده.', 'desert', ['فارس', 'کرمان', 'یزد', 'خوزستان']],
+            ['هلیله سیاه', 'Terminalia chebula', 'digestion', 'berry', 'سرد و خشک', 'جز اصلی تری‌فالا؛ پاک‌کننده روده، مقوی معده و جلوگیری از سفیدی مو.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['هلیله زرد', 'Terminalia chebula unripe', 'digestion', 'berry', 'سرد و خشک', 'مسهل ملایم صفرا، مقوی معده و شفاف‌کننده پوست.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['بلیله', 'Terminalia bellirica', 'digestion', 'berry', 'سرد و خشک', 'مقوی معده، تنظیم‌کننده حرکات روده و کاهنده چربی کبد.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['آمله (انگور فرنگی هندی)', 'Phyllanthus emblica', 'digestion', 'berry', 'سرد و خشک', 'بمب ویتامین C؛ تقویت معده، رفع ترش کردن و تقویت پیاز مو.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['بسفایج', 'Polypodium vulgare', 'digestion', 'root', 'گرم و خشک', 'پاک‌کننده اخلاط غلیظ و سودا از روده و مغز در طب سنتی.', 'caspian', ['جنگل‌های شمال ایران', 'گیلان', 'مازندران']],
+            ['افتیمون', 'Cuscuta epithymum', 'digestion', 'spike', 'گرم و خشک', 'پاکسازی سودا از دستگاه گوارش و کمک به بهبود خلق‌وخو.', 'alborz', ['همدان', 'اصفهان', 'آذربایجان', 'فارس']],
+            ['موسیر کوهی', 'Allium stipitatum', 'digestion', 'root', 'گرم و خشک', 'ضدانگل گوارشی، کاهنده فشار و چربی خون و مقوی معده.', 'zagros', ['چهارمحال و بختیاری', 'لرستان', 'همدان']],
+            ['والک (سیر کوهی)', 'Allium ursinum', 'digestion', 'leaf', 'گرم و خشک', 'تصفیه‌کننده خون، ضدنفخ بهاری و کاهنده کلسترول.', 'caspian', ['مازندران', 'گیلان', 'تهران (فشم)', 'گلستان']],
+            ['ریواس', 'Rheum ribes', 'digestion', 'leaf', 'سرد و خشک', 'مقوی معده، صفرابر، ضدتهوع و کاهنده قند و چربی خون.', 'alborz', ['نیشابور (بینالود)', 'تهران', 'کردستان']],
+            ['مرزه باغی و کوهی', 'Satureja hortensis', 'digestion', 'leaf', 'گرم و خشک', 'سبزی معطر ضدنفخ، ضدانگل و تقویت‌کننده معده.', 'zagros', ['لرستان', 'کردستان', 'تهران', 'اصفهان']],
+
+            // ایمنی، ریه و سرماخوردگی (immunity) - ۳۶ مورد
+            ['آویشن باغی', 'Thymus vulgaris', 'immunity', 'leaf', 'گرم و خشک', 'درمان سرفه، گلودرد، التهاب حنجره و تقویت گلبول‌های سفید.', 'mediterranean', ['اصفهان', 'کرج', 'تهران', 'همدان']],
+            ['آویشن دنایی', 'Thymus daenensis', 'immunity', 'leaf', 'گرم و خشک', 'گونه بومی ارتفاعات دنا با بالاترین درصد تیمول ضدعفونی‌کننده ریه.', 'zagros', ['یاسوج (کوه دنا)', 'چهارمحال', 'لرستان']],
+            ['پرسیاوشان', 'Adiantum capillus-veneris', 'immunity', 'leaf', 'معتدل', 'سرخس ظریف کنار چشمه‌ها؛ بهترین خلط‌آور، ضدسرفه و تقویت‌کننده مو.', 'caspian', ['گیلان', 'مازندران', 'شیراز', 'لرستان']],
+            ['پنیرک (خبازی)', 'Malva sylvestris', 'immunity', 'flower', 'سرد و تر', 'گل‌های بنفش با لعاب فراوان برای التهاب گلو، سرفه خشک و سوزش ادرار.', 'mediterranean', ['فارس', 'اصفهان', 'تهران', 'خراسان']],
+            ['ختمی (گل ختمی سفید)', 'Althaea officinalis', 'immunity', 'flower', 'سرد و تر', 'مرهم سریع سرفه خشک، تب و التهابات تنفسی و برونشیت.', 'mediterranean', ['اصفهان', 'تهران', 'فارس', 'خراسان']],
+            ['بنفشه معطر', 'Viola odorata', 'immunity', 'flower', 'سرد و تر', 'تب‌بر، ضدسرفه خشک، مرطوب‌کننده مغز و مسکن سردرد گرم.', 'caspian', ['مازندران', 'گیلان', 'گلستان', 'تهران']],
+            ['سپستان', 'Cordia myxa', 'immunity', 'berry', 'معتدل', 'میوه لعاب‌دار جنوب ایران برای درمان گرفتگی صدا و سرفه‌های شدید.', 'tropical', ['بندرعباس', 'بوشهر', 'خوزستان', 'جیرفت']],
+            ['چهار تخمه', 'Quince, Plantago, Alyssum, Lallemantia', 'immunity', 'seed', 'معتدل رو به تر', 'ترکیب سنتی طلایی برای درمان فوری سرفه، گلودرد و گرفتگی صدا.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'مشهد']],
+            ['اکالیپتوس', 'Eucalyptus globulus', 'immunity', 'leaf', 'گرم و خشک', 'سرشار از اکالیپتول برای باز کردن فوری سینوس‌ها و مجاری تنفسی.', 'tropical', ['خوزستان', 'فارس', 'بوشهر', 'هرمزگان']],
+            ['آویشن کوهی (اوشم)', 'Thymus kotschyanus', 'immunity', 'leaf', 'گرم و خشک', 'آویشن وحشی ارتفاعات البرز و آذربایجان با خواص ضدمیکروبی قوی.', 'alborz', ['آذربایجان', 'اردبیل', 'دماوند', 'زنجان']],
+            ['گانودرما (قارچ ریشی)', 'Ganoderma lucidum', 'immunity', 'resin', 'معتدل', 'قارچ دارویی تنظیم‌کننده هوشمند سیستم ایمنی و محافظ کبد.', 'caspian', ['مازندران', 'گیلان', 'کرج']],
+            ['کوردیسپس', 'Cordyceps militaris', 'immunity', 'resin', 'گرم و تر', 'افزایش‌دهنده ظرفیت اکسیژن‌گیری ریه و استقامت بدنی.', 'alborz', ['تهران', 'کرج']],
+            ['گون (استراگالوس)', 'Astragalus membranaceus', 'immunity', 'root', 'گرم و تر', 'تقویت‌کننده عمیق سیستم ایمنی و پیشگیری از سرماخوردگی مکرر.', 'zagros', ['اصفهان', 'چهارمحال', 'لرستان', 'کرمان']],
+            ['بره موم (پروپولیس)', 'Propolis', 'immunity', 'resin', 'گرم و خشک', 'آنتی‌بیوتیک، ضدویروس و ضدقارچ طبیعی زنبور عسل برای گلو و ایمنی.', 'alborz', ['سبلان', 'آذربایجان', 'خوانسار', 'مازندران']],
+            ['جوانه و برگ کاج', 'Pinus sylvestris', 'immunity', 'leaf', 'گرم و خشک', 'سرشار از ویتامین C و ترپن‌های معطر برای بخور سینوس و ریه.', 'alborz', ['تهران', 'کرج', 'گیلان', 'مازندران']],
+            ['سرو کوهی (ارس)', 'Juniperus excelsa', 'immunity', 'berry', 'گرم و خشک', 'ضدعفونی‌کننده مجاری تنفسی و ادراری (مصرف کوتاه‌مدت).', 'alborz', ['ارتفاعات البرز', 'خراسان', 'کرمان', 'فارس']],
+            ['عناب', 'Ziziphus jujuba', 'immunity', 'berry', 'معتدل', 'میوه سرخ خراسان؛ تصفیه‌کننده خون، آرام‌بخش سرفه و تقویت ایمنی.', 'desert', ['بیرجند', 'قائنات', 'خراسان جنوبی', 'یزد']],
+            ['نسترن کوهی (گل نسترن)', 'Rosa canina', 'immunity', 'berry', 'گرم و خشک', '۲۰ برابر لیموترش ویتامین C دارد؛ دشمن سرماخوردگی و سنگ کلیه.', 'zagros', ['کردستان', 'آذربایجان', 'گیلان', 'همدان']],
+            ['به (میوه و برگ به)', 'Cydonia oblonga', 'immunity', 'berry', 'معتدل', 'مقوی قلب، معده و ریه؛ نرم‌کننده سینه و نشاط‌آور.', 'alborz', ['اصفهان', 'تهران', 'مراغه', 'شیراز']],
+            ['عسل کوهی طبیعی', 'Mel depuratum', 'immunity', 'resin', 'گرم و تر', 'ضدباکتری طبیعی؛ تقویت‌کننده ایمنی و التیام‌بخش گلودرد و زخم معده.', 'zagros', ['خوانسار', 'سبلان', 'کردستان', 'مازندران']],
+            ['شلغم', 'Brassica rapa', 'immunity', 'root', 'گرم و تر', 'آنتی‌بیوتیک طبیعی زمستان؛ پاکسازی‌کننده ریه، خلط‌آور و ضدسرفه.', 'alborz', ['همدان', 'اصفهان', 'آذربایجان', 'تهران']],
+            ['چای سیاه اصیل لاهیجان', 'Camellia sinensis black', 'immunity', 'leaf', 'گرم و خشک', 'سرشار از تئافلاوین برای نشاط، سلامت قلب و تقویت ایمنی.', 'caspian', ['لاهیجان', 'لنگرود', 'املش', 'رامسر']],
+            ['باریجه (صمغ باریجه)', 'Ferula gummosa', 'immunity', 'resin', 'گرم و خشک', 'خلط‌آور قوی، ضداسپاسم تنفسی و التیام‌بخش زخم‌های پوستی.', 'alborz', ['سمنان', 'خراسان', 'تهران', 'اصفهان']],
+            ['وشا (صمغ اشق)', 'Dorema ammoniacum', 'immunity', 'resin', 'گرم و خشک', 'صمغ دارویی کویرهای ایران برای باز کردن انسدادهای ریه.', 'desert', ['یزد', 'کرمان', 'خراسان جنوبی']],
+            ['گل ختمی بنفش (خطمی خبازی)', 'Alcea rosea', 'immunity', 'flower', 'سرد و تر', 'نرم‌کننده سینه، ضدسرفه و ملین ملایم.', 'mediterranean', ['اصفهان', 'شیراز', 'تهران', 'همدان']],
+            ['لیمو عمانی', 'Citrus aurantifolia dried', 'immunity', 'berry', 'سرد و خشک', 'ضدعفونی‌کننده، کاهنده فشار خون و چربی‌سوز.', 'tropical', ['جهرم', 'میناب', 'رودان', 'داراب']],
+            ['نارنج', 'Citrus aurantium', 'immunity', 'berry', 'سرد و خشک', 'تقویت‌کننده ایمنی، صفرابر و نشاط‌آور.', 'caspian', ['شیراز', 'ساری', 'بابل', 'رامسر']],
+            ['بالنگ', 'Citrus medica', 'immunity', 'berry', 'گرم و خشک', 'مقوی قلب و معده و ضدعفونی‌کننده مجاری تنفسی.', 'caspian', ['مازندران', 'گیلان', 'شیراز']],
+            ['قارچ شیتاکه', 'Lentinula edodes', 'immunity', 'resin', 'معتدل', 'سرشار از لنتینان برای تقویت گلبول‌های سفید و کاهش کلسترول.', 'caspian', ['تهران', 'مازندران']],
+            ['قارچ چاگا', 'Inonotus obliquus', 'immunity', 'resin', 'گرم و خشک', 'بالاترین شاخص آنتی‌اکسیدان برای ایمنی و ضدالتهاب.', 'alborz', ['وارداتی - فروشگاه‌های سلامت']],
+            ['جینسینگ سیبری (الوترو)', 'Eleutherococcus senticosus', 'immunity', 'root', 'گرم و خشک', 'افزایش مقاومت بدن در برابر سرما و عفونت‌های ویروسی.', 'alborz', ['وارداتی - داروخانه‌ها']],
+            ['سیاهدانه و عسل (دوسین)', 'Nigella & Honey', 'immunity', 'seed', 'گرم و خشک', 'معجون باستانی ابن‌سینا برای تقویت ایمنی و درمان سرماخوردگی.', 'mediterranean', ['اصفهان', 'خوانسار', 'فارس']],
+            ['زنجبیل و لیمو و عسل', 'Zingiber, Citrus & Mel', 'immunity', 'root', 'گرم و خشک', 'اکسیر زمستانی برای رفع گلودرد، تهوع و افزایش انرژی.', 'tropical', ['سراسر ایران']],
+            ['آویشن و پونه کوهی', 'Thymus & Mentha', 'immunity', 'leaf', 'گرم و خشک', 'خط مقدم دفاع طبیعی در برابر سرماخوردگی و عفونت فصلی.', 'zagros', ['شیراز', 'لرستان', 'کردستان']],
+            ['گل زوفا و پنیرک', 'Hyssopus & Malva', 'immunity', 'flower', 'معتدل', 'بازکننده مجاری ریه و نرم‌کننده سینه در سرفه‌های مقاوم.', 'alborz', ['تهران', 'تبریز', 'اصفهان']],
+            ['عناب و سپستان', 'Ziziphus & Cordia', 'immunity', 'berry', 'معتدل', 'نرم‌کننده فوری گلو و درمان گرفتگی صدا و سرفه خشک.', 'tropical', ['بیرجند', 'بندرعباس']],
+
+            // قلب، فشار خون و چربی (heart) - ۳۲ مورد
+            ['سیر تازه', 'Allium sativum', 'heart', 'root', 'گرم و خشک', 'سرشار از آلیسین؛ کاهش فشار خون، کلسترول و جلوگیری از لخته خون.', 'mediterranean', ['همدان', 'طارم (زنجان)', 'گیلان', 'خوزستان']],
+            ['برگ زیتون', 'Olea europaea leaf', 'heart', 'leaf', 'گرم و خشک', 'سرشار از اولئوروپئین؛ تنظیم‌کننده قوی فشار خون، کلسترول و قند.', 'mediterranean', ['رودبار', 'منجیل', 'طارم', 'گرگان', 'شیراز']],
+            ['زرشک کوهی (زرشک سیاه)', 'Berberis integerrima', 'heart', 'berry', 'سرد و خشک', 'سرشار از بربرین؛ کاهش سریع چربی خون، کلسترول و فشار خون.', 'alborz', ['قائنات', 'بیرجند', 'ارتفاعات البرز', 'آذربایجان']],
+            ['سماق', 'Rhus coriaria', 'heart', 'berry', 'سرد و خشک', 'کاهش چربی خون، کلسترول و اسید اوریک و تنظیم قند خون.', 'zagros', ['آذربایجان شرقی (هوراند)', 'سردشت', 'کردستان']],
+            ['چای سبز', 'Camellia sinensis', 'heart', 'leaf', 'سرد و خشک', 'سرشار از کاتچین (EGCG) برای سلامت قلب، چربی‌سوزی و جوانی سلول‌ها.', 'caspian', ['لاهیجان', 'لنگرود', 'رودسر', 'تنکابن']],
+            ['چای سفید', 'Camellia sinensis buds', 'heart', 'leaf', 'سرد و خشک', 'بالاترین آنتی‌اکسیدان و کمترین کافئین برای محافظت از قلب و پوست.', 'caspian', ['لاهیجان', 'املش', 'رامسر']],
+            ['چای اولانگ', 'Camellia sinensis oolong', 'heart', 'leaf', 'معتدل', 'چای نیمه‌تخمیری؛ چربی‌سوز قوی و محافظ قلب و استخوان.', 'caspian', ['لاهیجان', 'گیلان', 'مازندران']],
+            ['رویبوس (چای سرخ)', 'Aspalathus linearis', 'heart', 'leaf', 'معتدل', 'چای بدون کافئین و کم‌تانن برای سلامت قلب و آرامش اعصاب.', 'mediterranean', ['وارداتی - فروشگاه‌های دمنوش']],
+            ['پیاز قرمز (پوست و عصاره)', 'Allium cepa', 'heart', 'root', 'گرم و خشک', 'غنی‌ترین منبع کوئرستین برای کاهش التهاب عروق و فشار خون.', 'mediterranean', ['اصفهان', 'آذرشهر', 'جیرفت', 'زنجان']],
+            ['هسته انگور', 'Vitis vinifera seed', 'heart', 'seed', 'سرد و خشک', 'سرشار از OPC؛ تقویت دیواره مویرگ‌ها و درمان واریس و ورم پا.', 'mediterranean', ['تاکستان', 'ملایر', 'مراغه', 'ارومیه']],
+            ['تخم کتان', 'Linum usitatissimum', 'heart', 'seed', 'گرم و تر', 'غنی‌ترین منبع گیاهی امگا ۳ برای کاهش کلسترول و فشار خون.', 'alborz', ['آذربایجان', 'کرمانشاه', 'همدان', 'گیلان']],
+            ['کنجد', 'Sesamum indicum', 'heart', 'seed', 'گرم و تر', 'سرشار از سزامین، کلسیم و چربی‌های مفید برای کاهش کلسترول.', 'tropical', ['خوزستان', 'فارس (داراب)', 'سیستان', 'کرمان']],
+            ['ازملک (زالزالک سیاه)', 'Crataegus pentagyna', 'heart', 'berry', 'سرد و خشک', 'گونه جنگل‌های هیرکانی؛ مقوی قلب و تنظیم‌کننده فشار و چربی.', 'caspian', ['جنگل‌های مازندران', 'گیلان', 'گلستان']],
+            ['ولیک', 'Crataegus microphylla', 'heart', 'berry', 'سرد و خشک', 'میوه سرخ جنگل‌های شمال ایران؛ تنظیم‌کننده فشار و ضربان قلب.', 'caspian', ['سوادکوه', 'چالوس', 'نوشهر', 'گرگان']],
+            ['زیتون و روغن زیتون فرابکر', 'Olea europaea', 'heart', 'berry', 'گرم و تر', 'سرشار از اسید اولئیک و پلی‌فنول‌ها برای سلامت قلب و عروق.', 'mediterranean', ['رودبار', 'منجیل', 'طارم', 'گرگان']],
+            ['آووکادو', 'Persea americana', 'heart', 'berry', 'گرم و تر', 'سرشار از پتاسیم و چربی‌های تک‌غیراشباع برای کاهش کلسترول بد.', 'caspian', ['رامسر', 'تنکابن', 'چالوس', 'نوشهر']],
+            ['انار ترش و رب انار', 'Punica granatum paste', 'heart', 'berry', 'سرد و خشک', 'تصفیه‌کننده خون، کاهنده فشار خون و چربی کبد.', 'mediterranean', ['ساوه', 'نی‌ریز', 'بهشهر']],
+            ['زغال‌اخته', 'Cornus mas', 'heart', 'berry', 'سرد و خشک', 'سرشار از آنتوسیانین؛ محافظ قلب، کلیه و کاهنده چربی خون.', 'alborz', ['قزوین (الموت)', 'کلیبر', 'هریس', 'گیلان']],
+            ['سیر سیاه', 'Fermented Allium sativum', 'heart', 'root', 'گرم و تر', 'سیر تخمیرشده بدون بو با آنتی‌اکسیدان دو برابر برای قلب و عروق.', 'alborz', ['همدان', 'تهران', 'گیلان']],
+            ['فلفل قرمز (کایین)', 'Capsicum annuum', 'heart', 'berry', 'بسیار گرم و خشک', 'حاوی کپسایسین؛ بهبود گردش خون و جلوگیری از لخته شدن خون.', 'tropical', ['خوزستان', 'فارس', 'گیلان']],
+            ['برگ چغندر و اسفناج', 'Spinacia oleracea', 'heart', 'leaf', 'سرد و تر', 'سرشار از نیترات‌های طبیعی و منیزیم برای کاهش فشار خون.', 'alborz', ['تهران', 'اصفهان', 'خوزستان', 'همدان']],
+            ['تخم آفتابگردان خام', 'Helianthus annuus seed', 'heart', 'seed', 'گرم و تر', 'غنی از ویتامین E و فیتواسترول‌ها برای کاهش کلسترول.', 'alborz', ['خوی', 'آذربایجان غربی', 'کرمانشاه']],
+            ['تخم کدو خام', 'Cucurbita pepo seed', 'heart', 'seed', 'سرد و تر', 'بمب منیزیم، روی و فیتواسترول برای سلامت قلب و پروستات.', 'alborz', ['خوی', 'اصفهان', 'همدان', 'مازندران']],
+            ['انجیر سیاه', 'Ficus carica nigra', 'heart', 'berry', 'گرم و تر', 'سرشار از پتاسیم و فیبر برای تنظیم فشار خون.', 'mediterranean', ['لرستان', 'مازندران', 'فارس']],
+            ['انگور قرمز', 'Vitis vinifera rubra', 'heart', 'berry', 'گرم و تر', 'منبع غنی رسوراترول برای جوانی عروق و محافظت از قلب.', 'mediterranean', ['تاکستان', 'ملایر', 'مراغه', 'شاهرود']],
+            ['سیب درختی', 'Malus domestica', 'heart', 'berry', 'معتدل', 'سرشار از پکتین و کوئرستین برای کاهش کلسترول و سلامت قلب.', 'alborz', ['دماوند', 'سمیرم', 'مراغه', 'ارومیه']],
+            ['ازگیل (کونوس)', 'Mespilus germanica', 'heart', 'berry', 'سرد و خشک', 'مقوی اعصاب و قلب، سرشار از ویتامین B و C.', 'caspian', ['گیلان', 'مازندران', 'گلستان']],
+            ['کیوی', 'Actinidia deliciosa', 'heart', 'berry', 'سرد و تر', 'بمب ویتامین C و پتاسیم؛ رقیق‌کننده طبیعی خون.', 'caspian', ['تنکابن', 'رامسر', 'چالوس', 'تالش']],
+            ['گریپ‌فروت سرخ', 'Citrus paradisi', 'heart', 'berry', 'سرد و تر', 'حاوی نارینژنین و لیکوپن برای کاهش کلسترول.', 'caspian', ['ساری', 'بابل', 'جیرفت']],
+            ['عرق کیالک (زالزالک)', 'Crataegus water', 'heart', 'resin', 'سرد و خشک', 'تنظیم‌کننده ضربان قلب و کاهنده فشار خون.', 'zagros', ['کاشان', 'کردستان', 'همدان']],
+            ['زرشک پفکی و اناری', 'Berberis vulgaris', 'heart', 'berry', 'سرد و خشک', 'کاهش چربی خون، تصفیه کبد و تنظیم فشار خون.', 'alborz', ['قائنات', 'بیرجند', 'مشهد']],
+            ['زالزالک و برگ زیتون', 'Crataegus & Olea', 'heart', 'leaf', 'معتدل', 'محافظ قدرتمند قلب و عروق و تنظیم‌کننده فشار و کلسترول.', 'mediterranean', ['رودبار', 'کردستان', 'لرستان']],
+
+            // کبد، صفرا و تصفیه خون (liver) - ۲۸ مورد
+            ['آرتیشو (کنگر فرنگی)', 'Cynara scolymus', 'liver', 'leaf', 'گرم و خشک', 'سرشار از سینارین؛ تحریک ترشح صفرا و درمان سریع کبد چرب.', 'caspian', ['گیلان', 'مازندران', 'کرج', 'تهران']],
+            ['خارشتر', 'Alhagi maurorum', 'liver', 'leaf', 'گرم و خشک', 'پاکسازی کبد، تصفیه خون و سنگ‌شکن قوی کلیه و مجاری ادرار.', 'desert', ['یزد', 'کرمان', 'اصفهان', 'قم', 'خراسان']],
+            ['قاصدک (ریشه و برگ)', 'Taraxacum officinale', 'liver', 'flower', 'سرد و خشک', 'سم‌زدایی عمیق کبد، درمان کبد چرب و ادرارآور غنی از پتاسیم.', 'alborz', ['تهران', 'کرج', 'آذربایجان', 'گیلان']],
+            ['باباآدم (ریشه باباآدم)', 'Arctium lappa', 'liver', 'root', 'سرد و خشک', 'تصفیه عمیق خون، سم‌زدایی کبد و درمان جوش‌های چرکی و اگزما.', 'alborz', ['دامنه البرز', 'تهران', 'آذربایجان', 'کردستان']],
+            ['افسنطین', 'Artemisia absinthium', 'liver', 'leaf', 'گرم و خشک', 'محرک قوی ترشح صفرا، اشتهاآور و ضدانگل قوی (مصرف کوتاه‌مدت).', 'alborz', ['آذربایجان', 'کردستان', 'گیلان']],
+            ['کلپوره (مریم نخودی)', 'Teucrium polium', 'liver', 'leaf', 'گرم و خشک', 'پاک‌کننده کبد، کاهنده قند و ضداسپاسم گوارشی (مصرف کوتاه‌مدت).', 'zagros', ['فارس', 'کرمان', 'یزد', 'هرمزگان']],
+            ['عشبه (سارساپاریلا)', 'Smilax aspera', 'liver', 'root', 'گرم و خشک', 'تصفیه خون، دفع سموم و بهبود بیماری‌های مزمن پوستی.', 'caspian', ['گیلان', 'مازندران', 'وارداتی']],
+            ['مصفای خون (شاهتره وحشی)', 'Fumaria parviflora', 'liver', 'leaf', 'سرد و خشک', 'کاهش غلظت خون و صفرا و رفع خارش و کهیر پوستی.', 'desert', ['یزد', 'کرمان', 'فارس', 'خراسان']],
+            ['کنگر وحشی', 'Gundelia tournefortii', 'liver', 'leaf', 'گرم و خشک', 'سرشار از سینارین برای پاکسازی کبد چرب و کاهش کلسترول.', 'zagros', ['کردستان', 'کرمانشاه', 'لرستان', 'فارس']],
+            ['ترب سیاه', 'Raphanus sativus niger', 'liver', 'root', 'گرم و خشک', 'تحریک تخلیه کیسه صفرا، پاکسازی کبد و خرد کردن سنگ‌های ریز.', 'alborz', ['تهران', 'اصفهان', 'آذربایجان', 'همدان']],
+            ['چغندر (لبو و برگ چغندر)', 'Beta vulgaris', 'liver', 'root', 'معتدل', 'سرشار از بتائین؛ جلوگیری از تجمع چربی در کبد و خون‌ساز.', 'alborz', ['همدان', 'اصفهان', 'کرمانشاه', 'خراسان']],
+            ['شیرتیغک (خارزن‌بابا)', 'Sonchus oleraceus', 'liver', 'leaf', 'سرد و تر', 'سبزی خودروی بهاری؛ پاک‌کننده کبد و صفرا و آنتی‌اکسیدان.', 'mediterranean', ['تهران', 'اصفهان', 'گیلان', 'فارس']],
+            ['خرفه', 'Portulaca oleracea', 'liver', 'leaf', 'سرد و تر', 'غنی‌ترین سبزی برگی از نظر امگا ۳؛ خنک‌کننده کبد و رفع عطش.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'اهواز']],
+            ['اسفناج وحشی (سلمک)', 'Chenopodium album', 'liver', 'leaf', 'سرد و تر', 'سرشار از آهن و فیبر برای پاکسازی روده و کبد.', 'alborz', ['آذربایجان', 'همدان', 'تهران']],
+            ['غوره و آبغوره بی‌نمک', 'Vitis vinifera unripe', 'liver', 'berry', 'سرد و خشک', 'صفرابر قوی، کاهنده چربی خون و حرارت کبد.', 'mediterranean', ['تاکستان', 'ملایر', 'شیراز']],
+            ['لیموترش تازه', 'Citrus limon', 'liver', 'berry', 'سرد و خشک', 'تحریک آنزیم‌های سم‌زدای کبد و بمب ویتامین C.', 'tropical', ['جهرم', 'میناب', 'رودان', 'شیراز']],
+            ['کدو حلوایی', 'Cucurbita moschata', 'liver', 'berry', 'سرد و تر', 'سرشار از بتاکاروتن، خنک‌کننده کبد و مغز و درمان یبوست.', 'caspian', ['مازندران', 'گیلان', 'اصفهان']],
+            ['خیار چنبر', 'Cucumis melo flexuosus', 'liver', 'berry', 'سرد و تر', 'ضدصفرا، رفع‌کننده عطش و پاک‌کننده حرارت کبد و کلیه.', 'desert', ['یزد', 'اصفهان', 'خوزستان', 'فارس']],
+            ['عرق کاسنی و شاتره', 'Cichorium & Fumaria', 'liver', 'resin', 'سرد و خشک', 'مشهورترین ترکیب طب سنتی ایران برای درمان کبد چرب و جوش صورت.', 'mediterranean', ['کاشان', 'شیراز', 'اصفهان', 'تبریز']],
+            ['عرق خارمریم', 'Silybum water', 'liver', 'resin', 'گرم و خشک', 'بازسازی‌کننده سلول‌های کبدی و کاهنده آنزیم‌های کبد چرب.', 'mediterranean', ['کاشان', 'خوزستان', 'فارس']],
+            ['عرق خارشتر', 'Alhagi water', 'liver', 'resin', 'گرم و خشک', 'پاکسازی‌کننده کبد و کلیه و دفع‌کننده سموم بدن.', 'desert', ['یزد', 'کاشان', 'اصفهان']],
+            ['چای ترش و زرشک', 'Hibiscus & Berberis', 'liver', 'flower', 'سرد و خشک', 'نوشیدنی یاقوتی برای کاهش چربی کبد و غلظت خون.', 'desert', ['بیرجند', 'سیستان', 'تهران']],
+            ['کاهو سکنجبین', 'Lactuca & Oxymel', 'liver', 'leaf', 'سرد و تر', 'پاکسازی صفرا، آرامش اعصاب و خواب راحت.', 'mediterranean', ['شیراز', 'اصفهان', 'تهران']],
+            ['خارمریم و آرتیشو', 'Silybum & Cynara', 'liver', 'leaf', 'گرم و خشک', 'دوقلوی درمانگر کبد چرب و تحریک‌کننده سالم صفرا.', 'caspian', ['گیلان', 'خوزستان', 'کرج']],
+            ['زرشک و عناب', 'Berberis & Ziziphus', 'liver', 'berry', 'سرد و خشک', 'تصفیه‌کننده فوری خون و کاهنده چربی کبد.', 'desert', ['بیرجند', 'قائنات']],
+            ['گل قاصدک', 'Taraxacum flower', 'liver', 'flower', 'سرد و خشک', 'محرک ملایم صفرا و پاک‌کننده سموم کبد.', 'alborz', ['تهران', 'کرج', 'گیلان']],
+            ['مریم نخودی بنفش', 'Teucrium orientale', 'liver', 'flower', 'گرم و خشک', 'پاکسازی‌کننده خون و ضدنفخ گوارشی.', 'zagros', ['فارس', 'کرمانشاه', 'آذربایجان']],
+            ['عرق بید و کاسنی', 'Salix & Cichorium', 'liver', 'resin', 'سرد و تر', 'خنک‌کننده کبد، تب‌بر و رفع‌کننده حرارت بدن.', 'alborz', ['کاشان', 'تبریز', 'ارومیه']],
+
+            // پوست، مو و زیبایی (skin) - ۳۵ مورد
+            ['همیشه بهار (کالندولا)', 'Calendula officinalis', 'skin', 'flower', 'سرد و خشک', 'ترمیم‌کننده طبیعی اگزما، درماتیت، زخم، سوختگی و التهاب پوست.', 'mediterranean', ['تهران', 'کرج', 'اصفهان', 'شیراز']],
+            ['حنا', 'Lawsonia inermis', 'skin', 'leaf', 'سرد و خشک', 'ضدقارچ قوی پوست، تقویت ضخامت مو و رفع شوره سر.', 'tropical', ['بم', 'جیرفت', 'یزد', 'سیستان و بلوچستان']],
+            ['سدر', 'Ziziphus spina-christi', 'skin', 'leaf', 'سرد و خشک', 'پاک‌کننده طبیعی مو، ضدریزش، ضدشوره و خنک‌کننده پوست.', 'tropical', ['بندرعباس', 'بوشهر', 'اهواز', 'جهرم']],
+            ['مورد (برگ مورد)', 'Myrtus communis', 'skin', 'leaf', 'سرد و خشک', 'ضدریزش مو، تیره‌کننده طبیعی مو و درمان‌کننده سریع آفت دهان.', 'mediterranean', ['فارس (کازرون)', 'لرستان', 'کرمان', 'گیلان']],
+            ['وسمه (نیل)', 'Indigofera tinctoria', 'skin', 'leaf', 'گرم و خشک', 'رنگ‌دهی طبیعی مشکی و قهوه‌ای تیره به مو و تقویت ساقه مو.', 'tropical', ['کرمان', 'یزد', 'سیستان و بلوچستان']],
+            ['روناس', 'Rubia tinctorum', 'skin', 'root', 'گرم و خشک', 'روشن‌کننده لک‌های تیره پوست و لایه‌بردار ملایم طبیعی.', 'desert', ['یزد (اردکان)', 'کرمان', 'اصفهان', 'فارس']],
+            ['پوست انار', 'Punica granatum peel', 'skin', 'berry', 'سرد و خشک', 'سفت‌کننده پوست، کاهش منافذ باز و درمان آفت و خونریزی لثه.', 'mediterranean', ['ساوه', 'نی‌ریز', 'فردوس', 'یزد']],
+            ['مازو (مازوج)', 'Quercus infectoria gall', 'skin', 'berry', 'سرد و خشک', 'قوی‌ترین قابض طبیعی برای استحکام لثه و التیام زخم‌ها.', 'zagros', ['کردستان', 'کرمانشاه', 'لرستان', 'ایلام']],
+            ['روغن بادام شیرین', 'Prunus dulcis oil', 'skin', 'seed', 'معتدل رو به تر', 'نرم‌کننده و مغذی پوست خشک، رفع تیرگی دور چشم و ملین ملایم.', 'mediterranean', ['چهارمحال (سامان)', 'فارس', 'آذربایجان']],
+            ['روغن کرچک', 'Ricinus communis oil', 'skin', 'seed', 'گرم و خشک', 'پرپشت‌کننده ابرو و مژه، تقویت ریشه مو و نرم‌کننده ترک پا.', 'tropical', ['خوزستان', 'هرمزگان', 'کرمان', 'فارس']],
+            ['روغن سیاه‌دانه', 'Nigella sativa oil', 'skin', 'seed', 'گرم و خشک', 'رفع ریزش مو، درمان اگزما و تسکین دردهای مفصلی و سینوزیت.', 'mediterranean', ['اصفهان', 'فارس', 'خراسان', 'همدان']],
+            ['روغن بنفشه', 'Viola odorata oil', 'skin', 'flower', 'سرد و تر', 'رفع خشکی پوست و مخاط بینی، بهبود سینوزیت و ایجاد خواب آرام.', 'caspian', ['گیلان', 'مازندران', 'تهران', 'اصفهان']],
+            ['کتیرا (صمغ گون)', 'Astragalus gummifer', 'skin', 'resin', 'معتدل', 'بهترین ژل حالت‌دهنده طبیعی مو، حجم‌دهنده و ضدشوره.', 'zagros', ['اصفهان (خوانسار)', 'لرستان', 'کردستان']],
+            ['صمغ عربی', 'Acacia senegal', 'skin', 'resin', 'معتدل', 'سفت‌کننده پوست در ماسک صورت و پری‌بیوتیک عالی برای روده.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['روغن آرگان', 'Argania spinosa oil', 'skin', 'seed', 'معتدل', 'طلای مایع؛ سرشار از ویتامین E برای درمان موخوره و چروک پوست.', 'desert', ['وارداتی - فروشگاه‌های آرایشی طبیعی']],
+            ['روغن جوجوبا', 'Simmondsia chinensis oil', 'skin', 'seed', 'معتدل', 'تنظیم‌کننده چربی پوست، غیرکومدون‌زا و ضدجوش.', 'desert', ['وارداتی - فروشگاه‌های سلامت']],
+            ['روغن نارگیل بکر', 'Cocos nucifera oil', 'skin', 'seed', 'گرم و تر', 'محافظ ساقه مو، ضدقارچ و مرطوب‌کننده عمیق پوست.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['روغن هسته انار', 'Punica granatum seed oil', 'skin', 'seed', 'سرد و خشک', 'حاوی اسید پونیسیک؛ جوان‌سازی پوست و تحریک کلاژن‌سازی.', 'mediterranean', ['ساوه', 'نی‌ریز', 'فردوس']],
+            ['روغن گل سرخ (رزهیپ)', 'Rosa canina seed oil', 'skin', 'seed', 'گرم و خشک', 'غنی از رتینول طبیعی برای رفع جای جوش، لک و خطوط ریز.', 'zagros', ['کردستان', 'آذربایجان', 'وارداتی']],
+            ['روغن درخت چای (تی‌تری)', 'Melaleuca alternifolia oil', 'skin', 'leaf', 'گرم و خشک', 'ضدباکتری و ضدقارچ قوی؛ درمان سریع جوش و قارچ ناخن (موضعی).', 'tropical', ['وارداتی - داروخانه‌ها']],
+            ['جوانه گندم', 'Triticum aestivum germ', 'skin', 'seed', 'گرم و تر', 'بمب ویتامین E؛ چاق‌کننده طبیعی صورت، ضدچروک و مقوی مو.', 'alborz', ['کرمانشاه', 'گلستان', 'خوزستان', 'فارس']],
+            ['جو دوسر (یولاف)', 'Avena sativa', 'skin', 'seed', 'معتدل', 'تسکین‌دهنده فوری خارش، اگزما و التهاب پوست و کاهنده کلسترول.', 'alborz', ['اصفهان', 'آذربایجان', 'کرج']],
+            ['چوب صندل سفید', 'Santalum album', 'skin', 'root', 'سرد و خشک', 'خنک‌کننده پوست، ضدآکنه و خوشبوکننده آرام‌بخش.', 'tropical', ['وارداتی - عطاری‌های معتبر']],
+            ['سفیداب (روشور طبیعی)', 'Traditional exfoliant', 'skin', 'resin', 'سرد و خشک', 'لایه‌بردار سنتی ایمن برای حذف سلول‌های مرده و شفافیت پوست.', 'mediterranean', ['اصفهان', 'یزد', 'شیراز', 'تهران']],
+            ['رزماری و دم‌اسبی', 'Rosmarinus & Equisetum', 'skin', 'leaf', 'معتدل', 'ترکیب طلایی تقویت پیاز مو، توقف ریزش و استحکام ناخن‌ها.', 'caspian', ['گیلان', 'تهران', 'شیراز']],
+            ['برگ گردو (تقویت مو)', 'Juglans regia leaf', 'skin', 'leaf', 'گرم و خشک', 'تیره‌کننده طبیعی مو، ضدقارچ پوست سر و رفع تعریق پا.', 'alborz', ['تویسرکان', 'مراغه', 'آذربایجان']],
+            ['عصاره شیرین‌بیان (ضدلک)', 'Glycyrrhiza glabridin', 'skin', 'root', 'گرم و تر', 'روشن‌کننده لک‌های تیره و ملاسما بدون عوارض شیمیایی.', 'zagros', ['مرودشت', 'کرمانشاه']],
+            ['خیار سبز (آبرسان پوست)', 'Cucumis sativus', 'skin', 'berry', 'سرد و تر', 'آبرسانی فوری پوست، کاهش پف چشم و رفع التهاب آفتاب.', 'mediterranean', ['ورامین', 'اصفهان', 'شیراز', 'گیلان']],
+            ['گلاب و آلوئه‌ورا', 'Rosa & Aloe', 'skin', 'flower', 'سرد و تر', 'تونر و آبرسان فوری پوست برای بستن منافذ و شادابی صورت.', 'mediterranean', ['کاشان', 'بوشهر', 'تهران']],
+            ['بابونه (روشن‌کننده مو)', 'Matricaria external', 'skin', 'flower', 'گرم و خشک', 'روشن‌کننده طبیعی مو و تسکین‌دهنده قرمزی و التهاب پوست.', 'mediterranean', ['شیراز', 'اصفهان', 'تهران']],
+            ['چای سبز (ضدپف چشم)', 'Camellia topical', 'skin', 'leaf', 'سرد و خشک', 'کاهش پف زیر چشم، کنترل چربی پوست و ضدپیری.', 'caspian', ['لاهیجان', 'رامسر']],
+            ['سیب‌زمینی خام (دور چشم)', 'Solanum tuberosum', 'skin', 'root', 'سرد و خشک', 'حاوی کاتکولاز برای روشن کردن تیرگی دور چشم.', 'alborz', ['همدان', 'اردبیل', 'اصفهان']],
+            ['گشنیز تازه (ماسک ضدجوش)', 'Coriandrum topical', 'skin', 'leaf', 'سرد و خشک', 'رفع جوش‌های سرسیاه و خنک‌سازی پوست ملتهب.', 'mediterranean', ['تهران', 'همدان', 'شیراز']],
+            ['حنا و سدر', 'Lawsonia & Ziziphus', 'skin', 'leaf', 'سرد و خشک', 'ماسک گیاهی تقویت پیاز مو، رفع شوره و خنک‌سازی کف سر.', 'tropical', ['بم', 'بندرعباس', 'یزد']],
+            ['روغن بادام تلخ (فقط موضعی)', 'Prunus amara oil', 'skin', 'seed', 'گرم و خشک', 'رفع لک‌های پوستی و تسکین درد مفاصل (مصرف خوراکی ممنوع).', 'mediterranean', ['فارس', 'کرمان', 'آذربایجان']],
+
+            // مفاصل، استخوان و ضدالتهاب (joints) - ۲۶ مورد
+            ['پنجه شیطان', 'Harpagophytum procumbens', 'joints', 'root', 'گرم و خشک', 'قوی‌ترین گیاه آفریقایی برای تسکین کمردرد، آرتروز و التهاب مفاصل.', 'desert', ['وارداتی - داروخانه‌ها و عطاری‌ها']],
+            ['بید سفید (پوست بید)', 'Salix alba', 'joints', 'root', 'سرد و خشک', 'منبع طبیعی سالیسین (آسپرین گیاهی)؛ مسکن درد مفاصل و تب‌بر.', 'caspian', ['آذربایجان', 'گیلان', 'مازندران', 'اصفهان']],
+            ['سنجد (پودر کامل سنجد)', 'Elaeagnus angustifolia', 'joints', 'berry', 'سرد و خشک', 'ترمیم غضروف مفاصل، درمان آرتروز و پیشگیری از پوکی استخوان.', 'alborz', ['قزوین', 'آذربایجان', 'همدان', 'اصفهان']],
+            ['سورنجان (گل حسرت)', 'Colchicum autumnale', 'joints', 'root', 'گرم و خشک', 'منبع طبیعی کلشی‌سین؛ درمان کلاسیک حملات نقرس (تحت نظر پزشک).', 'zagros', ['کردستان', 'لرستان', 'آذربایجان', 'گیلان']],
+            ['پنجه گربه', 'Uncaria tomentosa', 'joints', 'root', 'گرم و خشک', 'گیاه آمازون با خواص ضدالتهاب قوی برای آرتروز و روماتیسم.', 'tropical', ['وارداتی - عطاری‌های تخصصی']],
+            ['خولنجان', 'Alpinia officinarum', 'joints', 'root', 'گرم و خشک', 'تسکین دردهای مفصلی، رماتیسم و کمردرد ناشی از سردی.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['عاقرقرحا', 'Anacyclus pyrethrum', 'joints', 'root', 'گرم و خشک', 'تسکین فوری دندان‌درد و رفع سردی مفاصل و سیاتیک.', 'mediterranean', ['وارداتی - عطاری‌های معتبر ایران']],
+            ['برگ و مغز گردو', 'Juglans regia', 'joints', 'leaf', 'گرم و خشک', 'تقویت استخوان‌ها، کاهش التهاب مفاصل و کاهنده قند خون.', 'alborz', ['تویسرکان', 'شهمیرزاد', 'بافت کرمان', 'مراغه']],
+            ['فندق', 'Corylus avellana', 'joints', 'seed', 'گرم و خشک', 'غنی از منگنز، مس و ویتامین E برای استحکام استخوان‌ها و مغز.', 'caspian', ['اشکورات گیلان', 'رودسر', 'الموت قزوین']],
+            ['بلوط و جفت بلوط', 'Quercus brantii', 'joints', 'berry', 'سرد و خشک', 'تقویت استخوان‌ها، رفع ضعف عمومی و درمان زخم معده.', 'zagros', ['لرستان', 'کردستان', 'کهگیلویه', 'ایلام']],
+            ['زنجبیل شامی (راسن)', 'Inula helenium', 'joints', 'root', 'گرم و خشک', 'تسکین دردهای سیاتیک، کمردرد و پاکسازی ریه از رطوبت.', 'alborz', ['آذربایجان', 'ارتفاعات البرز', 'کرمانشاه']],
+            ['فلفل سیاه', 'Piper nigrum', 'joints', 'seed', 'بسیار گرم و خشک', 'حاوی پیپرین؛ افزایش‌دهنده جذب زردچوبه تا ۲۰۰۰٪ و ضدالتهاب.', 'tropical', ['وارداتی - سراسر ایران']],
+            ['جوز هندی', 'Myristica fragrans', 'joints', 'seed', 'گرم و خشک', 'مسکن دردهای مفصلی و عضلانی به صورت روغن موضعی.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['آناناس (آنزیم بروملین)', 'Ananas comosus', 'joints', 'berry', 'گرم و تر', 'ضدالتهاب قوی برای کاهش ورم پس از جراحی، سینوزیت و آرتروز.', 'tropical', ['وارداتی - فروشگاه‌های میوه']],
+            ['کمپرس برگ کلم', 'Brassica oleracea', 'joints', 'leaf', 'گرم و خشک', 'کاهش سریع آب و تورم مفاصل متورم زانو به صورت موضعی.', 'alborz', ['تهران', 'اصفهان', 'همدان', 'گیلان']],
+            ['گل آرنیکا (همیشه بهار کوهی)', 'Arnica montana', 'joints', 'flower', 'گرم و خشک', 'رفع سریع کبودی، خون‌مردگی و کوفتگی عضلات (فقط موضعی).', 'alborz', ['وارداتی - داروخانه‌ها']],
+            ['زردچوبه و فلفل سیاه', 'Curcuma & Piper', 'joints', 'root', 'گرم و خشک', 'قوی‌ترین ترکیب ضدالتهاب طبیعی برای آرتروز و درد مفاصل.', 'tropical', ['سراسر ایران']],
+            ['سنجد و شیر (معجون غضروف‌ساز)', 'Elaeagnus & Milk', 'joints', 'berry', 'معتدل', 'تامین کلسیم و ترکیبات غضروف‌ساز برای استحکام زانو و ستون فقرات.', 'alborz', ['قزوین', 'آذربایجان', 'تهران']],
+            ['روغن زیتون و سیر (ماساژ)', 'Olea & Allium oil', 'joints', 'resin', 'گرم و خشک', 'گرم‌کننده مفاصل سرد و تسکین‌دهنده درد زانو و کمر.', 'mediterranean', ['رودبار', 'همدان']],
+            ['عرق بومادران', 'Achillea water', 'joints', 'resin', 'گرم و خشک', 'تسکین دردهای مفصلی و اسپاسم‌های عضلانی.', 'alborz', ['کاشان', 'دماوند', 'اردبیل']],
+            ['دارچین و زنجبیل', 'Cinnamomum & Zingiber', 'joints', 'root', 'گرم و خشک', 'دمنوش گرمازا برای رفع خشکی و درد مفاصل در زمستان.', 'tropical', ['سراسر ایران']],
+            ['تخم شنبلیله (ضماد گرم)', 'Trigonella topical', 'joints', 'seed', 'گرم و خشک', 'کاهش تورم مفاصل و دمل‌های التهابی به صورت ضماد.', 'mediterranean', ['خوزستان', 'اصفهان']],
+            ['روغن اکالیپتوس (ماساژ)', 'Eucalyptus topical', 'joints', 'leaf', 'گرم و خشک', 'رفع گرفتگی عضلات و کوفتگی‌های ورزشی.', 'tropical', ['خوزستان', 'فارس']],
+            ['بیدمشک و بید سفید', 'Salix blend', 'joints', 'leaf', 'سرد و خشک', 'مسکن طبیعی دردهای التهابی و تب‌بر.', 'alborz', ['ارومیه', 'تبریز', 'همدان']],
+            ['کنجد و سنجد', 'Sesamum & Elaeagnus', 'joints', 'seed', 'معتدل', 'سرشار از کلسیم و فسفر برای پیشگیری از پوکی استخوان.', 'alborz', ['قزوین', 'داراب', 'آذربایجان']],
+            ['سیاه‌دانه و عسل برای مفاصل', 'Nigella joint care', 'joints', 'seed', 'گرم و خشک', 'کاهش التهاب مفاصل به لطف تیموکینون.', 'mediterranean', ['اصفهان', 'فارس']],
+
+            // کلیه و مجاری ادراری (kidney) - ۲۲ مورد
+            ['کرنبری (قره‌قاط آمریکایی)', 'Vaccinium macrocarpon', 'kidney', 'berry', 'سرد و خشک', 'قوی‌ترین میوه برای پیشگیری و درمان عفونت‌های مکرر مجاری ادراری.', 'caspian', ['وارداتی - فروشگاه‌های سلامت']],
+            ['جعفری (برگ و تخم جعفری)', 'Petroselinum crispum', 'kidney', 'leaf', 'گرم و خشک', 'شستشوی کلیه‌ها، دفع شن کلیه و رفع بوی بد دهان.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'تبریز']],
+            ['کرفس (برگ و تخم کرفس)', 'Apium graveolens', 'kidney', 'leaf', 'گرم و خشک', 'دفع اسید اوریک (نقرس)، پاکسازی کلیه و کاهش فشار خون.', 'mediterranean', ['اصفهان', 'ورامین', 'خوزستان', 'فارس']],
+            ['هندوانه ابوجهل (حنظل)', 'Citrullus colocynthis', 'kidney', 'berry', 'بسیار گرم و خشک', 'تسکین دردهای سیاتیک و مفاصل به صورت روغن موضعی (خوراکی سمی است).', 'desert', ['یزد', 'کرمان', 'خوزستان', 'سیستان']],
+            ['تخم هندوانه و خربزه', 'Citrullus & Cucumis seeds', 'kidney', 'seed', 'سرد و تر', 'شستشوی کلیه و مثانه، رفع سوزش ادرار و چاقی صورت.', 'desert', ['خراسان', 'اصفهان', 'خوزستان', 'همدان']],
+            ['کنار (برگ و میوه کنار)', 'Ziziphus spina-christi fruit', 'kidney', 'berry', 'معتدل', 'مقوی معده، پاک‌کننده مجاری ادراری و کاهنده حرارت بدن.', 'tropical', ['بندرعباس', 'بوشهر', 'اهواز', 'جیرفت']],
+            ['کرفس کوهی (کلوس)', 'Kelussia odoratissima', 'kidney', 'leaf', 'گرم و خشک', 'گیاه نادر زاگرس؛ پاک‌کننده کلیه، ضدالتهاب و کاهنده چربی خون.', 'zagros', ['چهارمحال و بختیاری (کوهرنگ)', 'لرستان', 'اصفهان']],
+            ['ترب سفید', 'Raphanus sativus', 'kidney', 'root', 'گرم و خشک', 'ادرارآور قوی، پاک‌کننده کلیه و مثانه و دفع شن کلیه.', 'alborz', ['تهران', 'اصفهان', 'آذربایجان']],
+            ['تخم خیار', 'Cucumis sativus seed', 'kidney', 'seed', 'سرد و تر', 'رفع سوزش ادرار، شستشوی کلیه و خنک‌کننده مجاری ادراری.', 'mediterranean', ['ورامین', 'اصفهان', 'شیراز']],
+            ['خربزه (پوست و تخم)', 'Cucumis melo', 'kidney', 'berry', 'گرم و تر', 'ادرارآور و دفع‌کننده سنگ‌های ریز کلیه و مثانه.', 'desert', ['ایوانکی (گرمسار)', 'تربت جام', 'اصفهان']],
+            ['هندوانه', 'Citrullus lanatus', 'kidney', 'berry', 'سرد و تر', 'سرشار از سیترولین؛ شستشوکننده کلیه و کاهنده فشار خون.', 'desert', ['میناب', 'جیرفت', 'همدان', 'خوزستان']],
+            ['مارچوبه', 'Asparagus officinalis', 'kidney', 'leaf', 'گرم و تر', 'حاوی آسپاراژین؛ ادرارآور طبیعی و پاک‌کننده کلیه از سموم.', 'alborz', ['کرج', 'تهران', 'گیلان', 'اصفهان']],
+            ['عرق خارخاسک', 'Tribulus water', 'kidney', 'resin', 'گرم و خشک', 'دفع‌کننده سنگ کلیه و رفع التهابات مجاری ادراری.', 'desert', ['یزد', 'کاشان', 'کرمان']],
+            ['کدوی سبز', 'Cucurbita pepo', 'kidney', 'berry', 'سرد و تر', 'سبک، خنک، ادرارآور ملایم و بسیار مفید برای کلیه‌ها.', 'alborz', ['تهران', 'اصفهان', 'گیلان', 'فارس']],
+            ['تخم کدو برای پروستات', 'Cucurbita prostate', 'kidney', 'seed', 'سرد و تر', 'سرشار از روی و فیتواسترول برای سلامت پروستات و مجاری ادرار.', 'alborz', ['خوی', 'اصفهان', 'همدان']],
+            ['ریشه گزنه (پروستات)', 'Urtica prostate', 'kidney', 'root', 'گرم و خشک', 'درمان گیاهی مؤثر برای بزرگی خوش‌خیم پروستات.', 'caspian', ['گیلان', 'مازندران', 'آذربایجان']],
+            ['نخل اره‌ای (ساوپالمتو)', 'Serenoa repens', 'kidney', 'berry', 'گرم و خشک', 'مشهورترین گیاه برای سلامت پروستات و جلوگیری از ریزش موی هورمونی.', 'tropical', ['وارداتی - داروخانه‌ها']],
+            ['خارشتر و خارخاسک', 'Alhagi & Tribulus', 'kidney', 'seed', 'گرم و خشک', 'ترکیب دوگانه قدرتمند برای دفع شن و سنگ‌های کلیوی.', 'desert', ['یزد', 'کرمان', 'اصفهان']],
+            ['کاکل ذرت و دم‌اسبی', 'Zea & Equisetum', 'kidney', 'spike', 'سرد و خشک', 'درمان سوزش ادرار، التهاب مثانه و شستشوی کلیه.', 'caspian', ['گیلان', 'مازندران', 'دشت مغان']],
+            ['نسترن کوهی (ضدسنگ)', 'Rosa canina kidney', 'kidney', 'berry', 'گرم و خشک', 'کمک به دفع سنگ‌های کلیه و کیسه صفرا به لطف اسیدهای آلی.', 'zagros', ['کردستان', 'آذربایجان', 'همدان']],
+            ['پنیرک (سوزش ادرار)', 'Malva urinary', 'kidney', 'flower', 'سرد و تر', 'لعاب تسکین‌دهنده برای التهاب مثانه و مجاری ادرار.', 'mediterranean', ['فارس', 'تهران', 'اصفهان']],
+            ['عرق خارشتر و کاکل ذرت', 'Alhagi & Zea water', 'kidney', 'resin', 'معتدل', 'پاکسازی ملایم کلیه‌ها و رفع عفونت‌های خفیف ادراری.', 'desert', ['کاشان', 'یزد', 'اصفهان']],
+
+            // بانوان و تنظیم هورمونی (women) - ۲۰ مورد
+            ['شبدر قرمز', 'Trifolium pratense', 'women', 'flower', 'معتدل', 'سرشار از ایزوفلاون‌ها؛ کاهش گرگرفتگی یائسگی و حفظ تراکم استخوان.', 'caspian', ['آذربایجان', 'گیلان', 'مازندران', 'همدان']],
+            ['پای شیر (پنجه‌شیر)', 'Alchemilla vulgaris', 'women', 'leaf', 'سرد و خشک', 'کاهش خونریزی‌های شدید قاعدگی و تقویت بافت رحم.', 'alborz', ['ارتفاعات البرز', 'آذربایجان', 'گیلان', 'اردبیل']],
+            ['شاتاواری (مارچوبه هندی)', 'Asparagus racemosus', 'women', 'root', 'سرد و تر', 'تقویت‌کننده باروری، افزایش شیر مادر و شادابی بانوان.', 'tropical', ['وارداتی - فروشگاه‌های طب سنتی']],
+            ['عرق طارونه', 'Phoenix dactylifera spathe', 'women', 'flower', 'گرم و خشک', 'عرق معطر غلاف شکوفه نخل؛ تقویت قوای باروری و آرام‌بخش.', 'tropical', ['جهرم', 'بم', 'اهواز', 'بوشهر', 'میناب']],
+            ['تخم هویج', 'Daucus carota seed', 'women', 'seed', 'گرم و خشک', 'تنظیم قاعدگی‌های به تأخیر افتاده و گرم کردن رحم (در بارداری ممنوع).', 'alborz', ['اصفهان', 'همدان', 'آذربایجان', 'تهران']],
+            ['سداب (فیجن)', 'Ruta graveolens', 'women', 'leaf', 'گرم و خشک', 'گیاه دارویی قوی در طب سنتی (مصرف فقط با تجویز متخصص؛ در بارداری ممنوع).', 'mediterranean', ['فارس', 'کرمان', 'یزد', 'اصفهان']],
+            ['برگ تمشک قرمز', 'Rubus idaeus leaf', 'women', 'leaf', 'معتدل', 'گیاه مقوی عضلات رحم و تنظیم‌کننده چرخه بانوان.', 'caspian', ['جنگل‌های شمال ایران', 'گیلان', 'مازندران']],
+            ['روغن گل مغربی', 'Oenothera biennis oil', 'women', 'seed', 'معتدل', 'غنی از GLA؛ درمان درد سینه پیش از قاعدگی و علائم یائسگی.', 'alborz', ['وارداتی - داروخانه‌ها']],
+            ['سویا (ایزوفلاون سویا)', 'Glycine max', 'women', 'seed', 'سرد و تر', 'تامین استروژن گیاهی برای کاهش گرگرفتگی یائسگی.', 'caspian', ['گرگان', 'گلستان', 'مازندران', 'اردبیل']],
+            ['عرق رازیانه و بومادران', 'Foeniculum & Achillea', 'women', 'resin', 'گرم و خشک', 'ترکیب سنتی برای تنظیم قاعدگی و کاهش دردهای شکمی بانوان.', 'mediterranean', ['کاشان', 'همدان', 'شیراز']],
+            ['دارچین و زنجبیل (درد قاعدگی)', 'Cinnamomum & Zingiber', 'women', 'root', 'گرم و خشک', 'افزایش گردش خون لگنی و تسکین سریع کرامپ‌های قاعدگی.', 'tropical', ['سراسر ایران']],
+            ['زعفران و گل محمدی', 'Crocus & Rosa', 'women', 'flower', 'گرم و تر', 'بهبود خلق‌وخو، کاهش عصبانیت پیش از قاعدگی و ایجاد نشاط.', 'mediterranean', ['قائنات', 'کاشان']],
+            ['پونه و آویشن (قاعده‌آور)', 'Mentha & Thymus', 'women', 'leaf', 'گرم و خشک', 'گرم‌کننده رحم و تسکین‌دهنده اسپاسم‌های قاعدگی (در بارداری ممنوع).', 'zagros', ['شیراز', 'کردستان', 'لرستان']],
+            ['شیرین‌بیان و رازیانه', 'Glycyrrhiza & Foeniculum', 'women', 'seed', 'گرم و تر', 'تنظیم هورمون‌ها و افزایش شیر مادر (در فشار خون بالا ممنوع).', 'mediterranean', ['همدان', 'شیراز']],
+            ['کنجد و ارده', 'Sesamum tahini', 'women', 'seed', 'گرم و تر', 'تامین کلسیم و آهن برای بانوان در دوران قاعدگی و یائسگی.', 'tropical', ['یزد (اردکان)', 'فارس', 'خوزستان']],
+            ['تخم شوید (افزایش شیر)', 'Anethum lactation', 'women', 'seed', 'گرم و خشک', 'افزایش‌دهنده ملایم شیر مادر و رفع نفخ نوزاد.', 'mediterranean', ['اصفهان', 'فارس', 'خوزستان']],
+            ['رازیانه و زیره سبز', 'Foeniculum & Cuminum', 'women', 'seed', 'گرم و خشک', 'ترکیب شیرافزا و ضدنفخ برای مادران شیرده.', 'mediterranean', ['همدان', 'کرمان', 'فارس']],
+            ['پنج‌انگشت و مریم‌گلی', 'Vitex & Salvia', 'women', 'leaf', 'گرم و خشک', 'تعادل هورمونی و کنترل گرگرفتگی و تعریق شبانه.', 'mediterranean', ['فارس', 'کرج', 'تهران']],
+            ['تخم کتان (تنظیم هورمون)', 'Linum lignans', 'women', 'seed', 'گرم و تر', 'حاوی لیگنان‌های طبیعی برای تعادل استروژن در بدن بانوان.', 'alborz', ['آذربایجان', 'کردستان']],
+            ['بابونه و بومادران', 'Matricaria & Achillea', 'women', 'flower', 'گرم و خشک', 'آرام‌بخش دردهای قاعدگی و ضداسپاسم عضلات رحم.', 'mediterranean', ['شیراز', 'دماوند', 'اصفهان']],
+
+            // انرژی‌بخش، حافظه و تمرکز (energy) - ۲۸ مورد
+            ['ماکا (ریشه ماکا)', 'Lepidium meyenii', 'energy', 'root', 'گرم و تر', 'ریشه انرژی‌بخش کوه‌های آند؛ افزایش انرژی پایدار بدون کافئین.', 'alborz', ['وارداتی - فروشگاه‌های سلامت']],
+            ['رودیولا (ریشه طلایی)', 'Rhodiola rosea', 'energy', 'root', 'گرم و خشک', 'رفع سریع فرسودگی ذهنی، افزایش تمرکز و مقاومت در برابر استرس.', 'alborz', ['وارداتی - داروخانه‌ها و عطاری‌ها']],
+            ['باکوپا (براهمی)', 'Bacopa monnieri', 'energy', 'leaf', 'سرد و تر', 'تقویت ارتباطات سیناپسی مغز، افزایش یادگیری و تمرکز.', 'tropical', ['وارداتی - فروشگاه‌های طب سنتی']],
+            ['گوتوکولا (آب‌بشقابی)', 'Centella asiatica', 'energy', 'leaf', 'سرد و تر', 'گیاه بومی تالاب‌های گیلان؛ تقویت حافظه، گردش خون مغز و کلاژن پوست.', 'tropical', ['تالاب‌های گیلان', 'مازندران']],
+            ['یال شیر (قارچ یال شیر)', 'Hericium erinaceus', 'energy', 'resin', 'معتدل', 'تحریک فاکتور رشد عصب (NGF) و بازسازی سلول‌های مغزی.', 'caspian', ['جنگل‌های هیرکانی', 'تهران', 'کرج']],
+            ['مورینگا (درخت معجزه)', 'Moringa oleifera', 'energy', 'leaf', 'گرم و خشک', 'سرشار از پروتئین، آهن و کلسیم برای رفع کم‌خونی و ضعف.', 'tropical', ['سیستان و بلوچستان', 'هرمزگان', 'بوشهر']],
+            ['اسپیرولینا', 'Arthrospira platensis', 'energy', 'leaf', 'معتدل', 'ریزجلبک سرشار از ۶۵٪ پروتئین کامل، ویتامین B12 و آهن.', 'tropical', ['قشم', 'بندرعباس', 'کرمان']],
+            ['ماته (یربا ماته)', 'Ilex paraguariensis', 'energy', 'leaf', 'گرم و خشک', 'افزایش تمرکز و هوشیاری ذهنی بدون تپش قلب قهوه.', 'tropical', ['وارداتی - فروشگاه‌های چای و دمنوش']],
+            ['گوارانا', 'Paullinia cupana', 'energy', 'seed', 'گرم و خشک', 'دانه‌های پرانرژی آمازون با آزادسازی آهسته کافئین.', 'tropical', ['وارداتی - مکمل‌های انرژی‌زا']],
+            ['گرده گل (پولن زنبور)', 'Bee pollen', 'energy', 'seed', 'گرم و تر', 'کامل‌ترین غذای طبیعی حاوی تمام اسیدهای آمینه و ویتامین‌ها.', 'alborz', ['آذربایجان', 'اردبیل', 'کردستان', 'خوانسار']],
+            ['ژل رویال (شاه‌انگبین)', 'Royal jelly', 'energy', 'resin', 'گرم و تر', 'اکسیر جوانی و بازسازی سلولی، تقویت حافظه و سیستم ایمنی.', 'alborz', ['سبلان', 'آذربایجان', 'مازندران', 'تهران']],
+            ['پسته خام', 'Pistacia vera', 'energy', 'seed', 'گرم و خشک', 'طلای سبز ایران؛ سرشار از ویتامین B6، آهن و لوتئین برای خون‌سازی و مغز.', 'desert', ['رفسنجان', 'دامغان', 'سیرجان', 'زرند']],
+            ['بادام شیرین', 'Prunus dulcis', 'energy', 'seed', 'معتدل رو به تر', 'تقویت حافظه، استحکام استخوان و تامین انرژی پایدار.', 'mediterranean', ['سامان (شهرکرد)', 'فارس', 'آذربایجان', 'قزوین']],
+            ['کاکائو خام', 'Theobroma cacao', 'energy', 'seed', 'گرم و خشک', 'سرشار از تئوبرومین، منیزیم و فلاوانول‌ها برای نشاط قلب و مغز.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['کندر و مویز', 'Boswellia & Raisin', 'energy', 'resin', 'گرم و تر', 'معجون سنتی تقویت حافظه، افزایش تمرکز و پیشگیری از فراموشی.', 'mediterranean', ['ملایر', 'تاکستان', 'تهران']],
+            ['رزماری و نعناع فلفلی', 'Rosmarinus & Mentha', 'energy', 'leaf', 'گرم و خشک', 'دمنوش افزایش هوشیاری، سرعت پردازش ذهنی و رفع خواب‌آلودگی.', 'mediterranean', ['کاشان', 'تهران', 'شیراز']],
+            ['زعفران و هل', 'Crocus & Elettaria', 'energy', 'flower', 'گرم و خشک', 'نشاط‌آور فوری، رفع خستگی روحی و تقویت‌کننده قلب و مغز.', 'desert', ['قائنات', 'مشهد']],
+            ['چای سبز و لیمو', 'Camellia & Citrus', 'energy', 'leaf', 'معتدل', 'انرژی ملایم و پایدار بدون تپش قلب همراه با آنتی‌اکسیدان فراوان.', 'caspian', ['لاهیجان', 'جهرم']],
+            ['عسل و دارچین', 'Mel & Cinnamomum', 'energy', 'resin', 'گرم و خشک', 'افزایش جریان خون، انرژی صبحگاهی و تقویت ایمنی.', 'zagros', ['خوانسار', 'سبلان', 'تهران']],
+            ['خرما و شیره خرما', 'Phoenix dactylifera', 'energy', 'berry', 'گرم و تر', 'بمب انرژی طبیعی، پتاسیم، منیزیم و آهن برای رفع ضعف.', 'tropical', ['بم', 'جهرم', 'اهواز', 'بوشهر']],
+            ['ارده و شیره انگور', 'Tahini & Grape syrup', 'energy', 'resin', 'گرم و تر', 'صبحانه اصیل ایرانی برای تامین انرژی، خون‌سازی و گرمای بدن.', 'mediterranean', ['اردکان یزد', 'ملایر', 'تاکستان']],
+            ['توت سفید و گردو', 'Morus & Juglans', 'energy', 'berry', 'گرم و تر', 'میان‌وعده سالم برای تقویت مغز و جلوگیری از افت قند.', 'alborz', ['تهران', 'تویسرکان', 'اصفهان']],
+            ['فندق و عسل', 'Corylus & Honey', 'energy', 'seed', 'گرم و تر', 'تقویت‌کننده قوای جسمی و ذهنی و سرشار از منگنز و ویتامین E.', 'caspian', ['اشکورات گیلان', 'قزوین']],
+            ['زنجبیل و جینسینگ', 'Zingiber & Panax', 'energy', 'root', 'گرم و خشک', 'ترکیب پرقدرت برای رفع خستگی مزمن و افزایش استقامت بدنی.', 'tropical', ['تهران', 'اصفهان']],
+            ['کلرلا (جلبک سبز)', 'Chlorella vulgaris', 'energy', 'leaf', 'معتدل', 'غنی‌ترین منبع کلروفیل؛ پاک‌کننده فلزات سنگین و انرژی‌بخش.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['جوانه ماش و یونجه', 'Vigna & Medicago', 'energy', 'leaf', 'معتدل', 'سرشار از آنزیم‌های زنده، ویتامین C و پروتئین برای شادابی.', 'alborz', ['تهران', 'اصفهان', 'مشهد']],
+            ['مویز و بادام', 'Raisin & Almond', 'energy', 'berry', 'گرم و تر', 'ترکیب مقوی مغز و حافظه برای دانش‌آموزان و دانشجویان.', 'mediterranean', ['تاکستان', 'سامان', 'ملایر']],
+            ['هل و گلاب و زعفران', 'Elettaria, Rosa & Crocus', 'energy', 'flower', 'گرم و تر', 'معجون نشاط‌آور اصیل ایرانی برای تقویت قلب و مغز.', 'desert', ['قائنات', 'کاشان', 'شیراز']],
+
+            // کنترل قند خون و متابولیسم (metabolic) - ۳۵ مورد
+            ['هل سبز', 'Elettaria cardamomum', 'metabolic', 'seed', 'گرم و خشک', 'تنظیم قند خون، بهبود حساسیت به انسولین و رفع نفخ و بوی دهان.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['میخک', 'Syzygium aromaticum', 'metabolic', 'flower', 'گرم و خشک', 'غنی‌ترین منبع آنتی‌اکسیدان؛ کمک به تنظیم قند خون و تسکین دندان‌درد.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['تخم گزنه', 'Urtica dioica seed', 'metabolic', 'seed', 'گرم و خشک', 'محرک ملایم ترشح انسولین از پانکراس و کاهنده قند خون.', 'caspian', ['گیلان', 'مازندران', 'آذربایجان']],
+            ['برگ توت سفید', 'Morus alba leaf', 'metabolic', 'leaf', 'گرم و تر', 'حاوی ترکیب DNJ؛ مهار جذب قند در روده و کنترل قند پس از غذا.', 'alborz', ['تهران', 'کرج', 'اصفهان', 'خراسان', 'گیلان']],
+            ['شاه‌توت', 'Morus nigra', 'metabolic', 'berry', 'سرد و تر', 'سرشار از آنتوسیانین و رسوراترول برای کنترل قند، چربی و تصفیه خون.', 'alborz', ['تهران (کن و سولقان)', 'کرج', 'اصفهان', 'شیراز']],
+            ['گوجی‌بری (توت گرگی)', 'Lycium barbarum', 'metabolic', 'berry', 'معتدل', 'سرشار از زآگزانتین و پلی‌ساکاریدها برای چشم و تنظیم قند خون.', 'alborz', ['وارداتی - فروشگاه‌های سلامت']],
+            ['بلوبری (زغال‌اخته آبی)', 'Vaccinium corymbosum', 'metabolic', 'berry', 'سرد و تر', 'بهبود حساسیت به انسولین، تقویت حافظه و محافظت از قلب.', 'caspian', ['گیلان', 'مازندران', 'وارداتی']],
+            ['قهوه سبز', 'Coffea arabica raw', 'metabolic', 'seed', 'سرد و خشک', 'سرشار از اسید کلروژنیک برای کاهش جذب قند و چربی‌سوزی.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['یونجه', 'Medicago sativa', 'metabolic', 'leaf', 'گرم و تر', 'سرشار از ویتامین‌ها، مواد معدنی و ساپونین‌های کاهنده کلسترول و قند.', 'alborz', ['همدان', 'اصفهان', 'آذربایجان', 'فارس']],
+            ['سرکه سیب طبیعی', 'Malus domestica vinegar', 'metabolic', 'resin', 'سرد و خشک', 'کاهش جهش قند خون پس از غذای نشاسته‌ای و کمک به کاهش وزن.', 'alborz', ['دماوند', 'مراغه', 'سمیرم', 'ارومیه']],
+            ['سکنجبین اصیل', 'Oxymel', 'metabolic', 'resin', 'معتدل', 'نوشیدنی طب سنتی ایران برای باز کردن انسدادهای کبد و تعدیل متابولیسم.', 'mediterranean', ['شیراز', 'اصفهان', 'تهران', 'کاشان']],
+            ['بامیه (غلاف بامیه)', 'Abelmoschus esculentus', 'metabolic', 'berry', 'سرد و تر', 'سرشار از فیبر موسیلاژی؛ کاهش‌دهنده جذب قند و کلسترول در روده.', 'tropical', ['خوزستان', 'هرمزگان', 'فارس', 'اصفهان']],
+            ['کدو تلخ (کارلا)', 'Momordica charantia', 'metabolic', 'berry', 'سرد و خشک', 'حاوی چارانتین و انسولین گیاهی؛ کاهنده قوی قند خون.', 'tropical', ['هرمزگان', 'سیستان و بلوچستان', 'وارداتی']],
+            ['گیاه ژیمنما (کُشنده شکر)', 'Gymnema sylvestre', 'metabolic', 'leaf', 'سرد و خشک', 'مسدودکننده گیرنده‌های طعم شیرین و کاهنده قند خون.', 'tropical', ['وارداتی - عطاری‌های تخصصی']],
+            ['غلاف خشک لوبیا سبز', 'Phaseolus vulgaris pod', 'metabolic', 'seed', 'سرد و تر', 'حاوی فازئولامین برای کند کردن هضم نشاسته و تعدیل قند خون.', 'alborz', ['خمین', 'ازنا', 'آذربایجان', 'گیلان']],
+            ['عدس‌الملک (تاجریزی)', 'Securigera securidaca', 'metabolic', 'seed', 'گرم و خشک', 'بذر بومی ایران برای کاهش قند خون در طب سنتی.', 'zagros', ['فارس', 'اصفهان', 'خوزستان', 'کرمان']],
+            ['سبوس جو دوسر', 'Avena bran', 'metabolic', 'seed', 'معتدل', 'سرشار از بتاگلوکان؛ کاهش کلسترول و کنترل قند خون صبحگاهی.', 'alborz', ['اصفهان', 'آذربایجان', 'تهران']],
+            ['سبوس برنج قهوه‌ای', 'Oryza sativa bran', 'metabolic', 'seed', 'گرم و خشک', 'سرشار از ویتامین‌های گروه B، فیبر و منیزیم برای متابولیسم قند.', 'caspian', ['گیلان', 'مازندران', 'گلستان']],
+            ['دانه چیا', 'Salvia hispanica', 'metabolic', 'seed', 'سرد و تر', 'بمب امگا ۳، فیبر و پروتئین؛ کاهش اشتها و تنظیم قند خون.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['کینوا (خاویار گیاهی)', 'Chenopodium quinoa', 'metabolic', 'seed', 'معتدل', 'شبه غله بدون گلوتن با شاخص گلیسمی پایین و پروتئین کامل.', 'alborz', ['اصفهان', 'همدان', 'کرج']],
+            ['گندم سیاه (باک‌ویت)', 'Fagopyrum esculentum', 'metabolic', 'seed', 'سرد و خشک', 'سرشار از روتین؛ بدون گلوتن و کاهنده قند و کلسترول.', 'alborz', ['اردبیل', 'آذربایجان', 'وارداتی']],
+            ['ارزن', 'Panicum miliaceum', 'metabolic', 'seed', 'سرد و خشک', 'غله باستانی سرشار از منیزیم، فسفر و فیبر برای کنترل قند.', 'desert', ['خراسان', 'اصفهان', 'یزد', 'کرمان']],
+            ['عدس و جوانه عدس', 'Lens culinaris', 'metabolic', 'seed', 'سرد و خشک', 'سرشار از آهن، فولات و فیبر محلول برای کنترل قند و قلب.', 'alborz', ['اردبیل', 'آذربایجان', 'قزوین', 'کرمانشاه']],
+            ['نخود آبگوشتی و آب نخود', 'Cicer arietinum', 'metabolic', 'seed', 'گرم و خشک', 'مقوی ریه، قلب و قوای جسمی با شاخص گلیسمی پایین.', 'zagros', ['کرمانشاه', 'لرستان', 'آذربایجان', 'فارس']],
+            ['سیاه‌دانه کوهی', 'Nigella integrifolia', 'metabolic', 'seed', 'گرم و خشک', 'گونه وحشی مناطق کوهستانی ایران با خواص ضدالتهاب و متابولیک.', 'zagros', ['فارس', 'کرمان', 'یزد']],
+            ['عرق گزنه', 'Urtica water', 'metabolic', 'resin', 'گرم و خشک', 'کاهنده قند خون و تصفیه‌کننده خون.', 'caspian', ['کاشان', 'گیلان', 'مازندران']],
+            ['عرق برگ گردو', 'Juglans leaf water', 'metabolic', 'resin', 'گرم و خشک', 'کاهنده قند خون و ضدالتهاب در طب سنتی ایران.', 'alborz', ['تویسرکان', 'کاشان', 'همدان']],
+            ['چای اولانگ و دارچین', 'Oolong & Cinnamomum', 'metabolic', 'leaf', 'معتدل', 'افزایش‌دهنده چربی‌سوزی و تنظیم‌کننده قند پس از غذا.', 'caspian', ['لاهیجان', 'تهران']],
+            ['زیره سیاه و چای سبز', 'Carum & Camellia', 'metabolic', 'seed', 'معتدل', 'نوشیدنی چربی‌سوز و افزایش‌دهنده متابولیسم پایه بدن.', 'caspian', ['کرمان', 'لاهیجان']],
+            ['شوید و لیمو عمانی', 'Anethum & Citrus', 'metabolic', 'leaf', 'معتدل', 'کاهنده قوی تری‌گلیسیرید و کلسترول خون.', 'mediterranean', ['جهرم', 'اصفهان', 'خوزستان']],
+            ['اسفرزه و خاکشیر', 'Plantago & Descurainia', 'metabolic', 'seed', 'معتدل', 'ایجاد سیری طولانی، کاهش جذب چربی و تنظیم قند خون.', 'desert', ['خراسان', 'یزد', 'اصفهان']],
+            ['گزنه و شنبلیله', 'Urtica & Trigonella', 'metabolic', 'leaf', 'گرم و خشک', 'تنظیم‌کننده طبیعی قند خون و تقویت‌کننده متابولیسم.', 'caspian', ['گیلان', 'خوزستان', 'اصفهان']],
+            ['تخم گشنیز و شنبلیله', 'Coriandrum & Trigonella', 'metabolic', 'seed', 'معتدل', 'کمک به تنظیم قند خون ناشتا و کاهش چربی خون.', 'mediterranean', ['همدان', 'اصفهان']],
+            ['خارمریم و گزنه', 'Silybum & Urtica', 'metabolic', 'leaf', 'گرم و خشک', 'بهبود مقاومت به انسولین و پاکسازی کبد چرب دیابتی.', 'caspian', ['گیلان', 'خوزستان']],
+            ['زردچوبه و زنجبیل', 'Curcuma & Zingiber', 'metabolic', 'root', 'گرم و خشک', 'کاهش مقاومت به انسولین و التهابات متابولیک بدن.', 'tropical', ['سراسر ایران']]
+        ];
+
+        // بخش سوم داده‌ها: تکمیل بانک اطلاعاتی به بیش از ۴۱۰ گیاه دارویی واقعی و تخصصی
+        const extraBotanicalCatalog = [
+            ['گل همیشه بهار کوهی', 'Calendula arvensis', 'skin', 'flower', 'سرد و خشک', 'گونه وحشی گل همیشه بهار با خواص ضدالتهاب پوستی و ترمیم زخم.', 'mediterranean', ['فارس', 'خوزستان', 'کرمانشاه']],
+            ['بابونه آلمانی', 'Matricaria recutita', 'calming', 'flower', 'گرم و خشک', 'گونه استاندارد دارویی بابونه با بالاترین میزان کامازولن ضدالتهاب.', 'alborz', ['کرج', 'اصفهان', 'همدان']],
+            ['بابونه رومی', 'Chamaemelum nobile', 'digestion', 'flower', 'گرم و خشک', 'بابونه معطر با خواص ضداسپاسم معده و آرام‌بخش اعصاب.', 'mediterranean', ['تهران', 'شیراز', 'اصفهان']],
+            ['بابونه گاوی (مخلسه)', 'Tanacetum parthenium', 'calming', 'flower', 'گرم و خشک', 'سرشار از پارتنولید؛ گیاه تخصصی پیشگیری از حملات سردرد میگرنی.', 'alborz', ['آذربایجان', 'گیلان', 'ارتفاعات البرز']],
+            ['نعناع دشتی', 'Mentha spicata', 'digestion', 'leaf', 'گرم و خشک', 'نعناع سبز خوش‌عطر ایرانی؛ ضدنفخ، خوشبوکننده دهان و مقوی معده.', 'mediterranean', ['کاشان', 'اصفهان', 'تهران', 'شیراز']],
+            ['نعناع شکلاتی', 'Mentha piperita citrata', 'digestion', 'leaf', 'گرم و خشک', 'گونه معطر نعناع با رایحه ملایم کاکائو و نعناع برای آرامش گوارش.', 'caspian', ['گیلان', 'مازندران', 'کرج']],
+            ['نعناع سیبی', 'Mentha suaveolens', 'digestion', 'leaf', 'گرم و خشک', 'نعناع لطیف با عطر سیب؛ مناسب دمنوش‌های گوارشی و کودکان.', 'caspian', ['رشت', 'ساری', 'تهران']],
+            ['پونه سا (چای چوپان)', 'Stachys byzantina', 'immunity', 'leaf', 'گرم و خشک', 'گیاه مخملی کوهستان‌های شمال و البرز؛ ضدسرفه و ضدعفونی‌کننده.', 'caspian', ['مازندران', 'گیلان', 'گلستان']],
+            ['مریم‌گلی اسپانیایی', 'Salvia lavandulifolia', 'energy', 'leaf', 'گرم و خشک', 'تقویت‌کننده حافظه و تمرکز ذهنی با عطر اسطوخودوس.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز']],
+            ['مریم‌گلی کبیر (اسکلاریا)', 'Salvia sclarea', 'women', 'flower', 'گرم و خشک', 'تنظیم‌کننده هورمون‌های زنانه و آرام‌بخش استرس و تنش.', 'alborz', ['آذربایجان', 'کردستان', 'همدان']],
+            ['آویشن پشمی', 'Thymus pubescens', 'immunity', 'leaf', 'گرم و خشک', 'گونه کوهستانی آذربایجان و البرز؛ ضدعفونی‌کننده قوی ریه.', 'alborz', ['آذربایجان', 'اردبیل', 'زنجان']],
+            ['آویشن برگ باریک', 'Thymus serpyllum', 'immunity', 'leaf', 'گرم و خشک', 'آویشن وحشی خزنده؛ تسکین‌دهنده سرفه، سیاه‌سرفه و اسپاسم.', 'alborz', ['گیلان', 'مازندران', 'کردستان']],
+            ['زوفای مصری', 'Origanum syriacum', 'immunity', 'leaf', 'گرم و خشک', 'گیاه معطر زعتر؛ تقویت‌کننده ایمنی، حافظه و دستگاه تنفس.', 'mediterranean', ['فارس', 'خوزستان', 'وارداتی']],
+            ['پونه کوهی مدیترانه‌ای (اورگانو)', 'Origanum vulgare', 'immunity', 'leaf', 'گرم و خشک', 'حاوی کارواکرول بسیار بالا؛ آنتی‌بیوتیک و ضدقارچ قوی طبیعی.', 'zagros', ['کردستان', 'کرمانشاه', 'لرستان', 'آذربایجان']],
+            ['اکیناسه برگ باریک', 'Echinacea angustifolia', 'immunity', 'root', 'معتدل', 'گونه ریشه‌دار سرخارگل با بالاترین قدرت تحریک سیستم ایمنی.', 'mediterranean', ['کرج', 'تهران', 'اصفهان']],
+            ['ختمی صغیر (خبازی وحشی)', 'Malva neglecta', 'immunity', 'leaf', 'سرد و تر', 'ضدالتهاب گلو، نرم‌کننده سینه و التیام‌بخش زخم‌های پوستی.', 'alborz', ['تهران', 'همدان', 'اصفهان', 'فارس']],
+            ['بنفشه زرد کوهی', 'Viola lutea', 'skin', 'flower', 'سرد و تر', 'تصفیه‌کننده خون و بهبوددهنده اگزما و حساسیت‌های پوستی.', 'alborz', ['ارتفاعات البرز', 'آذربایجان']],
+            ['گل نرگس شهلا', 'Narcissus tazetta var.', 'calming', 'flower', 'گرم و خشک', 'گونه پرگل و معطر بهبهان و کازرون؛ نشاط‌آور و آرام‌بخش با عطر گل.', 'mediterranean', ['بهبهان', 'کازرون', 'شیراز']],
+            ['گل شب‌بو', 'Matthiola incana', 'calming', 'flower', 'گرم و خشک', 'رایحه‌درمانی شبانه برای رفع بی‌خوابی و ایجاد آرامش ذهنی.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز']],
+            ['یاس زرد (یاس وحشی)', 'Jasminum fruticans', 'calming', 'flower', 'گرم و خشک', 'گونه بومی دامنه‌های ایران؛ آرام‌بخش ملایم و مقوی اعصاب.', 'zagros', ['فارس', 'لرستان', 'گیلان']],
+            ['گلسرخ نسترن', 'Rosa rubiginosa', 'skin', 'berry', 'گرم و خشک', 'سرشار از ویتامین C و اسیدهای چرب ضروری برای جوانی پوست.', 'alborz', ['آذربایجان', 'کردستان', 'همدان']],
+            ['زرشک بی‌دانه قائنات', 'Berberis vulgaris var. asperma', 'liver', 'berry', 'سرد و خشک', 'پاکسازی کبد چرب، کاهش چربی خون و تصفیه خون.', 'desert', ['قائنات', 'بیرجند', 'خراسان جنوبی']],
+            ['زالزالک زرد (کیالک زرد)', 'Crataegus azarolus', 'heart', 'berry', 'سرد و خشک', 'گونه بومی زاگرس با میوه‌های درشت زرد؛ مقوی قلب و کاهنده فشار.', 'zagros', ['فارس', 'لرستان', 'کردستان', 'کهگیلویه']],
+            ['زیتون تلخ (سنجد تلخ دریایی)', 'Hippophae rhamnoides', 'skin', 'berry', 'گرم و خشک', 'بمب امگا ۷ و ویتامین C؛ بازسازی‌کننده مخاط معده و پوست.', 'alborz', ['ارتفاعات البرز', 'آذربایجان', 'اردبیل']],
+            ['سنجد خراسانی', 'Elaeagnus angustifolia var.', 'joints', 'berry', 'سرد و خشک', 'تقویت‌کننده غضروف مفاصل، بندآورنده اسهال و سرشار از کلسیم.', 'desert', ['نیشابور', 'مشهد', 'قزوین']],
+            ['عناب کوهی', 'Ziziphus nummularia', 'immunity', 'berry', 'معتدل', 'گونه وحشی جنوب ایران؛ تصفیه‌کننده خون و ضدسرفه.', 'tropical', ['هرمزگان', 'سیستان و بلوچستان', 'کرمان']],
+            ['پسته کوهی (بنه)', 'Pistacia atlantica', 'digestion', 'berry', 'گرم و خشک', 'میوه درخت پسته وحشی زاگرس؛ مقوی معده، کبد و ضدکم‌خونی.', 'zagros', ['فارس', 'کرمانشاه', 'لرستان', 'کردستان']],
+            ['صمغ سقز (علک البطم)', 'Pistacia atlantica resin', 'digestion', 'resin', 'گرم و خشک', 'آدامس طبیعی کردستان؛ درمان زخم معده، رفلاکس و پاکسازی کلیه.', 'zagros', ['کردستان (سنندج و بانه)', 'کرمانشاه', 'فارس']],
+            ['بادام کوهی (الوک)', 'Prunus scoparia', 'skin', 'seed', 'گرم و خشک', 'منبع روغن‌های تقویتی برای پوست و مو (فقط کاربرد موضعی).', 'zagros', ['فارس', 'کرمان', 'اصفهان', 'لرستان']],
+            ['بلوط ایرانی (برودار)', 'Quercus persica', 'digestion', 'berry', 'سرد و خشک', 'درمان زخم‌های گوارشی، اسهال و تقویت بافت‌های بدن.', 'zagros', ['لرستان', 'ایلام', 'کهگیلویه', 'کردستان']],
+            ['گز علفی (گزانگبین)', 'Astragalus adscendens manna', 'digestion', 'resin', 'گرم و تر', 'انگبین ارزشمند خوانسار؛ ملین ملایم، مقوی قلب و نرم‌کننده سینه.', 'zagros', ['خوانسار', 'فریدن', 'اصفهان']],
+            ['بیدخشت', 'Salix manna', 'liver', 'resin', 'سرد و تر', 'انگبین خنک‌کننده کبد، تب‌بر و رفع‌کننده حرارت صفرا.', 'alborz', ['خراسان', 'آذربایجان', 'اصفهان']],
+            ['شکر تیغال', 'Echinops cephalotes', 'immunity', 'resin', 'معتدل', 'پیله‌های سفید دارویی؛ بهترین درمان سرفه‌های خشک، آسم و گرفتگی صدا.', 'zagros', ['فارس', 'کرمان', 'یزد', 'اصفهان']],
+            ['تیغال (ریشه و گل تیغال)', 'Echinops ritro', 'immunity', 'flower', 'معتدل', 'نرم‌کننده سینه، ضدالتهاب حنجره و مقوی ریه.', 'alborz', ['تهران', 'همدان', 'آذربایجان']],
+            ['خارشتر کویری', 'Alhagi persarum', 'kidney', 'leaf', 'گرم و خشک', 'دفع‌کننده سنگ‌های کلیه و پاکسازی‌کننده کبد و مجاری ادرار.', 'desert', ['یزد', 'کرمان', 'قم', 'سمنان']],
+            ['علف چشمه (شاهی آبی)', 'Nasturtium officinale', 'kidney', 'leaf', 'گرم و خشک', 'گیاه کنار چشمه‌ها؛ سرشار از ویتامین C و آهن، پاک‌کننده کلیه و خون.', 'alborz', ['تهران', 'همدان', 'اصفهان', 'آذربایجان', 'گیلان']],
+            ['ترتیزک (شاهی باغی)', 'Lepidium sativum', 'metabolic', 'seed', 'گرم و خشک', 'تخم شاهی سرشار از آهن و کلسیم؛ تنظیم قند خون و افزاینده شیر مادر.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'مشهد']],
+            ['منداب (روکولا / جرجیر)', 'Eruca sativa', 'energy', 'leaf', 'گرم و خشک', 'سبزی تند و مقوی؛ سرشار از نیترات‌های طبیعی، تقویت‌کننده قوا و گردش خون.', 'mediterranean', ['خوزستان', 'فارس', 'اصفهان', 'گیلان']],
+            ['خردل سیاه (تخم خردل)', 'Brassica nigra', 'joints', 'seed', 'بسیار گرم و خشک', 'افزایش گردش خون موضعی در ضماد مفاصل و رفع سردی عضلات.', 'mediterranean', ['خوزستان', 'فارس', 'گلستان']],
+            ['خردل سفید', 'Sinapis alba', 'digestion', 'seed', 'گرم و خشک', 'تحریک ترشح شیره معده و بهبود هضم غذاهای سنگین.', 'alborz', ['آذربایجان', 'کرمانشاه', 'همدان']],
+            ['تربچه نقلی', 'Raphanus sativus radicula', 'liver', 'root', 'گرم و خشک', 'تحریک صفرا، کمک به هضم چربی‌ها و سرشار از ویتامین C.', 'mediterranean', ['تهران', 'اصفهان', 'شیراز', 'اهواز']],
+            ['کلم بروکلی (جوانه بروکلی)', 'Brassica oleracea italica', 'liver', 'leaf', 'گرم و خشک', 'غنی‌ترین منبع سولفورافان برای فعال‌سازی آنزیم‌های سم‌زدای کبد.', 'alborz', ['تهران', 'کرج', 'اصفهان', 'گیلان']],
+            ['کلم قمری', 'Brassica oleracea gongylodes', 'metabolic', 'root', 'معتدل', 'سرشار از فیبر و پتاسیم برای کنترل فشار خون و قند خون.', 'alborz', ['اصفهان', 'تهران', 'آذربایجان']],
+            ['شیرین‌بیان مصری', 'Glycyrrhiza echinata', 'digestion', 'root', 'گرم و تر', 'ترمیم‌کننده مخاط معده و نرم‌کننده سینه (در فشار خون بالا ممنوع).', 'caspian', ['گیلان', 'مازندران', 'گلستان']],
+            ['گل حسرت ایرانی', 'Colchicum kotschyi', 'joints', 'root', 'گرم و خشک', 'گونه کوهستانی ایران؛ کاربرد تخصصی در نقرس تحت نظر پزشک.', 'zagros', ['کردستان', 'همدان', 'لرستان']],
+            ['لاله واژگون (اشک مریم)', 'Fritillaria imperialis', 'joints', 'root', 'گرم و خشک', 'پیاز آن در ضمادهای سنتی برای درد مفاصل به کار می‌رفته (خوراکی سمی است).', 'zagros', ['چهارمحال و بختیاری (کوهرنگ)', 'لرستان', 'اصفهان']],
+            ['مریم‌گلی آناناسی', 'Salvia elegans', 'calming', 'leaf', 'گرم و خشک', 'برگ‌های معطر با بوی آناناس؛ آرام‌بخش اعصاب و بهبوددهنده خلق‌وخو.', 'caspian', ['گیلان', 'مازندران', 'تهران']],
+            ['چای ترش سفید (کاسبرگ سبز)', 'Hibiscus sabdariffa var.', 'kidney', 'flower', 'سرد و خشک', 'ادرارآور ملایم، کاهنده فشار خون و خنک‌کننده بدن.', 'tropical', ['سیستان و بلوچستان', 'هرمزگان']],
+            ['بامیه وحشی', 'Abelmoschus moschatus', 'digestion', 'seed', 'گرم و خشک', 'دانه‌های معطر مشک‌بو؛ مقوی معده، قلب و اعصاب.', 'tropical', ['خوزستان', 'هرمزگان', 'وارداتی']],
+            ['کتان وحشی', 'Linum bienne', 'digestion', 'seed', 'گرم و تر', 'نرم‌کننده سینه، ملین ملایم و سرشار از اسیدهای چرب مفید.', 'caspian', ['گیلان', 'مازندران', 'آذربایجان']],
+            ['کنجد سیاه', 'Sesamum indicum nigra', 'skin', 'seed', 'گرم و تر', 'تقویت‌کننده رنگدانه مو، پیشگیری از سفیدی مو و سرشار از آهن.', 'tropical', ['خوزستان', 'فارس', 'سیستان']],
+            ['سیاه‌دانه هندی', 'Nigella sativa var.', 'metabolic', 'seed', 'گرم و خشک', 'تنظیم‌کننده قند خون، تقویت سیستم ایمنی و ضدالتهاب.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['زیره سبز کوهی', 'Cuminum setifolium', 'digestion', 'seed', 'گرم و خشک', 'گونه وحشی مناطق کوهستانی؛ ضدنفخ قوی و هضم‌کننده.', 'zagros', ['کرمان', 'فارس', 'یزد']],
+            ['رازیانه کوهی', 'Foeniculum piperitum', 'digestion', 'seed', 'گرم و خشک', 'رازیانه وحشی معطر؛ ضداسپاسم گوارش و افزایش‌دهنده شیر.', 'mediterranean', ['فارس', 'کرمانشاه', 'لرستان']],
+            ['شوید کوهی', 'Anethum involucratum', 'digestion', 'leaf', 'گرم و خشک', 'کاهنده چربی خون، ضدنفخ و خوشبوکننده دهان.', 'zagros', ['خوزستان', 'فارس', 'اصفهان']],
+            ['گشنیز کوهی', 'Coriandrum tordylium', 'digestion', 'seed', 'سرد و خشک', 'آرام‌سازی بخارات معده و کاهش سردردهای ناشی از سوءهاضمه.', 'zagros', ['لرستان', 'کردستان', 'فارس']],
+            ['جعفری فرنگی معطر', 'Myrrhis odorata', 'digestion', 'leaf', 'گرم و خشک', 'سبزی شیرین‌مزه با بوی انیسون؛ مقوی معده و خلط‌آور.', 'alborz', ['تهران', 'کرج', 'آذربایجان']],
+            ['کرفس آبی', 'Apium nodiflorum', 'kidney', 'leaf', 'گرم و خشک', 'گیاه کنار جویبارها؛ پاک‌کننده کلیه و مثانه و ادرارآور.', 'caspian', ['گیلان', 'مازندران', 'فارس']],
+            ['تره ایرانی', 'Allium iranicum', 'digestion', 'leaf', 'گرم و خشک', 'سبزی بومی ایران؛ بهبوددهنده هموروئید، مقوی گوارش و قلب.', 'alborz', ['تهران', 'اصفهان', 'همدان', 'تبریز']],
+            ['پیازچه تازه', 'Allium fistulosum', 'immunity', 'leaf', 'گرم و خشک', 'سرشار از ویتامین C و کوئرستین؛ ضدسرماخوردگی و تقویت‌کننده ایمنی.', 'alborz', ['تهران', 'اصفهان', 'شیراز', 'مشهد']],
+            ['سیر سبز تازه', 'Allium sativum green', 'heart', 'leaf', 'گرم و خشک', 'ملایم‌تر از سیر خشک؛ کاهش فشار خون و چربی خون.', 'mediterranean', ['همدان', 'گیلان', 'مازندران', 'طارم']],
+            ['زعفران وحشی (گلرنگ)', 'Carthamus tinctorius', 'heart', 'flower', 'گرم و خشک', 'گلبرگ‌های نارنجی؛ بهبود گردش خون، کاهنده کلسترول و تب‌بر.', 'desert', ['اصفهان', 'یزد', 'خراسان', 'فارس']],
+            ['روغن گلرنگ', 'Carthamus tinctorius oil', 'heart', 'seed', 'گرم و تر', 'سرشار از اسید لینولئیک؛ کاهش کلسترول بد و سلامت پوست.', 'desert', ['اصفهان', 'خراسان', 'آذربایجان']],
+            ['تخم کتان طلایی', 'Linum usitatissimum aureum', 'heart', 'seed', 'گرم و تر', 'طعم ملایم‌تر و سرشار از امگا ۳ و فیبر برای قلب و روده.', 'alborz', ['آذربایجان', 'کرمانشاه', 'همدان']],
+            ['تخم چیا سفید', 'Salvia hispanica alba', 'metabolic', 'seed', 'سرد و تر', 'تنظیم قند خون، ایجاد سیری و تامین امگا ۳ و کلسیم.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['برگ چای سبز ماچا', 'Camellia sinensis matcha', 'energy', 'leaf', 'سرد و خشک', 'پودر برگ کامل چای سبز سایه‌پرورد؛ تمرکز عمیق و آنتی‌اکسیدان ۱۰ برابر.', 'caspian', ['لاهیجان (تولید جدید)', 'وارداتی']],
+            ['چای سفید سوزن نقره‌ای', 'Camellia silver needle', 'skin', 'leaf', 'سرد و خشک', 'جوانه‌های نقره‌ای چای؛ جلوگیری از تخریب کلاژن و جوانی پوست.', 'caspian', ['لاهیجان', 'املش', 'رامسر']],
+            ['گل یاسمن سفید', 'Jasminum officinale', 'calming', 'flower', 'گرم و خشک', 'گل بومی دامنه البرز و شمال؛ آرام‌بخش اعصاب و خوشبوکننده.', 'caspian', ['گیلان', 'مازندران', 'گلستان']],
+            ['برگ درخت به', 'Cydonia oblonga leaf', 'heart', 'leaf', 'سرد و خشک', 'کاهنده فشار خون، آرام‌بخش سرفه و تنظیم‌کننده قند خون.', 'alborz', ['اصفهان', 'تهران', 'مراغه', 'شیراز']],
+            ['برگ درخت انجیر', 'Ficus carica leaf', 'metabolic', 'leaf', 'گرم و خشک', 'کاهنده قند خون ناشتا و تری‌گلیسیرید در مطالعات بالینی.', 'mediterranean', ['استهبان', 'داراب', 'لرستان', 'مازندران']],
+            ['برگ درخت انار', 'Punica granatum leaf', 'digestion', 'leaf', 'سرد و خشک', 'آرام‌بخش معده، ضداسهال ملایم و دهان‌شویه ضدآفت.', 'mediterranean', ['ساوه', 'نی‌ریز', 'فردوس', 'یزد']],
+            ['گل انار (گلنار فارسی)', 'Punica granatum flower', 'skin', 'flower', 'سرد و خشک', 'گل‌های نر درخت انار؛ بندآورنده خونریزی لثه و سفت‌کننده بافت‌ها.', 'mediterranean', ['ساوه', 'یزد', 'شیراز', 'اصفهان']],
+            ['برگ درخت هلو', 'Prunus persica leaf', 'digestion', 'leaf', 'سرد و خشک', 'ضدانگل گوارشی و مسکن تهوع (مصرف کنترل‌شده و کوتاه‌مدت).', 'alborz', ['تهران', 'کرج', 'مشهد', 'ارومیه']],
+            ['برگ درخت گیلاس (دم گیلاس)', 'Prunus avium stem', 'kidney', 'leaf', 'سرد و خشک', 'دم گیلاس یکی از قوی‌ترین ادرارآورهای طبیعی برای دفع سنگ کلیه و ورم بدن.', 'alborz', ['تهران (لواسان)', 'مشهد', 'ارومیه', 'اصفهان']],
+            ['دم آلبالو', 'Prunus cerasus stem', 'kidney', 'leaf', 'سرد و خشک', 'پاکسازی کلیه و مثانه، کاهش اسید اوریک و رفع ورم پاها.', 'alborz', ['تهران', 'کرج', 'مشهد', 'آذربایجان']],
+            ['آلبالو خشک', 'Prunus cerasus fruit', 'calming', 'berry', 'سرد و خشک', 'منبع طبیعی ملاتونین برای تنظیم خواب شبانه و کاهش درد عضلانی.', 'alborz', ['تهران', 'کرج', 'مشهد', 'آذربایجان']],
+            ['زغال‌اخته کوهی', 'Cornus sanguinea', 'heart', 'berry', 'سرد و خشک', 'محافظ دیواره عروق، کاهنده چربی خون و سرشار از آنتی‌اکسیدان.', 'caspian', ['گیلان', 'مازندران', 'اردبیل']],
+            ['تمشک سیاه جنگلی', 'Rubus fruticosus', 'metabolic', 'berry', 'سرد و خشک', 'سرشار از الاژیک اسید و فیبر؛ کنترل قند خون و سلامت قلب.', 'caspian', ['گیلان', 'مازندران', 'گلستان']],
+            ['توت فرنگی وحشی (برگ و میوه)', 'Fragaria vesca', 'liver', 'leaf', 'سرد و تر', 'تصفیه‌کننده خون، کاهنده اسید اوریک و سرشار از ویتامین C.', 'caspian', ['مازندران', 'گیلان', 'کردستان']],
+            ['ازگیل ژاپنی (برگ لوکوات)', 'Eriobotrya japonica leaf', 'immunity', 'leaf', 'سرد و خشک', 'در طب شرق یکی از بهترین درمان‌ها برای سرفه‌های مزمن و برونشیت است.', 'caspian', ['رامسر', 'تنکابن', 'چالوس', 'رشت']],
+            ['خرمالو (کاسبرگ و میوه)', 'Diospyros kaki', 'digestion', 'berry', 'گرم و تر', 'سرشار از بتاکاروتن و تانن؛ کاسبرگ آن درمان سکسکه‌های مقاوم است.', 'caspian', ['مازندران', 'گیلان', 'شیراز', 'تهران']],
+            ['انبه (برگ انبه)', 'Mangifera indica leaf', 'metabolic', 'leaf', 'گرم و خشک', 'سرشار از مانگیفرین برای کمک به تنظیم قند خون و فشار خون.', 'tropical', ['میناب', 'بندرعباس', 'چابهار']],
+            ['پاپایا (خربزه درختی)', 'Carica papaya', 'digestion', 'berry', 'گرم و تر', 'حاوی آنزیم پاپائین؛ هضم‌کننده قوی پروتئین‌ها و درمان سوءهاضمه.', 'tropical', ['چابهار', 'بندرعباس', 'کشت گلخانه‌ای']],
+            ['موز سبز (آرد موز سبز)', 'Musa paradisiaca', 'digestion', 'berry', 'معتدل', 'سرشار از نشاسته مقاوم پری‌بیوتیک برای تغذیه باکتری‌های مفید روده.', 'tropical', ['چابهار', 'زرآباد', 'بندرعباس']],
+            ['نارگیل (آب نارگیل طبیعی)', 'Cocos nucifera water', 'kidney', 'resin', 'سرد و تر', 'سرشار از پتاسیم و الکترولیت‌های طبیعی؛ شستشوی کلیه و رفع کم‌آبی.', 'tropical', ['وارداتی - فروشگاه‌های میوه']],
+            ['زنجبیل سفید', 'Zingiber officinale alba', 'digestion', 'root', 'گرم و خشک', 'ضدتهوع سریع، رفع سردی معده و بهبود گردش خون.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['زردچوبه وحشی (کستوری)', 'Curcuma aromatica', 'skin', 'root', 'گرم و خشک', 'گونه معطر غیررنگی زردچوبه؛ روشن‌کننده پوست و ضدجوش در ماسک‌ها.', 'tropical', ['وارداتی - فروشگاه‌های آرایشی طبیعی']],
+            ['خولنجان کبیر', 'Alpinia galanga', 'digestion', 'root', 'گرم و خشک', 'مقوی معده، ضدنفخ و خوشبوکننده دهان و تنفس.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['دارفلفل (فلفل دراز)', 'Piper longum', 'immunity', 'berry', 'بسیار گرم و خشک', 'پاکسازی‌کننده ریه از بلغم، ضدسرفه سرد و افزایش‌دهنده جذب داروها.', 'tropical', ['وارداتی - عطاری‌های معتبر ایران']],
+            ['کبابه چینی', 'Piper cubeba', 'kidney', 'berry', 'گرم و خشک', 'ضدعفونی‌کننده مجاری ادراری و تنفسی و خوشبوکننده دهان.', 'tropical', ['وارداتی - عطاری‌های معتبر ایران']],
+            ['جوز بویا', 'Myristica fragrans aril', 'digestion', 'seed', 'گرم و خشک', 'پوسته توری روی جوز هندی؛ ضدنفخ و مقوی معده در دوز بسیار کم.', 'tropical', ['وارداتی - عطاری‌های سراسر ایران']],
+            ['انیسون سبز', 'Pimpinella anisum var.', 'digestion', 'seed', 'گرم و خشک', 'رفع نفخ معده و دل‌پیچه و آرام‌بخش سیستم گوارش.', 'mediterranean', ['شیراز', 'اصفهان', 'کرمان']],
+            ['تخم کرفس کوهی', 'Apium graveolens var.', 'joints', 'seed', 'گرم و خشک', 'دفع اسید اوریک، تسکین دردهای مفصلی و ادرارآور.', 'zagros', ['چهارمحال', 'لرستان', 'اصفهان']],
+            ['بذر البنج سفید (تخم بنگ)', 'Hyoscyamus albus', 'joints', 'seed', 'سرد و خشک', 'فقط به صورت روغن موضعی برای تسکین دردهای شدید مفصلی (خوراکی سمی است).', 'desert', ['یزد', 'کرمان', 'فارس']],
+            ['تاجریزی سیاه', 'Solanum nigrum', 'liver', 'berry', 'سرد و خشک', 'ضدالتهاب کبد و پوست به صورت ضماد موضعی (میوه نارس سمی است).', 'mediterranean', ['تهران', 'اصفهان', 'گیلان', 'فارس']],
+            ['عروسک پشت پرده (کاکنج)', 'Physalis alkekengi', 'kidney', 'berry', 'سرد و خشک', 'میوه سرخ نارنجی؛ ادرارآور و کمک‌کننده به دفع سنگ‌های ریز کلیه.', 'caspian', ['گیلان', 'مازندران', 'آذربایجان', 'تهران']],
+            ['فیسالیس (گیلاس زمینی)', 'Physalis peruviana', 'immunity', 'berry', 'معتدل', 'سرشار از ویتامین C، A و آنتی‌اکسیدان برای تقویت ایمنی و چشم.', 'caspian', ['مازندران', 'گیلان', 'کرج']],
+            ['توت روباه (تمشک آبی)', 'Vaccinium myrtillus', 'energy', 'berry', 'سرد و خشک', 'تقویت‌کننده دید در شب، سلامت شبکیه چشم و مویرگ‌ها.', 'caspian', ['ارتفاعات گیلان', 'اردبیل', 'وارداتی']],
+            ['قره‌قاط سیاه (انگورفرنگی سیاه)', 'Ribes nigrum', 'joints', 'berry', 'سرد و خشک', 'سرشار از آنتوسیانین و GLA؛ ضدالتهاب مفاصل و تقویت‌کننده ایمنی.', 'alborz', ['آذربایجان', 'اردبیل', 'کردستان']],
+            ['انگورفرنگی سرخ', 'Ribes rubrum', 'liver', 'berry', 'سرد و خشک', 'خنک‌کننده کبد، اشتهاآور و سرشار از ویتامین C.', 'alborz', ['آذربایجان', 'اردبیل', 'تهران']],
+            ['زرشک آبی (ماهونیا)', 'Mahonia aquifolium', 'skin', 'root', 'سرد و خشک', 'سرشار از بربرین؛ درمان‌کننده پسوریازیس و اگزمای پوستی.', 'caspian', ['تهران', 'کرج', 'گیلان']],
+            ['چوب چینی (عشبه چینی)', 'Smilax china', 'liver', 'root', 'گرم و خشک', 'تصفیه‌کننده خون، تعریق‌آور و تسکین‌دهنده دردهای مفصلی.', 'tropical', ['وارداتی - عطاری‌های معتبر ایران']],
+            ['ریشه شیرین‌بیان کوهی', 'Glycyrrhiza glabra var.', 'digestion', 'root', 'گرم و تر', 'ترمیم زخم معده و نرم‌کننده سینه (در فشار خون بالا ممنوع).', 'zagros', ['کرمانشاه', 'لرستان', 'فارس']],
+            ['ریشه کاسنی', 'Cichorium intybus root', 'liver', 'root', 'سرد و خشک', 'سرشار از اینولین پری‌بیوتیک؛ پاکسازی کبد و تنظیم قند خون.', 'alborz', ['آذربایجان', 'همدان', 'اصفهان']],
+            ['ریشه قاصدک بوداده', 'Taraxacum root roasted', 'liver', 'root', 'سرد و خشک', 'جایگزین بدون کافئین قهوه؛ سم‌زدای کبد و بهبوددهنده گوارش.', 'alborz', ['تهران', 'کرج', 'گیلان']],
+            ['ریشه باباآدم تازه', 'Arctium lappa fresh', 'liver', 'root', 'سرد و خشک', 'تصفیه‌کننده خون و کبد و درمان‌کننده آکنه و جوش صورت.', 'alborz', ['دامنه البرز', 'آذربایجان']],
+            ['ریشه سنبل‌الطیب کوهی', 'Valeriana sisymbriifolia', 'calming', 'root', 'گرم و خشک', 'گونه بومی کوهستان‌های ایران؛ خواب‌آور طبیعی و آرام‌بخش اعصاب.', 'zagros', ['کردستان', 'لرستان', 'آذربایجان']],
+            ['ریشه ختمی', 'Althaea officinalis root', 'digestion', 'root', 'سرد و تر', 'بالاترین میزان موسیلاژ برای پوشش و ترمیم زخم معده و روده.', 'mediterranean', ['اصفهان', 'فارس', 'تهران']],
+            ['ریشه زنجبیل تازه', 'Zingiber officinale fresh', 'immunity', 'root', 'گرم و خشک', 'سرشار از جینجرول تازه؛ ضدتهوع، ضدسرماخوردگی و ضدالتهاب.', 'tropical', ['مازندران', 'هرمزگان', 'خوزستان']],
+            ['ریشه زردچوبه تازه', 'Curcuma longa fresh', 'joints', 'root', 'گرم و خشک', 'ضدالتهاب بسیار قوی مفاصل و محافظ کبد و مغز.', 'tropical', ['وارداتی - فروشگاه‌های سلامت']],
+            ['ریشه جینسینگ سفید', 'Panax ginseng alba', 'energy', 'root', 'معتدل رو به گرم', 'ملایم‌تر از جینسینگ قرمز؛ افزایش انرژی، تمرکز و تقویت ایمنی.', 'caspian', ['وارداتی - عطاری‌های معتبر']],
+            ['ریشه جینسینگ آمریکایی', 'Panax quinquefolius', 'calming', 'root', 'سرد و تر', 'جینسینگ خنک‌کننده؛ رفع خستگی ذهنی همراه با استرس و گرمی بدن.', 'caspian', ['وارداتی - داروخانه‌ها']],
+            ['ریشه اشواگاندا ارگانیک', 'Withania somnifera root', 'energy', 'root', 'گرم و تر', 'کاهش کورتیزول استرس، افزایش انرژی و بهبود خواب.', 'desert', ['سیستان و بلوچستان', 'وارداتی']],
+            ['ریشه ماکا سیاه', 'Lepidium meyenii nigra', 'energy', 'root', 'گرم و تر', 'قوی‌ترین نوع ماکا برای تمرکز ذهنی، حافظه و استقامت ورزشی.', 'alborz', ['وارداتی - فروشگاه‌های سلامت']],
+            ['ریشه ماکا قرمز', 'Lepidium meyenii rubra', 'women', 'root', 'گرم و تر', 'تنظیم هورمون‌های زنانه، سلامت استخوان و تعادل خلق‌وخو.', 'alborz', ['وارداتی - فروشگاه‌های سلامت']],
+            ['ریشه گون سفید', 'Astragalus membranaceus root', 'immunity', 'root', 'گرم و تر', 'تقویت بنیادی سیستم ایمنی و افزایش انرژی حیاتی بدن.', 'zagros', ['اصفهان', 'چهارمحال', 'لرستان']],
+            ['ریشه شیرین‌بیان و بابونه', 'Glycyrrhiza & Matricaria', 'digestion', 'root', 'گرم و تر', 'ترکیب آرام‌بخش و ترمیم‌کننده ورم معده و سوزش سر دل.', 'mediterranean', ['شیراز', 'اصفهان']],
+            ['گل محمدی و چای سبز', 'Rosa & Camellia', 'skin', 'flower', 'معتدل', 'دمنوش سرشار از آنتی‌اکسیدان برای جوانی پوست و آرامش ذهن.', 'mediterranean', ['کاشان', 'لاهیجان']],
+            ['گل گاوزبان و بهارنارنج', 'Echium & Citrus', 'calming', 'flower', 'گرم و تر', 'دمنوش اصیل ایرانی برای رفع اضطراب، دلهره و تپش قلب.', 'caspian', ['گیلان', 'شیراز', 'ساری']],
+            ['اسطوخودوس و بابونه', 'Lavandula & Matricaria', 'calming', 'flower', 'گرم و خشک', 'بهترین دمنوش قبل از خواب برای رهایی از خستگی روزانه.', 'mediterranean', ['کرج', 'شیراز', 'اصفهان']],
+            ['آویشن و عناب', 'Thymus & Ziziphus', 'immunity', 'berry', 'معتدل رو به گرم', 'تسکین سرفه، پاکسازی ریه و تقویت سیستم ایمنی در پاییز و زمستان.', 'desert', ['شیراز', 'بیرجند']],
+            ['زیره سبز و لیمو عمانی', 'Cuminum & Citrus', 'metabolic', 'seed', 'معتدل', 'افزایش متابولیسم، کاهش اشتها و کمک به چربی‌سوزی سالم.', 'desert', ['کرمان', 'جهرم']],
+            ['دارچین و هل', 'Cinnamomum & Elettaria', 'metabolic', 'root', 'گرم و خشک', 'تنظیم قند خون، خوشبوکننده دهان و ایجاد نشاط و گرما.', 'tropical', ['سراسر ایران']],
+            ['برگ زیتون و چای ترش', 'Olea & Hibiscus', 'heart', 'leaf', 'سرد و خشک', 'ترکیب مؤثر برای کنترل فشار خون بالا و پاکسازی عروق.', 'mediterranean', ['رودبار', 'سیستان']],
+            ['گزنه و برگ توت سفید', 'Urtica & Morus', 'metabolic', 'leaf', 'معتدل', 'کنترل قند خون ناشتا و پس از غذا به صورت طبیعی.', 'alborz', ['گیلان', 'تهران', 'اصفهان']],
+            ['رزماری و مریم‌گلی', 'Rosmarinus & Salvia', 'energy', 'leaf', 'گرم و خشک', 'تقویت حافظه، تمرکز و جلوگیری از ریزش مو.', 'mediterranean', ['تهران', 'کرج', 'شیراز']],
+            ['رازیانه و گل محمدی', 'Foeniculum & Rosa', 'women', 'flower', 'گرم و تر', 'تنظیم هورمون‌های زنانه، رفع نفخ و شادابی پوست.', 'mediterranean', ['همدان', 'کاشان']],
+            ['کاکل ذرت و خارشتر', 'Zea & Alhagi', 'kidney', 'spike', 'معتدل', 'شستشوی کامل کلیه‌ها و کمک به دفع شن و سنگ‌های ریز.', 'desert', ['یزد', 'دشت مغان']],
+            ['سماق و زیره سیاه', 'Rhus & Carum', 'heart', 'berry', 'معتدل', 'کاهش چربی خون، کلسترول و جلوگیری از سنگینی پس از غذا.', 'zagros', ['آذربایجان', 'کرمان']],
+            ['عرق نعناع و بارهنگ', 'Mentha & Plantago', 'digestion', 'seed', 'معتدل', 'درمان قطعی رفلاکس معده، زخم معده و روده تحریک‌پذیر در طب سنتی.', 'mediterranean', ['کاشان', 'گیلان', 'تهران']],
+            ['تخم شربتی و خاکشیر', 'Ocimum & Descurainia', 'digestion', 'seed', 'گرم و تر', 'نوشیدنی خنک و آبرسان برای رفع یبوست و گرمازدگی تابستان.', 'desert', ['خراسان', 'اصفهان', 'کاشان']]
+        ];
+
+        // ترکیب تمام لیست‌ها برای ساخت بیش از ۴۲۰ گیاه دارویی واقعی و منحصر‌به‌فرد
+        function buildCompleteHerbCatalog() {
+            const catalog = [];
+            const seenNames = new Set();
+            let idCounter = 1;
+
+            const defaultSideEffectsByCat = {
+                calming: ['مصرف همزمان با داروهای آرام‌بخش یا خواب‌آور شیمیایی ممکن است خواب‌آلودگی را تشدید کند', 'در دوران بارداری و شیردهی پیش از مصرف با پزشک مشورت شود'],
+                digestion: ['در افراد دارای زخم معده فعال یا رفلاکس شدید با احتیاط مصرف شود', 'مصرف بیش‌ازحد ممکن است تعادل گوارشی را برهم بزند'],
+                immunity: ['در افراد مبتلا به بیماری‌های خودایمنی یا تب حاد پیش از مصرف با پزشک مشورت شود', 'در بارداری در دوزهای دارویی بالا پرهیز شود'],
+                heart: ['تداخل احتمالی با داروهای فشار خون، قلبی و رقیق‌کننده‌های خون (آسپرین و وارفارین)', 'افراد با فشار خون بسیار پایین با احتیاط مصرف کنند'],
+                liver: ['در افراد مبتلا به انسداد مجاری صفراوی یا سنگ صفرای بزرگ بدون نظر پزشک مصرف نشود', 'مصرف طولانی‌مدت بدون وقفه توصیه نمی‌شود'],
+                skin: ['پیش از مصرف موضعی روی پوست حساس، مقدار کمی روی بازو تست حساسیت شود', 'در بارداری مصرف خوراکی مقادیر دارویی توصیه نمی‌شود'],
+                joints: ['تداخل احتمالی با داروهای ضدانعقاد خون و ضدالتهاب‌های غیراستروئیدی', 'در زخم معده حاد و بارداری با احتیاط مصرف شود'],
+                kidney: ['در بیماران مبتلا به نارسایی حاد کلیوی یا انسداد مجاری ادرار ممنوع است', 'تداخل احتمالی با داروهای ادرارآور (دیورتیک‌ها)'],
+                women: ['به دلیل اثرات هورمونی، در دوران بارداری، شیردهی و تومورهای حساس به هورمون ممنوع است', 'تداخل احتمالی با قرص‌های ضدبارداری'],
+                energy: ['در افراد مبتلا به فشار خون بالا، بی‌خوابی یا اضطراب شدید شب‌ها مصرف نشود', 'مصرف بیش‌ازحد ممکن است باعث تپش قلب یا بی‌قراری شود'],
+                metabolic: ['در بیماران دیابتی مصرف همزمان با قرص قند یا انسولین نیازمند پایش منظم قند خون است (خطر افت قند)', 'در بارداری و شیردهی با نظر پزشک مصرف شود']
+            };
+
+            const defaultUsageByVisual = {
+                flower: 'یک قاشق غذاخوری گل خشک را در یک لیوان آب داغ (۸۵ درجه) به مدت ۸ تا ۱۰ دقیقه با درپوش دم کرده و صاف نمایید.',
+                spike: 'یک قاشق مرباخوری سرشاخه گلدار خشک را در آب جوش ریخته و به مدت ۱۰ دقیقه در قوری دردار دم کنید.',
+                leaf: 'یک قاشق غذاخوری برگ خشک (یا یک مشت برگ تازه) را به مدت ۸ دقیقه در آب جوش دم کرده و میل کنید.',
+                root: 'یک قاشق چای‌خوری ریشه یا پوست خردشده را به مدت ۱۵ دقیقه در یک و نیم لیوان آب روی حرارت ملایم بجوشانید و صاف کنید.',
+                seed: 'یک قاشق چای‌خوری دانه را کمی نیم‌کوب کرده و به مدت ۱۰ دقیقه در آب جوش دم کنید (دانه‌های لعاب‌دار را خیس کنید).',
+                berry: 'یک قاشق غذاخوری میوه خشک را شسته و به مدت ۱۵ دقیقه در آب داغ دم کرده یا ملایم بجوشانید.',
+                resin: 'مقدار توصیه‌شده (نصف استکان عرق یا مقدار کم صمغ/پودر) را در آب ولرم حل کرده و طبق دستور میل نمایید.'
+            };
+
+            // افزودن ۴۰ گیاه اول با جزئیات دست‌نویس کامل
+            for (const item of detailedPlantsData) {
+                if (seenNames.has(item[0])) continue;
+                seenNames.add(item[0]);
+                const catObj = categories.find(c => c.id === item[2]);
+                catalog.push({
+                    id: idCounter++,
+                    name: item[0],
+                    scientificName: item[1],
+                    category: item[2],
+                    categoryLabel: catObj ? catObj.label : 'عمومی',
+                    visualType: item[3],
+                    temperament: item[4],
+                    shortDesc: item[5],
+                    benefits: item[6],
+                    sideEffects: item[7],
+                    climate: climateProfiles[item[8]] || item[8],
+                    cities: item[9],
+                    usage: item[10]
+                });
+            }
+
+            // افزودن ۳۸۰+ گیاه تکمیلی
+            const allSpecs = [...massiveHerbsSpecs, ...extraBotanicalCatalog];
+            for (const spec of allSpecs) {
+                if (seenNames.has(spec[0])) continue;
+                seenNames.add(spec[0]);
+                const catObj = categories.find(c => c.id === spec[2]);
+                const parts = spec[5].split('؛');
+                const keyBenefit = parts[1] ? parts[1].trim() : spec[5];
+
+                catalog.push({
+                    id: idCounter++,
+                    name: spec[0],
+                    scientificName: spec[1],
+                    category: spec[2],
+                    categoryLabel: catObj ? catObj.label : 'عمومی',
+                    visualType: spec[3],
+                    temperament: spec[4],
+                    shortDesc: spec[5],
+                    benefits: [
+                        keyBenefit,
+                        `تقویت و بهبود عملکرد بدن در زمینه ${catObj ? catObj.label : 'سلامت عمومی'}`,
+                        'سرشار از آنتی‌اکسیدان‌ها و ترکیبات زیست‌فعال گیاهی'
+                    ],
+                    sideEffects: defaultSideEffectsByCat[spec[2]] || defaultSideEffectsByCat.digestion,
+                    climate: climateProfiles[spec[6]] || climateProfiles.mediterranean,
+                    cities: spec[7],
+                    usage: defaultUsageByVisual[spec[3]] || defaultUsageByVisual.leaf
+                });
+            }
+
+            return catalog;
+        }
+
+        const medicinalPlants = buildCompleteHerbCatalog();
+
+        // وضعیت برنامه: همیشه در بارگذاری اولیه تمام گیاهان بدون فیلتر نمایش داده می‌شوند
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let showOnlyFavorites = false;
+        let favorites = [];
+        try {
+            const savedFavs = JSON.parse(localStorage.getItem('herbal_favs_clean_v1') || '[]');
+            if (Array.isArray(savedFavs)) {
+                favorites = savedFavs.filter(id => medicinalPlants.some(p => p.id === id));
+            }
+        } catch (e) {
+            favorites = [];
+        }
+
+        let currentModalPlantId = null;
+        let visibleLimit = 24;
+        const PAGE_SIZE = 24;
+
+        function toPersianNum(num) {
+            const digits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+            return String(num).replace(/\d/g, d => digits[d]);
+        }
+
+        // تغییر حالت شب و روز
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            document.getElementById('sunIcon').classList.toggle('hidden', !isDark);
+            document.getElementById('moonIcon').classList.toggle('hidden', isDark);
+            try {
+                localStorage.setItem('herbal_dark_clean_v1', isDark ? '1' : '0');
+            } catch (e) {}
+        }
+
+        // مدیریت منوی کشویی دسته‌بندی موضوعی
+        function toggleCategoryDropdown() {
+            const menu = document.getElementById('categoryDropdownMenu');
+            const chevron = document.getElementById('dropdownChevron');
+            const trigger = document.getElementById('categoryDropdownTrigger');
+            const isHidden = menu.classList.contains('hidden');
+
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+                trigger.setAttribute('aria-expanded', 'true');
+            } else {
+                closeCategoryDropdown();
+            }
+        }
+
+        function closeCategoryDropdown() {
+            const menu = document.getElementById('categoryDropdownMenu');
+            const chevron = document.getElementById('dropdownChevron');
+            const trigger = document.getElementById('categoryDropdownTrigger');
+            if (menu) menu.classList.add('hidden');
+            if (chevron) chevron.classList.remove('rotate-180');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (e) => {
+            const wrapper = document.getElementById('categoryDropdownWrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeCategoryDropdown();
+            }
+        });
+
+        function renderCategoryDropdown() {
+            const listContainer = document.getElementById('categoryDropdownList');
+            listContainer.innerHTML = categories.map(cat => {
+                const count = cat.id === 'all'
+                    ? medicinalPlants.length
+                    : medicinalPlants.filter(p => p.category === cat.id).length;
+                const isActive = currentCategory === cat.id;
+
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCategory('${cat.id}')"
+                        class="w-full px-3 py-2.5 rounded-2xl flex items-center justify-between gap-2 text-right transition-colors ${
+                            isActive
+                                ? 'm3-primary-container font-extrabold'
+                                : 'hover:m3-surface-container font-medium'
+                        }"
+                    >
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-base shrink-0">${cat.icon}</span>
+                            <span class="text-xs sm:text-sm truncate">${cat.label}</span>
+                        </div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-bold shrink-0 ${isActive ? 'm3-primary' : 'm3-surface-high'}">
+                            ${toPersianNum(count)}
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            const activeCat = categories.find(c => c.id === currentCategory) || categories[0];
+            const activeCount = activeCat.id === 'all'
+                ? medicinalPlants.length
+                : medicinalPlants.filter(p => p.category === activeCat.id).length;
+
+            document.getElementById('selectedCatIconBox').textContent = activeCat.icon;
+            document.getElementById('selectedCatLabel').textContent = activeCat.label;
+            document.getElementById('selectedCatCount').textContent = toPersianNum(activeCount);
+        }
+
+        function selectCategory(catId) {
+            currentCategory = catId;
+            showOnlyFavorites = false;
+            visibleLimit = PAGE_SIZE;
+            updateFavFilterUI();
+            closeCategoryDropdown();
+            renderCategoryDropdown();
+            renderPlants();
+        }
+
+        function handleSearch() {
+            const input = document.getElementById('searchInput');
+            searchQuery = input.value.trim();
+            visibleLimit = PAGE_SIZE;
+            document.getElementById('clearSearchBtn').classList.toggle('hidden', searchQuery.length === 0);
+            renderPlants();
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            searchQuery = '';
+            visibleLimit = PAGE_SIZE;
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderPlants();
+        }
+
+        function resetAllFilters() {
+            currentCategory = 'all';
+            showOnlyFavorites = false;
+            visibleLimit = PAGE_SIZE;
+            clearSearch();
+            updateFavFilterUI();
+            renderCategoryDropdown();
+            renderPlants();
+        }
+
+        function loadMorePlants() {
+            visibleLimit += PAGE_SIZE;
+            renderPlants();
+        }
+
+        // مدیریت نشان‌شده‌ها
+        function toggleFavorite(event, plantId) {
+            event.stopPropagation();
+            const idx = favorites.indexOf(plantId);
+            if (idx === -1) {
+                favorites.push(plantId);
+            } else {
+                favorites.splice(idx, 1);
+            }
+            try {
+                localStorage.setItem('herbal_favs_clean_v1', JSON.stringify(favorites));
+            } catch (e) {}
+            updateFavFilterUI();
+            renderPlants();
+        }
+
+        function toggleFavoritesFilter() {
+            showOnlyFavorites = !showOnlyFavorites;
+            visibleLimit = PAGE_SIZE;
+            updateFavFilterUI();
+            renderPlants();
+        }
+
+        function updateFavFilterUI() {
+            document.getElementById('favCountBadge').textContent = toPersianNum(favorites.length);
+            const btn = document.getElementById('favFilterBtn');
+            const icon = document.getElementById('favFilterIcon');
+            if (showOnlyFavorites) {
+                btn.classList.add('m3-primary-container', 'border-transparent');
+                btn.classList.remove('m3-surface-container');
+                icon.setAttribute('fill', 'currentColor');
+            } else {
+                btn.classList.remove('m3-primary-container', 'border-transparent');
+                btn.classList.add('m3-surface-container');
+                icon.setAttribute('fill', 'none');
+            }
+        }
+
+        // رندر کارت‌های گیاهان دارویی
+        function renderPlants() {
+            const grid = document.getElementById('plantsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const activeLabel = document.getElementById('activeFilterLabel');
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+
+            const filtered = medicinalPlants.filter(plant => {
+                if (showOnlyFavorites && !favorites.includes(plant.id)) return false;
+                if (currentCategory !== 'all' && plant.category !== currentCategory) return false;
+
+                if (searchQuery) {
+                    const q = searchQuery.toLowerCase();
+                    const searchableText = [
+                        plant.name,
+                        plant.scientificName,
+                        plant.categoryLabel,
+                        plant.shortDesc,
+                        plant.climate,
+                        ...plant.benefits,
+                        ...plant.sideEffects,
+                        ...plant.cities
+                    ].join(' ').toLowerCase();
+                    return searchableText.includes(q);
+                }
+                return true;
+            });
+
+            activeLabel.textContent = showOnlyFavorites
+                ? `نشان‌شده‌ها: ${toPersianNum(filtered.length)} گیاه`
+                : `نمایش: ${toPersianNum(filtered.length)} گیاه`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                loadMoreContainer.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const itemsToShow = filtered.slice(0, visibleLimit);
+
+            grid.innerHTML = itemsToShow.map(plant => {
+                const isFav = favorites.includes(plant.id);
+                const topCities = plant.cities.slice(0, 3).join('، ');
+                const palette = categoryVisualPalette[plant.category] || categoryVisualPalette.digestion;
+
+                return `
+                    <article
+                        onclick="openPlantModal(${plant.id})"
+                        class="group w-full m3-card m3-card-hover m3-spring cursor-pointer rounded-m3-lg p-4 border m3-border flex flex-col justify-between relative overflow-hidden"
+                    >
+                        <div>
+                            <div class="flex items-start justify-between gap-2.5">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-15 h-15 p-1.5 m3-squircle m3-surface-container flex items-center justify-center shrink-0">
+                                        ${getAnimatedPlantSVG(plant.visualType, palette.primary, palette.secondary)}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full m3-secondary-container mb-1 truncate max-w-full">
+                                            ${plant.categoryLabel}
+                                        </span>
+                                        <h2 class="text-base font-extrabold leading-snug group-hover:m3-text-primary transition-colors truncate">
+                                            ${plant.name}
+                                        </h2>
+                                        <p class="text-[11px] m3-text-variant font-mono truncate" dir="ltr">${plant.scientificName}</p>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type="button"
+                                    onclick="toggleFavorite(event, ${plant.id})"
+                                    class="w-8 h-8 rounded-full m3-surface-low hover:m3-surface-container flex items-center justify-center shrink-0 transition-transform active:scale-90"
+                                    aria-label="نشان کردن گیاه"
+                                >
+                                    <svg class="w-4 h-4 ${isFav ? 'text-rose-500 fill-rose-500' : 'm3-text-variant'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                        <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <p class="text-xs m3-text-variant mt-3 line-clamp-2 leading-6">
+                                ${plant.shortDesc}
+                            </p>
+
+                            <div class="mt-3 space-y-1.5">
+                                ${plant.benefits.slice(0, 2).map(b => `
+                                    <div class="flex items-start gap-2 text-xs">
+                                        <span class="w-1.5 h-1.5 rounded-full m3-primary mt-1.5 shrink-0"></span>
+                                        <span class="line-clamp-1 font-medium">${b}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="mt-3.5 pt-2.5 border-t m3-border flex items-center justify-between gap-2 text-[11px]">
+                            <div class="flex items-center gap-1 m3-text-variant truncate">
+                                <svg class="w-3.5 h-3.5 m3-text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span class="truncate">${topCities}</span>
+                            </div>
+
+                            <span class="shrink-0 font-bold m3-text-primary flex items-center gap-0.5">
+                                خواص و عوارض
+                                <svg class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            const remaining = filtered.length - itemsToShow.length;
+            if (remaining > 0) {
+                loadMoreContainer.classList.remove('hidden');
+                document.getElementById('remainingCountBadge').textContent = `+${toPersianNum(remaining)} گیاه دیگر`;
+                document.getElementById('showingProgressText').textContent = `نمایش ${toPersianNum(itemsToShow.length)} از ${toPersianNum(filtered.length)} گیاه دارویی`;
+            } else {
+                loadMoreContainer.classList.add('hidden');
+            }
+        }
+
+        // پنجره جزئیات گیاه
+        function openPlantModal(plantId) {
+            const plant = medicinalPlants.find(p => p.id === plantId);
+            if (!plant) return;
+
+            currentModalPlantId = plantId;
+            const palette = categoryVisualPalette[plant.category] || categoryVisualPalette.digestion;
+
+            document.getElementById('modalArtContainer').innerHTML = getAnimatedPlantSVG(plant.visualType, palette.primary, palette.secondary);
+            document.getElementById('modalTitle').textContent = plant.name;
+            document.getElementById('modalCategoryBadge').textContent = plant.categoryLabel;
+            document.getElementById('modalScientific').textContent = plant.scientificName;
+            document.getElementById('modalSummary').textContent = plant.shortDesc;
+            document.getElementById('modalTemperament').textContent = plant.temperament;
+            document.getElementById('modalClimate').textContent = plant.climate;
+            document.getElementById('modalUsage').textContent = plant.usage;
+
+            document.getElementById('modalBenefits').innerHTML = plant.benefits.map(b => `
+                <li class="flex items-start gap-2 p-2.5 rounded-2xl m3-card text-xs font-medium shadow-2xs">
+                    <svg class="w-4 h-4 m3-text-primary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>${b}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modalCities').innerHTML = plant.cities.map(city => `
+                <span class="px-2.5 py-1 rounded-full m3-card text-xs font-bold shadow-2xs">
+                    📍 ${city}
+                </span>
+            `).join('');
+
+            document.getElementById('modalSideEffects').innerHTML = plant.sideEffects.map(effect => `
+                <li>${effect}</li>
+            `).join('');
+
+            updateModalFavIcon();
+            document.getElementById('copyToast').classList.add('hidden');
+
+            const modal = document.getElementById('detailModal');
+            document.getElementById('modalBody').scrollTop = 0;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function copyPlantSummary() {
+            const plant = medicinalPlants.find(p => p.id === currentModalPlantId);
+            if (!plant) return;
+
+            const text = `🌿 ${plant.name} (${plant.scientificName})\n` +
+                `📌 دسته‌بندی: ${plant.categoryLabel} | طبع: ${plant.temperament}\n` +
+                `✅ خواص: ${plant.benefits.join('، ')}\n` +
+                `⚠️ عوارض احتمالی: ${plant.sideEffects.join('، ')}\n` +
+                `📍 شهرهای رویش: ${plant.cities.join('، ')}\n` +
+                `🍵 روش مصرف: ${plant.usage}`;
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const toast = document.getElementById('copyToast');
+                toast.classList.remove('hidden');
+                setTimeout(() => toast.classList.add('hidden'), 2500);
+            } catch (err) {}
+            document.body.removeChild(textarea);
+        }
+
+        function updateModalFavIcon() {
+            const icon = document.getElementById('modalFavIcon');
+            const isFav = favorites.includes(currentModalPlantId);
+            if (isFav) {
+                icon.classList.add('text-rose-500', 'fill-rose-500');
+            } else {
+                icon.classList.remove('text-rose-500', 'fill-rose-500');
+            }
+        }
+
+        function toggleModalFavorite() {
+            if (!currentModalPlantId) return;
+            const idx = favorites.indexOf(currentModalPlantId);
+            if (idx === -1) {
+                favorites.push(currentModalPlantId);
+            } else {
+                favorites.splice(idx, 1);
+            }
+            try {
+                localStorage.setItem('herbal_favs_clean_v1', JSON.stringify(favorites));
+            } catch (e) {}
+            updateModalFavIcon();
+            updateFavFilterUI();
+            renderPlants();
+        }
+
+        function closePlantModal() {
+            document.getElementById('detailModal').classList.remove('open');
+            document.body.style.overflow = '';
+            currentModalPlantId = null;
+        }
+
+        function closeModalOnBackdrop(event) {
+            if (event.target.id === 'detailModal') {
+                closePlantModal();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePlantModal();
+                closeCategoryDropdown();
+            }
+        });
+
+        // راه‌اندازی اولیه
+        window.addEventListener('DOMContentLoaded', () => {
+            // پاک‌سازی خودکار هرگونه گره متنی اضافی در ابتدای body (مانند علامت‌های مارک‌داون)
+            Array.from(document.body.childNodes).forEach(node => {
+                if (node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0) {
+                    node.remove();
+                }
+            });
+
+            try {
+                const savedDark = localStorage.getItem('herbal_dark_clean_v1');
+                if (savedDark === '1') {
+                    document.documentElement.classList.add('dark');
+                    document.getElementById('sunIcon').classList.remove('hidden');
+                    document.getElementById('moonIcon').classList.add('hidden');
+                }
+            } catch (e) {}
+
+            updateFavFilterUI();
+            renderCategoryDropdown();
+            renderPlants();
+
+            // بارگذاری خودکار گیاهان بیشتر هنگام اسکرول به پایین صفحه (Infinite Scroll)
+            const loadMoreEl = document.getElementById('loadMoreContainer');
+            if ('IntersectionObserver' in window && loadMoreEl) {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting && !loadMoreEl.classList.contains('hidden')) {
+                        loadMorePlants();
+                    }
+                }, { rootMargin: '250px' });
+                observer.observe(loadMoreEl);
+            }
+        });
+    </script>
+</body>
+</html>
+```
