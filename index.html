@@ -2046,6 +2046,10 @@
 
             const modal = document.getElementById('detailModal');
             document.getElementById('modalBody').scrollTop = 0;
+            if (!modal.classList.contains('open')) {
+                history.pushState({ herbalDetailModal: true }, '', location.href);
+                herbalModalHistoryEntry = true;
+            }
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -2102,10 +2106,27 @@
             renderPlants();
         }
 
-        function closePlantModal() {
-            document.getElementById('detailModal').classList.remove('open');
+        let herbalModalHistoryEntry = false;
+        let ignoreHerbalModalPopstate = false;
+
+        function closePlantModal(fromPopstate = false) {
+            const modal = document.getElementById('detailModal');
+            if (!modal.classList.contains('open')) return;
+
+            modal.classList.remove('open');
             document.body.style.overflow = '';
             currentModalPlantId = null;
+
+            if (fromPopstate) {
+                herbalModalHistoryEntry = false;
+                return;
+            }
+
+            if (herbalModalHistoryEntry) {
+                herbalModalHistoryEntry = false;
+                ignoreHerbalModalPopstate = true;
+                history.back();
+            }
         }
 
         function closeModalOnBackdrop(event) {
@@ -2118,6 +2139,20 @@
             if (e.key === 'Escape') {
                 closePlantModal();
                 closeCategoryDropdown();
+            }
+        });
+
+        // دکمه Back اندروید ابتدا جزئیات گیاه را می‌بندد؛ خروج از ابزار با Back بعدی انجام می‌شود.
+        window.addEventListener('popstate', () => {
+            if (ignoreHerbalModalPopstate) {
+                ignoreHerbalModalPopstate = false;
+                return;
+            }
+
+            if (document.getElementById('detailModal').classList.contains('open')) {
+                closePlantModal(true);
+            } else {
+                herbalModalHistoryEntry = false;
             }
         });
 
