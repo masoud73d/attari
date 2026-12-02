@@ -2132,6 +2132,14 @@
             }
         }
 
+        window.__libraryHandleAndroidBack = function() {
+            if (document.getElementById('detailModal').classList.contains('open')) {
+                closePlantModal();
+                return true;
+            }
+            return false;
+        };
+
         function closeModalOnBackdrop(event) {
             if (event.target.id === 'detailModal') {
                 closePlantModal();
