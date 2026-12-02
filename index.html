@@ -2049,7 +2049,6 @@
             if (!modal.classList.contains('open')) {
                 history.pushState({ herbalDetailModal: true }, '', location.href);
                 herbalModalHistoryEntry = true;
-                window.__libraryBackDepth = (Number(window.__libraryBackDepth) || 0) + 1;
             }
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
@@ -2120,13 +2119,11 @@
 
             if (fromPopstate) {
                 herbalModalHistoryEntry = false;
-                window.__libraryBackDepth = Math.max(0, (Number(window.__libraryBackDepth) || 0) - 1);
                 return;
             }
 
             if (herbalModalHistoryEntry) {
                 herbalModalHistoryEntry = false;
-                window.__libraryBackDepth = Math.max(0, (Number(window.__libraryBackDepth) || 0) - 1);
                 ignoreHerbalModalPopstate = true;
                 history.back();
             }
